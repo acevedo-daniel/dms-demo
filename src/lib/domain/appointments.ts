@@ -210,7 +210,3 @@ export async function updateAppointment(appointmentId: string, input: unknown) {
     return translateAppointmentConflict(error);
   }
 }
-
-export async function cancelAppointment(appointmentId: string) {
-  return updateAppointment(appointmentId, { status: "CANCELLED" });
-}
