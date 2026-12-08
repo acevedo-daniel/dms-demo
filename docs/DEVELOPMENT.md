@@ -7,7 +7,7 @@
 | Tool    | Version                | Source                                         |
 | ------- | ---------------------- | ---------------------------------------------- |
 | Node.js | 24.x                   | `.nvmrc` and `package.json` engines            |
-| pnpm    | 12.3.4                 | `package.json` packageManager                  |
+| pnpm    | 12.26.0                | `package.json` packageManager                  |
 | Docker  | Current stable release | Docker Desktop or equivalent container runtime |
 
 ## Setup
