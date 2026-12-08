@@ -95,7 +95,7 @@ GitHub Actions (`.github/workflows/ci.yml`) runs on pull requests targeting `mai
 
 | Job        | Purpose                                                                                                                            |
 | ---------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| Quality    | Guards against unfilled template placeholders and runs `pnpm format:check`, `pnpm lint`, and `pnpm typecheck`.                     |
+| Quality    | Guards against unfilled template placeholders and runs `pnpm format:check`, `pnpm lint`, `pnpm knip`, and `pnpm typecheck`.        |
 | Tests      | Starts a `postgres:18-alpine` service container and runs `pnpm test` and `pnpm test:integration`.                                  |
 | E2E        | Starts a `postgres:18-alpine` service container, installs Chromium, runs `pnpm test:e2e`, reports flaky tests, and uploads output. |
 | Production | Runs `pnpm build` to verify the Next.js production bundle.                                                                         |

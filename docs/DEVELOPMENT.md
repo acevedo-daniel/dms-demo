@@ -65,6 +65,7 @@ Open [http://localhost:3000](http://localhost:3000) for the public landing page,
 | Format             | `pnpm format`           | Formats all project files using Prettier.                        |
 | Format check       | `pnpm format:check`     | Validates formatting without altering files.                     |
 | Lint               | `pnpm lint`             | Runs ESLint across the codebase.                                 |
+| Unused code        | `pnpm knip`             | Reports unused files, exports, and dependencies.                 |
 | Type check         | `pnpm typecheck`        | Validates TypeScript types without emitting build files.         |
 | Unit tests         | `pnpm test`             | Runs the Vitest unit test suite.                                 |
 | Test database up   | `pnpm db:test:up`       | Starts the isolated PostgreSQL test container.                   |
