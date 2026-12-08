@@ -156,7 +156,7 @@ export function PatientRecordActivity({ items }: PatientRecordActivityProps) {
                       >
                         <Clock
                           aria-hidden
-                          className="mr-1 inline size-3 text-muted-foreground/60"
+                          className="mr-1 inline size-3 text-foreground-tertiary"
                         />
                         {formatDemoDate(date, locale)} ·{" "}
                         {formatDemoTime(date, locale)}

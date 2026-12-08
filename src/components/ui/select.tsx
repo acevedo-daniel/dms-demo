@@ -253,7 +253,9 @@ function StudioSelect({
         value={currentRadixValue}
       >
         <SelectTrigger
+          aria-describedby={props["aria-describedby"]}
           aria-invalid={props["aria-invalid"]}
+          aria-labelledby={props["aria-labelledby"]}
           autoFocus={autoFocus}
           className={cn(
             "h-11 rounded-md border-border/80 bg-background/60 px-3.5 text-sm shadow-xs backdrop-blur-xs transition-all hover:border-foreground/20 focus:border-foreground/30 focus:bg-background",
@@ -278,8 +280,9 @@ function StudioSelect({
         </SelectContent>
       </Select>
 
-      {/* Synchronized select for accessibility and automated test contracts */}
+      {/* Synchronized select for form semantics and automated test contracts; the trigger above is the accessible control. */}
       <select
+        aria-hidden
         className="sr-only absolute inset-0 size-full cursor-default opacity-0"
         disabled={disabled}
         id={id}

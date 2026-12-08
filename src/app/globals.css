@@ -16,6 +16,7 @@
   --border-subtle: #f0efe9;
   --border: #e7e6e1;
   --border-strong: #cbc9c2;
+  --border-input: #908c7d;
   --primary: #171715;
   --primary-foreground: #ffffff;
   --accent: #1a564d;
@@ -77,7 +78,7 @@
   /* Focus */
   --focus-ring-width: 0.1875rem;
   --focus-ring-offset: 0.125rem;
-  --focus-ring-color: rgb(26 86 77 / 0.22);
+  --focus-ring-color: var(--accent);
 
   /* Motion */
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
@@ -107,7 +108,7 @@
   --secondary-foreground: var(--foreground);
   --muted: var(--surface-subtle);
   --muted-foreground: var(--foreground-secondary);
-  --input: var(--border-strong);
+  --input: var(--border-input);
   --ring: var(--accent);
 }
 
@@ -121,30 +122,31 @@
   --surface-raised: #252521;
   --foreground: #f4f4f1;
   --foreground-secondary: #a0a099;
-  --foreground-tertiary: #75756f;
+  --foreground-tertiary: #989892;
   --foreground-inverse: #141412;
   --border-subtle: #20201d;
   --border: #2d2d29;
   --border-strong: #3f3f39;
+  --border-input: #707065;
   --primary: #f4f4f1;
   --primary-foreground: #171715;
-  --accent: #459487;
+  --accent: #4da697;
   --accent-foreground: #09211d;
   --accent-soft: #162623;
   --accent-soft-foreground: #85c7bd;
-  --success: #3f966d;
+  --success: #47a97b;
   --success-soft: #13261c;
   --success-foreground: #7ec7a1;
-  --warning: #b88232;
+  --warning: #c68c36;
   --warning-soft: #251a0d;
   --warning-foreground: #dcb274;
-  --danger: #c2544a;
+  --danger: #d2827b;
   --danger-soft: #271412;
   --danger-foreground: #df867e;
   --destructive: var(--danger);
   --destructive-soft: var(--danger-soft);
-  --destructive-foreground: #ffffff;
-  --info: #4f79a9;
+  --destructive-foreground: #1f0b09;
+  --info: #7a9bc1;
   --info-soft: #131c28;
   --info-foreground: #91b3db;
 
@@ -154,8 +156,6 @@
   --shadow-raised: 0 12px 32px rgb(0 0 0 / 0.6);
   --shadow-dialog: 0 20px 56px rgb(0 0 0 / 0.7);
   --shadow-showcase: 0 32px 80px -16px rgb(0 0 0 / 0.6);
-
-  --focus-ring-color: rgb(69 148 135 / 0.28);
 
   /* Semantic aliases consumed by Tailwind primitives */
   --background: var(--canvas);
@@ -167,7 +167,7 @@
   --secondary-foreground: var(--foreground);
   --muted: var(--surface-subtle);
   --muted-foreground: var(--foreground-secondary);
-  --input: var(--border-strong);
+  --input: var(--border-input);
   --ring: var(--accent);
 }
 

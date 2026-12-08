@@ -244,7 +244,9 @@ export function NoteComposerPanel({
               <span className="font-medium text-foreground">
                 {t.notes.composerPanel.eyebrow}
               </span>
-              <span className="text-muted-foreground/40">·</span>
+              <span aria-hidden className="text-muted-foreground/40">
+                ·
+              </span>
               <span>Atelier Dental</span>
             </div>
             <DialogTitle className="mt-1.5 text-xl font-semibold tracking-tight text-foreground">
@@ -270,6 +272,7 @@ export function NoteComposerPanel({
                   <Label
                     className="text-xs font-semibold text-foreground"
                     htmlFor={`${formId}-patient`}
+                    id={`${formId}-patient-label`}
                   >
                     {t.notes.composer.patient}
                   </Label>
@@ -299,6 +302,7 @@ export function NoteComposerPanel({
                       patientError ? `${formId}-patient-error` : undefined
                     }
                     aria-invalid={Boolean(patientError)}
+                    aria-labelledby={`${formId}-patient-label`}
                     id={`${formId}-patient`}
                     onChange={(event) =>
                       updateValue("patientId", event.target.value)
@@ -332,6 +336,7 @@ export function NoteComposerPanel({
                   <Label
                     className="text-xs font-semibold text-foreground"
                     htmlFor={`${formId}-treatment`}
+                    id={`${formId}-treatment-label`}
                   >
                     {t.notes.composer.category}
                   </Label>
@@ -340,6 +345,7 @@ export function NoteComposerPanel({
                   </span>
                 </div>
                 <Select
+                  aria-labelledby={`${formId}-treatment-label`}
                   id={`${formId}-treatment`}
                   onChange={(event) =>
                     updateValue("treatmentId", event.target.value)

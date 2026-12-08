@@ -272,7 +272,7 @@ export function StudioDatePicker({
                 className={cn(
                   "py-1 text-xs font-medium",
                   idx >= 5
-                    ? "text-muted-foreground/40"
+                    ? "text-foreground-tertiary"
                     : "text-muted-foreground",
                 )}
                 key={day}

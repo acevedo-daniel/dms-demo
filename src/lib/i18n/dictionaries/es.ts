@@ -110,6 +110,7 @@ export const esDictionary: Dictionary = {
       description:
         "Acceso directo a pacientes, tratamientos o acciones frecuentes.",
       inputLabel: "Buscar pacientes, tratamientos y acciones",
+      resultsLabel: "Resultados de búsqueda",
       inputPlaceholder: "Buscar pacientes, tratamientos o acciones…",
       noResults: "No se encontraron resultados en el espacio.",
       navigateHint: "para navegar",

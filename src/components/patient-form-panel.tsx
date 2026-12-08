@@ -262,7 +262,9 @@ export function PatientFormPanel({
               <span className="font-medium text-foreground">
                 {t.patients.formPanel.eyebrow}
               </span>
-              <span className="text-muted-foreground/40">·</span>
+              <span aria-hidden className="text-muted-foreground/40">
+                ·
+              </span>
               <span>Atelier Dental</span>
             </div>
             <DialogTitle className="mt-1.5 text-xl font-semibold tracking-tight text-foreground">

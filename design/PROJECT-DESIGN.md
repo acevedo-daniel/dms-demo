@@ -31,6 +31,7 @@ Language selects copy; locale formats dates, numbers, and currency; register set
 
 - Typography roles: Plus Jakarta Sans (`--font-display`) sets every `h1`–`h6`, with a base tracking of `-0.022em`. Inter (`--font-sans`) sets the body at 15px with a 1.5 line height and `-0.011em` tracking. Geist Mono (`font-mono`) sets codes, identifiers, and environment chips. Tables, `.tabular-nums`, and `[data-slot="time"]` use tabular figures. No text is set below 12px (`text-xs`), and display tracking and leading come from the `tracking-display`, `tracking-title`, and `leading-display` tokens. The scale is in the type table below.
 - Accent usage: `accent` (deep teal) marks eyebrows, the active navigation underline, focus (`--ring` and `--focus-ring-color`), text selection (`accent-soft` / `accent-soft-foreground`), and confirmed status: the status dot `bg-accent` and the schedule block rule `border-l-accent`. Primary actions use `primary` (near-black in light, near-white in dark), not the accent. Status tones stay on statuses: `info` for arrived, `foreground/30` for scheduled, and `destructive` for cancellations and errors.
+- Contrast: every text and status tone (`foreground`, `foreground-secondary`, `foreground-tertiary`, `accent`, `success`, `warning`, `danger`, `info`, and their `-foreground` pairs) reaches 4.5:1 on `canvas`, `surface`, `surface-subtle`, `surface-raised`, and its own soft fill, in both schemes. Filled actions pair `primary`, `accent`, and `destructive` with their `-foreground` token, never `text-white`. Input and outline-button boundaries use `--input` (`--border-input`, 3:1 against the surfaces); `--border` and `--border-strong` are decorative dividers. The focus outline is solid `--accent`. Muted text never takes an opacity modifier: secondary text uses `muted-foreground` or `foreground-tertiary`, and `muted-foreground/40` is kept for `aria-hidden` `·` separators.
 - Shape character: controls, inputs, buttons, and loading placeholders use `rounded-sm` (`--radius-sm`, 0.5rem). Inner panels, inline error alerts, schedule appointment blocks, search fields, command menu items, and select menus use `rounded-md` (`--radius-md`, 0.875rem). Cards, the schedule grid, and dialogs use `rounded-lg` (`--radius-lg`, 1.25rem). Page-level modules, alert dialogs, and marketing figures use `rounded-xl` (`--radius-xl`, 1.75rem). The radius tokens live in the `@theme` block, so Tailwind's `rounded-sm|md|lg|xl` resolve to them. `rounded-full` is reserved for status badges, chips, segmented controls, avatars, and dots.
 - Depth: static surfaces have a border and `shadow-xs`, or no shadow. Buttons with a raised look use `.dms-raised-action`: `shadow-xs` at rest and `shadow-hover` on hover. Inputs use `.dms-field` (`shadow-xs`). Floating cards and the integrated schedule panel use `shadow-raised`. `Dialog` and the schedule sheet use `shadow-dialog`. The two marketing figures use `shadow-showcase`.
 - Controls: every interactive control renders through `src/components/ui`; ESLint rejects raw `button`, `input`, `select`, `textarea`, and `dialog` elsewhere. `Button` has the variants `default` (primary action), `destructive`, `outline`, `secondary`, `ghost`, `link`, `segment`, and `surface`, and the sizes `default`, `sm`, `lg`, `icon`, and `auto` (no fixed height or padding). `segment` is a pill toggle inside a group container (`rounded-full border border-border/80 bg-surface p-1 shadow-xs`): muted text at rest and `bg-secondary font-semibold text-foreground shadow-2xs` when `aria-pressed` or `aria-checked` is true. A container marked `group/segments` with `data-segment-tone="surface"`, such as the language switch, uses `bg-surface` (`bg-surface-raised` in dark) for the active segment instead. `aria-current="date"` adds an inset `ring-border`. `surface` is a full-area clickable region (`rounded-md`, transparent, `hover:bg-secondary`, no border); `aria-pressed` adds `ring-2 ring-primary ring-offset-2`. Schedule appointment blocks take their card look and status rule (`border-l-info`, `border-l-accent`, `border-l-foreground/30`) from the single `appointmentBlockTone` map in `src/components/schedule-board.tsx`.
@@ -60,6 +61,7 @@ Change this registry and that file in the same commit. When they disagree, this 
   --border-subtle: #f0efe9;
   --border: #e7e6e1;
   --border-strong: #cbc9c2;
+  --border-input: #908c7d;
   --primary: #171715;
   --primary-foreground: #ffffff;
   --accent: #1a564d;
@@ -121,7 +123,7 @@ Change this registry and that file in the same commit. When they disagree, this 
   /* Focus */
   --focus-ring-width: 0.1875rem;
   --focus-ring-offset: 0.125rem;
-  --focus-ring-color: rgb(26 86 77 / 0.22);
+  --focus-ring-color: var(--accent);
 
   /* Motion */
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
@@ -151,7 +153,7 @@ Change this registry and that file in the same commit. When they disagree, this 
   --secondary-foreground: var(--foreground);
   --muted: var(--surface-subtle);
   --muted-foreground: var(--foreground-secondary);
-  --input: var(--border-strong);
+  --input: var(--border-input);
   --ring: var(--accent);
 }
 ```
@@ -167,30 +169,31 @@ Change this registry and that file in the same commit. When they disagree, this 
   --surface-raised: #252521;
   --foreground: #f4f4f1;
   --foreground-secondary: #a0a099;
-  --foreground-tertiary: #75756f;
+  --foreground-tertiary: #989892;
   --foreground-inverse: #141412;
   --border-subtle: #20201d;
   --border: #2d2d29;
   --border-strong: #3f3f39;
+  --border-input: #707065;
   --primary: #f4f4f1;
   --primary-foreground: #171715;
-  --accent: #459487;
+  --accent: #4da697;
   --accent-foreground: #09211d;
   --accent-soft: #162623;
   --accent-soft-foreground: #85c7bd;
-  --success: #3f966d;
+  --success: #47a97b;
   --success-soft: #13261c;
   --success-foreground: #7ec7a1;
-  --warning: #b88232;
+  --warning: #c68c36;
   --warning-soft: #251a0d;
   --warning-foreground: #dcb274;
-  --danger: #c2544a;
+  --danger: #d2827b;
   --danger-soft: #271412;
   --danger-foreground: #df867e;
   --destructive: var(--danger);
   --destructive-soft: var(--danger-soft);
-  --destructive-foreground: #ffffff;
-  --info: #4f79a9;
+  --destructive-foreground: #1f0b09;
+  --info: #7a9bc1;
   --info-soft: #131c28;
   --info-foreground: #91b3db;
 
@@ -200,8 +203,6 @@ Change this registry and that file in the same commit. When they disagree, this 
   --shadow-raised: 0 12px 32px rgb(0 0 0 / 0.6);
   --shadow-dialog: 0 20px 56px rgb(0 0 0 / 0.7);
   --shadow-showcase: 0 32px 80px -16px rgb(0 0 0 / 0.6);
-
-  --focus-ring-color: rgb(69 148 135 / 0.28);
 
   /* Semantic aliases consumed by Tailwind primitives */
   --background: var(--canvas);
@@ -213,7 +214,7 @@ Change this registry and that file in the same commit. When they disagree, this 
   --secondary-foreground: var(--foreground);
   --muted: var(--surface-subtle);
   --muted-foreground: var(--foreground-secondary);
-  --input: var(--border-strong);
+  --input: var(--border-input);
   --ring: var(--accent);
 }
 ```

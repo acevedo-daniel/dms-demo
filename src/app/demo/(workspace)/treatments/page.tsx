@@ -46,7 +46,9 @@ export default async function TreatmentsPage({
             <span className="font-semibold uppercase tracking-wider text-accent">
               {t.treatments.loadError.eyebrow}
             </span>
-            <span className="text-muted-foreground/40">·</span>
+            <span aria-hidden className="text-muted-foreground/40">
+              ·
+            </span>
             <span>Atelier Dental</span>
           </div>
           <h1
@@ -79,7 +81,9 @@ export default async function TreatmentsPage({
             <span className="font-semibold uppercase tracking-wider text-accent">
               {t.treatments.header.eyebrow}
             </span>
-            <span className="text-muted-foreground/40">·</span>
+            <span aria-hidden className="text-muted-foreground/40">
+              ·
+            </span>
             <span>Atelier Dental</span>
           </div>
           <h1 className="mt-3 text-3xl font-semibold tracking-title text-foreground sm:text-4xl">

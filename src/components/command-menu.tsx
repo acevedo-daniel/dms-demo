@@ -281,6 +281,7 @@ export function CommandMenu({
               />
             </div>
             <div
+              aria-label={t.commandMenu.dialog.resultsLabel}
               className="mt-3 max-h-80 space-y-1 overflow-y-auto"
               id="cmd-listbox"
               role="listbox"

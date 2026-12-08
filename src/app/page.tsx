@@ -907,7 +907,7 @@ export default async function Home() {
                     <ShieldCheck aria-hidden className="size-3 text-accent" />
                     {t.landing.demo.passVerified}
                   </Badge>
-                  <p className="mt-1 font-mono text-xs tracking-widest text-muted-foreground/80">
+                  <p className="mt-1 font-mono text-xs tracking-widest text-foreground-tertiary">
                     REF · AT-2026-OP
                   </p>
                 </div>
@@ -954,7 +954,7 @@ export default async function Home() {
                     <ArrowRight aria-hidden className="size-3.5" />
                   </Link>
                 </Button>
-                <p className="mt-2 text-center font-mono text-xs text-muted-foreground/80">
+                <p className="mt-2 text-center font-mono text-xs text-foreground-tertiary">
                   {t.landing.demo.passFootnote}
                 </p>
               </div>

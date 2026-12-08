@@ -189,7 +189,10 @@ test("confirms before discarding an edited appointment and restores focus", asyn
   await page.keyboard.press("Enter");
 
   const dialog = page.getByRole("dialog", { name: "Crear turno" });
-  await dialog.getByLabel("Paciente").selectOption({ index: 1 });
+  await dialog
+    .locator("select")
+    .and(dialog.getByLabel("Paciente"))
+    .selectOption({ index: 1 });
   await page.keyboard.press("Escape");
 
   const discardDialog = page.getByRole("alertdialog", {
@@ -214,10 +217,12 @@ test("creates an appointment from the weekly schedule", async ({ page }) => {
 
   const dialog = page.getByRole("dialog");
   await dialog
-    .getByLabel("Paciente")
+    .locator("select")
+    .and(dialog.getByLabel("Paciente"))
     .selectOption({ label: "Alex Quinn · AT-1001" });
   await dialog
-    .getByLabel("Tratamiento")
+    .locator("select")
+    .and(dialog.getByLabel("Tratamiento"))
     .selectOption({ label: "Consulta de rutina · 30 min" });
   await dialog.getByLabel("Fecha").fill("2026-05-11");
   await dialog.getByLabel("Horario").fill("09:00");
@@ -420,9 +425,11 @@ test("opens treatment context from Notes and pre-fills Schedule", async ({
     name: "Crear turno",
   });
   await expect(appointmentDialog).toBeVisible();
-  await expect(appointmentDialog.getByLabel("Tratamiento")).toHaveValue(
-    hygieneVisitId,
-  );
+  await expect(
+    appointmentDialog
+      .locator("select")
+      .and(appointmentDialog.getByLabel("Tratamiento")),
+  ).toHaveValue(hygieneVisitId);
   await expect(appointmentDialog.getByLabel("Duración (minutos)")).toHaveValue(
     "45",
   );
