@@ -42,9 +42,18 @@ test("meets automated WCAG AA checks on the public and core workspace screens", 
   await expectNoWcagViolations(page);
 
   await page.getByRole("link", { name: "Pacientes" }).click();
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Pacientes" }),
+  ).toBeVisible();
   await expectNoWcagViolations(page);
 
   await page.getByRole("link", { name: "Agenda", exact: true }).click();
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Agenda" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: /^Agendar turno para/ }).first(),
+  ).toBeVisible();
   await expectNoWcagViolations(page);
 });
 
