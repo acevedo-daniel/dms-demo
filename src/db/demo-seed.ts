@@ -753,7 +753,6 @@ export async function seedDemoIdentity(
 
   await db.insert(schema.authAccounts).values({
     id: "demo-admin-credential",
-    issuer: "local:credential",
     accountId: demoAdminId,
     providerId: "credential",
     userId: demoAdminId,

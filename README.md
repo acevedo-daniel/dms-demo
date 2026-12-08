@@ -56,7 +56,7 @@ DMS is structured as a modular monolith: React Server Components compose focused
 - **UI primitives:** Radix UI and Lucide React.
 - **Data & identity:** PostgreSQL, Drizzle ORM, Drizzle Kit, and Better Auth.
 - **Testing & quality:** Vitest, Playwright, @axe-core/playwright, Prettier, and ESLint.
-- **Runtime & tooling:** Node.js 24, pnpm 12.3.4, Docker Compose, and GitHub Actions.
+- **Runtime & tooling:** Node.js 24, pnpm 12.26.0, Docker Compose, and GitHub Actions.
 
 ## Repository structure
 
@@ -71,7 +71,7 @@ DMS is structured as a modular monolith: React Server Components compose focused
 
 ## Local development
 
-Prerequisites: Node.js 24, pnpm 12.3.4, and Docker Desktop (or equivalent Docker runtime).
+Prerequisites: Node.js 24, pnpm 12.26.0, and Docker Desktop (or equivalent Docker runtime).
 
 ```bash
 # Clone the repository and configure environment variables
