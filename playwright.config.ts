@@ -37,10 +37,10 @@ export default defineConfig({
     trace: "on-first-retry",
   },
   webServer: {
-    command: "pnpm exec next dev --port 3100",
-    env: { ...testEnvironment, NODE_ENV: "development" },
+    command: "pnpm exec next build && pnpm exec next start --port 3100",
+    env: { ...testEnvironment, NODE_ENV: "production" },
     reuseExistingServer: false,
-    timeout: 120_000,
+    timeout: 300_000,
     url: `${baseURL}/demo/access`,
   },
   workers: 1,

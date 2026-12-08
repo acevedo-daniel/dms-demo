@@ -708,6 +708,18 @@ export function ScheduleBoard({
                   const dayKey = practiceDateInputValue(day);
                   const dayAppointments = appointmentsByDay.get(dayKey) ?? [];
                   const isDemoDay = dayKey === demoDayKey;
+                  const coveredSlots = new Set<number>();
+
+                  for (const appointment of dayAppointments) {
+                    const firstSlot = slotIndex(appointment.startsAt);
+                    const slotCount = Math.ceil(
+                      appointment.durationMinutes / 30,
+                    );
+
+                    for (let offset = 0; offset < slotCount; offset += 1) {
+                      coveredSlots.add(firstSlot + offset);
+                    }
+                  }
 
                   return (
                     <div
@@ -724,6 +736,21 @@ export function ScheduleBoard({
                             day,
                             index,
                           ).toISOString();
+                          const slotBorder =
+                            index % 2 === 0
+                              ? "border-b border-border/60"
+                              : "border-b border-border/30";
+
+                          if (coveredSlots.has(index)) {
+                            return (
+                              <div
+                                aria-hidden="true"
+                                className={cn("block h-12 w-full", slotBorder)}
+                                key={startsAt}
+                              />
+                            );
+                          }
+
                           return (
                             <button
                               aria-label={t.schedule.bookSlotAria(
@@ -732,9 +759,7 @@ export function ScheduleBoard({
                               )}
                               className={cn(
                                 "group/slot dms-pressable relative block h-12 w-full text-left transition-colors hover:bg-primary/[0.04] focus-visible:relative focus-visible:z-20 focus-visible:outline-none",
-                                index % 2 === 0
-                                  ? "border-b border-border/60"
-                                  : "border-b border-border/30",
+                                slotBorder,
                               )}
                               key={startsAt}
                               onClick={(event) =>

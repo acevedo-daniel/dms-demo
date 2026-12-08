@@ -85,7 +85,7 @@ Proves Spanish defaults (including `<html lang="es">` and localized SEO metadata
 
 ## Reliability
 
-- **Single-worker execution:** Playwright runs sequentially (`workers: 1` in `playwright.config.ts`) against an isolated `.next-e2e` dev server on port `3100` (`reuseExistingServer: false`) backed by the test PostgreSQL database, with `forbidOnly` enabled in CI.
+- **Single-worker execution:** Playwright runs sequentially (`workers: 1` in `playwright.config.ts`) against an isolated production server (`next build` into `.next-e2e`, then `next start` on port `3100`, `reuseExistingServer: false`) backed by the test PostgreSQL database, with `forbidOnly` enabled in CI.
 - **Retries and traces:** E2E tests run with `0` retries locally and `2` retries in CI, capturing Playwright traces with `trace: "on-first-retry"`. Unit and integration suites do not retry.
 - **Flaky test reporting:** In CI, Playwright writes `playwright-report/results.json`; the `E2E` job emits a `::warning` annotation and step-summary entry for any test with `status == "flaky"`, and uploads `playwright-report/` and `test-results/` for 7 days.
 
