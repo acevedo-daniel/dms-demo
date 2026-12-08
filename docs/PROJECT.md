@@ -60,6 +60,7 @@ Find patient in directory -> review record, medical alerts, and upcoming appoint
 - The public demonstration is intentionally bounded to one fictional practice (Atelier Dental).
 - Demo sessions operate under a pre-provisioned Lead Dentist persona.
 - Treatment definitions are reference-only and cannot be created or modified from the interface.
+- The toolchain stays on ESLint 9 and TypeScript 6.0: the Next.js ESLint preset and its plugins do not yet support ESLint 10 or TypeScript 7.
 
 ## Provenance
 
