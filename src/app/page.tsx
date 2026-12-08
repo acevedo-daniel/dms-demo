@@ -821,7 +821,7 @@ export default async function Home() {
         aria-labelledby="demo-invitation-title"
         className="mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32 lg:px-8 lg:py-36 border-t border-border"
       >
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
           <div className="max-w-xl lg:col-span-6">
             <p className="text-xs font-semibold uppercase tracking-wider text-accent">
               {landing.demoLabel}
@@ -887,7 +887,7 @@ export default async function Home() {
 
           <div className="lg:col-span-6 lg:pl-4">
             <div className="rounded-lg border border-border/90 bg-surface p-7 shadow-xs ring-1 ring-foreground/5">
-              <div className="flex items-start justify-between border-b border-border/80 pb-5">
+              <div className="flex flex-wrap items-start justify-between gap-3 border-b border-border/80 pb-5 sm:flex-nowrap">
                 <div className="flex items-center gap-3">
                   <DmsLogo className="size-7" />
                   <div>
@@ -899,7 +899,7 @@ export default async function Home() {
                     </p>
                   </div>
                 </div>
-                <div className="text-right">
+                <div className="sm:text-right">
                   <Badge
                     className="gap-1 border-border/80 bg-secondary/60 font-mono text-xs font-medium uppercase tracking-wider text-foreground/80"
                     variant="outline"
