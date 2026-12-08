@@ -2,9 +2,9 @@
 
 [![CI](https://github.com/acevedo-daniel/dms-demo/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/acevedo-daniel/dms-demo/actions/workflows/ci.yml)
 
-> A calm, focused workspace for coordinating daily dental practice operations.
+> A demo workspace for coordinating the daily operations of a dental practice.
 
-DMS brings appointments, patient records, treatment context, and operational notes into one cohesive surface. The public experience is anchored in Atelier Dental, a curated, fictional practice designed to show how real clinical workflows fit together throughout the day. Every practice, patient, and clinical note in this repository is strictly fictional.
+DMS brings appointments, patient records, treatment context, and operational notes into one workspace. The public demo runs on Atelier Dental, a fictional practice that shows how these workflows fit together during a working day. Every practice, patient, and clinical note in this repository is fictional.
 
 **[Explore the live demo](https://dms-showcase.vercel.app)**
 
@@ -28,18 +28,18 @@ DMS brings appointments, patient records, treatment context, and operational not
 
 ## Key capabilities
 
-- **Schedule coordination:** Book, reschedule, confirm, complete, or cancel appointments with strict conflict prevention per operatory.
-- **Reception and clinical flow:** Record patient arrivals in real time, filter the schedule by chair, navigate via Command-K / Control-K, and print a clean Daily Huddle briefing.
-- **Connected patient records:** Maintain patient profiles with medical alerts, timing preferences, contact details, and chronological visit histories.
-- **Treatment context & notes:** Reference standardized treatment protocols with duration baselines and record succinct clinical observations.
-- **Frictionless demo access:** Step into an active practice session provisioned on the server with zero sign-up required, fully resettable to its baseline at any moment.
+- **Schedule coordination:** Book, reschedule, confirm, complete, or cancel appointments, with overlapping appointments rejected per operatory.
+- **Reception and clinical flow:** Record patient arrivals, filter the schedule by chair, navigate with Command-K / Control-K, and print a Daily Huddle briefing.
+- **Connected patient records:** Patient profiles with medical alerts, timing preferences, contact details, and a chronological visit history.
+- **Treatment context and notes:** Reference treatment protocols with baseline durations and record short clinical notes.
+- **Demo access without sign-up:** Enter a practice session provisioned on the server and reset it to its baseline at any time.
 
 ## Engineering highlights
 
 - **Domain rules stay close to persistence.** Practice ownership, operatory conflict prevention, and archive safety invariants are enforced within PostgreSQL-backed service boundaries.
 - **Deterministic clock and baseline dataset.** A fixed reference time (Tuesday, May 12, 2026) and a reproducible seed guarantee that screenshots, walkthroughs, and automated tests always reflect a consistent state.
-- **Exploration-first authentication.** Better Auth provisions isolated server-side demo sessions, securing workspace routes without exposing credentials in the client.
-- **Multi-layered quality gates.** Vitest covers domain logic and isolated PostgreSQL integration; Playwright validates full browser workflows alongside automated WCAG 2.1 AA accessibility audits via AxeBuilder.
+- **Demo authentication on the server.** Better Auth provisions isolated server-side demo sessions, securing workspace routes without exposing credentials in the client.
+- **Layered quality checks.** Vitest covers domain logic and isolated PostgreSQL integration; Playwright validates full browser workflows alongside automated WCAG 2.1 AA accessibility audits via AxeBuilder.
 
 ## Architecture
 
@@ -118,3 +118,7 @@ The GitHub Actions CI pipeline runs these exact checks on Node.js 24 against an 
 - [Development](docs/DEVELOPMENT.md): local environment, database workflow, and command reference.
 - [Testing](docs/TESTING.md): test layers, fixture isolation, and CI verification pipeline.
 - [Security policy](.github/SECURITY.md): private vulnerability reporting and demo-data safety guidelines.
+
+## License
+
+[MIT](LICENSE)
