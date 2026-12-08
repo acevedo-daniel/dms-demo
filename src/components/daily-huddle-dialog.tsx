@@ -1,13 +1,13 @@
 "use client";
 
 import { Printer, UsersRound } from "lucide-react";
-import { useState } from "react";
 import {
   Dialog,
   DialogContent,
   DialogDescription,
   DialogHeader,
   DialogTitle,
+  DialogTrigger,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { AppointmentStatusBadge } from "@/components/appointment-status-badge";
@@ -34,7 +34,6 @@ export function DailyHuddleDialog({
   appointments: HuddleAppointment[];
 }) {
   const { locale, t } = useI18n();
-  const [open, setOpen] = useState(false);
   const morning = appointments.filter(
     (item) => new Date(item.startsAt).getUTCHours() < 15,
   );
@@ -65,15 +64,16 @@ export function DailyHuddleDialog({
 
   return (
     <>
-      <Button
-        className="h-10 px-4 font-semibold shadow-xs"
-        onClick={() => setOpen(true)}
-        variant="outline"
-      >
-        <Printer aria-hidden className="size-4" />
-        {t.dashboard.huddleDialog.trigger}
-      </Button>
-      <Dialog onOpenChange={setOpen} open={open}>
+      <Dialog>
+        <DialogTrigger asChild>
+          <Button
+            className="h-10 px-4 font-semibold shadow-xs"
+            variant="outline"
+          >
+            <Printer aria-hidden className="size-4" />
+            {t.dashboard.huddleDialog.trigger}
+          </Button>
+        </DialogTrigger>
         <DialogContent className="max-h-[min(90vh,48rem)] max-w-3xl overflow-y-auto p-0">
           <div className="space-y-6 p-6 sm:p-8">
             <DialogHeader>

@@ -13,6 +13,7 @@ import {
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
+  useCallback,
   useEffect,
   useMemo,
   useRef,
@@ -72,20 +73,33 @@ export function CommandMenu({
   );
   const shortcutLabel = isMac ? "⌘K" : "Ctrl K";
 
+  // The menu opens from a shortcut as well as its triggers, so it returns
+  // focus to whatever was focused when it opened.
+  const returnFocusRef = useRef<Element | null>(null);
+
+  const openMenu = useCallback(() => {
+    returnFocusRef.current = document.activeElement;
+    setQuery("");
+    setActiveIndex(0);
+    setOpen(true);
+  }, []);
+
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       const isK = event.key?.toLowerCase() === "k" || event.code === "KeyK";
       if ((event.metaKey || event.ctrlKey) && isK) {
         event.preventDefault();
         event.stopPropagation();
-        setQuery("");
-        setActiveIndex(0);
-        setOpen((prev) => !prev);
+        if (open) {
+          setOpen(false);
+        } else {
+          openMenu();
+        }
       }
     };
     window.addEventListener("keydown", onKey, true);
     return () => window.removeEventListener("keydown", onKey, true);
-  }, []);
+  }, [open, openMenu]);
 
   const normalized = query.trim().toLowerCase();
 
@@ -209,11 +223,7 @@ export function CommandMenu({
         <Button
           aria-label={t.commandMenu.dialog.openLabel(shortcutLabel)}
           className="size-9"
-          onClick={() => {
-            setQuery("");
-            setActiveIndex(0);
-            setOpen(true);
-          }}
+          onClick={openMenu}
           size="auto"
           type="button"
           variant="segment"
@@ -227,11 +237,7 @@ export function CommandMenu({
         <Button
           aria-label={t.commandMenu.dialog.openLabel(shortcutLabel)}
           className="h-9 min-w-44 justify-between gap-3 px-3 text-left font-normal lg:min-w-56"
-          onClick={() => {
-            setQuery("");
-            setActiveIndex(0);
-            setOpen(true);
-          }}
+          onClick={openMenu}
           size="auto"
           type="button"
           variant="segment"
@@ -247,7 +253,19 @@ export function CommandMenu({
       </div>
 
       <Dialog onOpenChange={setOpen} open={open}>
-        <DialogContent className="max-w-xl overflow-hidden p-0">
+        <DialogContent
+          className="max-w-xl overflow-hidden p-0"
+          onCloseAutoFocus={(event) => {
+            const returnTarget = returnFocusRef.current;
+            if (
+              returnTarget instanceof HTMLElement &&
+              returnTarget.isConnected
+            ) {
+              event.preventDefault();
+              returnTarget.focus();
+            }
+          }}
+        >
           <DialogHeader className="border-b border-border/80 px-5 py-4">
             <DialogTitle>{t.commandMenu.dialog.searchLabel}</DialogTitle>
             <DialogDescription>

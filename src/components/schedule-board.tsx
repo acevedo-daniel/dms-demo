@@ -384,6 +384,11 @@ export function ScheduleBoard({
     function handleShortcut(event: KeyboardEvent) {
       const target = event.target;
       if (
+        event.defaultPrevented ||
+        (target instanceof Element &&
+          target.closest(
+            '[role="dialog"], [role="alertdialog"], [role="listbox"], [role="menu"]',
+          )) ||
         target instanceof HTMLInputElement ||
         target instanceof HTMLSelectElement ||
         target instanceof HTMLTextAreaElement ||

@@ -27,6 +27,7 @@ import { NativeSelect as Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { announceWorkspaceFeedback } from "@/components/workspace-feedback";
 import { useI18n } from "@/components/i18n-provider";
+import { useFocusFirstInvalidField } from "@/components/use-focus-first-invalid-field";
 import type {
   NoteComposerPatient,
   NoteComposerTreatment,
@@ -101,6 +102,7 @@ export function NoteComposerPanel({
   }>({});
   const [isPending, setIsPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const focusFirstInvalidField = useFocusFirstInvalidField();
   const [values, setValues] = useState(() =>
     initialValues(note, fixedPatientId),
   );
@@ -154,6 +156,7 @@ export function NoteComposerPanel({
 
     if (Object.values(nextFieldErrors).some(Boolean)) {
       setFieldErrors(nextFieldErrors);
+      focusFirstInvalidField(event.currentTarget);
       setError(
         nextFieldErrors.patientId ||
           nextFieldErrors.body ||

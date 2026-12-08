@@ -29,6 +29,7 @@ import {
   toPracticeDateTime,
 } from "@/lib/demo/schedule";
 import { useI18n } from "@/components/i18n-provider";
+import { useFocusFirstInvalidField } from "@/components/use-focus-first-invalid-field";
 import { getLocalizedAppointmentNote } from "@/lib/i18n/demo-content";
 import type {
   ScheduleAppointment,
@@ -199,6 +200,7 @@ export function ScheduleContextPanel({
   );
   const [initialFormValues, setInitialFormValues] = useState(values);
   const [error, setError] = useState<string | null>(null);
+  const focusFirstInvalidField = useFocusFirstInvalidField();
   const [isDiscardOpen, setIsDiscardOpen] = useState(false);
   const [isPending, setIsPending] = useState(false);
   const [isStatusPending, setIsStatusPending] = useState(false);
@@ -236,37 +238,43 @@ export function ScheduleContextPanel({
 
   async function saveAppointment(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const form = event.currentTarget;
+
+    function rejectSubmit(message: string) {
+      setError(message);
+      focusFirstInvalidField(form);
+    }
 
     if (!values.patientId) {
-      setError(t.schedule.contextPanel.patientRequired);
+      rejectSubmit(t.schedule.contextPanel.patientRequired);
       return;
     }
 
     if (!values.treatmentId) {
-      setError(t.schedule.contextPanel.treatmentRequired);
+      rejectSubmit(t.schedule.contextPanel.treatmentRequired);
       return;
     }
 
     if (!values.date) {
-      setError(t.schedule.contextPanel.dateRequired);
+      rejectSubmit(t.schedule.contextPanel.dateRequired);
       return;
     }
 
     if (!values.time) {
-      setError(t.schedule.contextPanel.timeRequired);
+      rejectSubmit(t.schedule.contextPanel.timeRequired);
       return;
     }
 
     const startsAt = toPracticeDateTime(values.date, values.time);
 
     if (!startsAt) {
-      setError(t.schedule.contextPanel.dateTimeInvalid);
+      rejectSubmit(t.schedule.contextPanel.dateTimeInvalid);
       return;
     }
 
     const duration = Number(values.durationMinutes);
     if (!duration || duration < 15 || duration > 180 || duration % 15 !== 0) {
-      setError(t.schedule.contextPanel.durationInvalid);
+      rejectSubmit(t.schedule.contextPanel.durationInvalid);
       return;
     }
 

@@ -21,7 +21,13 @@ export const overlayNames = [
 export type OverlayName = (typeof overlayNames)[number];
 
 type Dictionary = ReturnType<typeof getDictionary>;
-type OverlayOpener = (page: Page, t: Dictionary) => Promise<Locator>;
+/** Activates a trigger: a click, or Enter on the focused trigger. */
+type Activate = (trigger: Locator) => Promise<void>;
+type OverlayOpener = (
+  page: Page,
+  t: Dictionary,
+  activate: Activate,
+) => Promise<Locator>;
 
 function visibleDialog(page: Page, role: "alertdialog" | "dialog") {
   return page.getByRole(role).filter({ visible: true }).last();
@@ -38,35 +44,43 @@ function patternOf(format: (...values: string[]) => string) {
 }
 
 const openers: Record<OverlayName, OverlayOpener> = {
-  "appointment-details": async (page, t) => {
+  "appointment-details": async (page, t, activate) => {
     await page.goto("/demo/schedule");
-    await page
-      .getByRole("button", { name: patternOf(t.schedule.openAppointmentAria) })
-      .filter({ visible: true })
-      .first()
-      .click();
+    await activate(
+      page
+        .getByRole("button", {
+          name: patternOf(t.schedule.openAppointmentAria),
+        })
+        .filter({ visible: true })
+        .first(),
+    );
 
     return page.getByRole("dialog", {
       name: t.schedule.contextPanel.detailsLabel,
     });
   },
-  "appointment-form": async (page, t) => {
+  "appointment-form": async (page, t, activate) => {
     await page.goto("/demo/schedule");
-    await page
-      .getByRole("button", { name: t.schedule.createAppointment, exact: true })
-      .filter({ visible: true })
-      .first()
-      .click();
+    await activate(
+      page
+        .getByRole("button", {
+          name: t.schedule.createAppointment,
+          exact: true,
+        })
+        .filter({ visible: true })
+        .first(),
+    );
 
     return page.getByRole("dialog", { name: t.schedule.contextTitleCreate });
   },
-  "archive-patient": async (page, t) => {
+  "archive-patient": async (page, t, activate) => {
     await page.goto(`/demo/patients/${sofiaMendezId}`);
-    await page
-      .getByRole("button", { name: t.patients.record.archivePatient })
-      .filter({ visible: true })
-      .first()
-      .click();
+    await activate(
+      page
+        .getByRole("button", { name: t.patients.record.archivePatient })
+        .filter({ visible: true })
+        .first(),
+    );
 
     return visibleDialog(page, "alertdialog");
   },
@@ -78,45 +92,48 @@ const openers: Record<OverlayName, OverlayOpener> = {
       name: t.commandMenu.dialog.searchLabel,
     });
   },
-  "daily-huddle": async (page, t) => {
+  "daily-huddle": async (page, t, activate) => {
     await page.goto("/demo/dashboard");
-    await page
-      .getByRole("button", { name: t.dashboard.huddleAction })
-      .filter({ visible: true })
-      .first()
-      .click();
+    await activate(
+      page
+        .getByRole("button", { name: t.dashboard.huddleAction })
+        .filter({ visible: true })
+        .first(),
+    );
 
     return page.getByRole("dialog", {
       name: t.dashboard.huddleDialog.title,
     });
   },
-  "navigation-sheet": async (page, t) => {
+  "navigation-sheet": async (page, t, activate) => {
     await page.goto("/demo/dashboard");
-    await page.getByRole("button", { name: t.nav.openNav }).click();
+    await activate(page.getByRole("button", { name: t.nav.openNav }));
 
     return visibleDialog(page, "dialog");
   },
-  "note-composer": async (page, t) => {
+  "note-composer": async (page, t, activate) => {
     await page.goto("/demo/notes");
-    await page
-      .getByRole("button", { name: t.notes.newNote })
-      .filter({ visible: true })
-      .first()
-      .click();
+    await activate(
+      page
+        .getByRole("button", { name: t.notes.newNote })
+        .filter({ visible: true })
+        .first(),
+    );
 
     return visibleDialog(page, "dialog");
   },
-  "patient-form": async (page, t) => {
+  "patient-form": async (page, t, activate) => {
     await page.goto("/demo/patients");
-    await page
-      .getByRole("button", { name: t.patients.addPatient })
-      .filter({ visible: true })
-      .first()
-      .click();
+    await activate(
+      page
+        .getByRole("button", { name: t.patients.addPatient })
+        .filter({ visible: true })
+        .first(),
+    );
 
     return page.getByRole("dialog", { name: t.patients.form.titleNew });
   },
-  "reset-demo": async (page, t) => {
+  "reset-demo": async (page, t, activate) => {
     await page.goto("/demo/dashboard");
     const demoMenu = page.getByRole("button", {
       name: t.controls.demoMenu.openLabel,
@@ -124,16 +141,17 @@ const openers: Record<OverlayName, OverlayOpener> = {
 
     // Below the desktop breakpoint the demo controls live in the navigation sheet.
     if (await demoMenu.isVisible()) {
-      await demoMenu.click();
+      await activate(demoMenu);
     } else {
-      await page.getByRole("button", { name: t.nav.openNav }).click();
+      await activate(page.getByRole("button", { name: t.nav.openNav }));
     }
 
-    await page
-      .getByRole("button", { name: t.controls.resetButton })
-      .filter({ visible: true })
-      .first()
-      .click();
+    await activate(
+      page
+        .getByRole("button", { name: t.controls.resetButton })
+        .filter({ visible: true })
+        .first(),
+    );
 
     return visibleDialog(page, "alertdialog");
   },
@@ -145,8 +163,37 @@ export async function openOverlay(
   overlay: OverlayName,
   locale: Locale,
 ) {
-  const dialog = await openers[overlay](page, getDictionary(locale));
+  const dialog = await openers[overlay](
+    page,
+    getDictionary(locale),
+    (trigger) => trigger.click(),
+  );
   await expect(dialog).toBeVisible();
 
   return dialog;
+}
+
+/**
+ * Opens an overlay by pressing Enter on each focused trigger and returns it
+ * with the last trigger, which should regain focus when the overlay closes.
+ * The command menu opens with its shortcut and returns no trigger.
+ */
+export async function openOverlayFromKeyboard(
+  page: Page,
+  overlay: OverlayName,
+  locale: Locale,
+) {
+  let trigger: Locator | null = null;
+  const dialog = await openers[overlay](
+    page,
+    getDictionary(locale),
+    async (locator) => {
+      await locator.focus();
+      await page.keyboard.press("Enter");
+      trigger = locator;
+    },
+  );
+  await expect(dialog).toBeVisible();
+
+  return { overlay: dialog, trigger: trigger as Locator | null };
 }
