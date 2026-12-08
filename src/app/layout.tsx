@@ -3,6 +3,7 @@ import { Geist_Mono, Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { getSiteUrl, isSearchIndexableDeployment, siteName } from "@/lib/site";
 import { getServerLocale, getServerTranslations } from "@/lib/i18n/server";
 import { I18nProvider } from "@/lib/i18n";
+import { getOpenGraphLocale } from "@/lib/i18n/locale-tags";
 import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -68,7 +69,7 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     openGraph: {
       description: t.landing.metaDescription,
-      locale: locale === "es" ? "es_AR" : "en_US",
+      locale: getOpenGraphLocale(locale),
       siteName,
       title: t.landing.metaTitle,
       type: "website",

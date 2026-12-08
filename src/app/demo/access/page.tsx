@@ -33,7 +33,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function DemoAccessPage() {
-  const [authorization, { locale }] = await Promise.all([
+  const [authorization, { t }] = await Promise.all([
     authorizeDemoRequest(await headers()),
     getServerTranslations(),
   ]);
@@ -71,7 +71,7 @@ export default async function DemoAccessPage() {
               href="/"
             >
               <ArrowLeft aria-hidden className="size-3.5" />
-              <span>{locale === "es" ? "Volver a DMS" : "Back to DMS"}</span>
+              <span>{t.access.header.backToDms}</span>
             </Link>
           </div>
         </div>
@@ -102,13 +102,13 @@ export default async function DemoAccessPage() {
                 /
               </span>
               <span className="text-xs text-muted-foreground">
-                {locale === "es" ? "Espacio de la clínica" : "Clinic Workspace"}
+                {t.access.hero.workspaceLabel}
               </span>
               <span aria-hidden className="text-border hidden sm:inline">
                 ·
               </span>
               <span className="text-[11px] font-medium text-muted-foreground hidden sm:inline">
-                {locale === "es" ? "Semana 20" : "Week 20"}
+                {t.access.hero.weekLabel}
               </span>
             </div>
 
@@ -117,15 +117,11 @@ export default async function DemoAccessPage() {
               id="demo-access-title"
               tabIndex={-1}
             >
-              {locale === "es"
-                ? "Abrir el espacio de demostración de DMS"
-                : "Open DMS Demo Workspace"}
+              {t.access.hero.title}
             </h1>
 
             <p className="mt-5 text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
-              {locale === "es"
-                ? "No se requiere cuenta, contraseña ni datos personales. Ingresa a una jornada completa de una clínica ficticia y explora el espacio con total libertad."
-                : "No account, password, or personal details required. Step directly into a full day at Atelier Dental with complete freedom to explore."}
+              {t.access.hero.description}
             </p>
 
             <div className="mt-8">
@@ -136,9 +132,7 @@ export default async function DemoAccessPage() {
                   className="size-3.5 text-accent shrink-0"
                 />
                 <span className="font-medium">
-                  {locale === "es"
-                    ? "Acceso inmediato · Demostración restablecible · Sin registro"
-                    : "Instant access · Fully resettable · Zero sign-up required"}
+                  {t.access.hero.accessSummary}
                 </span>
               </div>
             </div>
@@ -149,9 +143,7 @@ export default async function DemoAccessPage() {
                 <div className="flex items-center gap-2">
                   <KeyRound aria-hidden className="size-4 text-accent" />
                   <p className="text-xs font-semibold uppercase tracking-wider text-foreground">
-                    {locale === "es"
-                      ? "Resumen de la sesión demo"
-                      : "Demo Session Pass"}
+                    {t.access.pass.title}
                   </p>
                 </div>
                 <span className="rounded border border-border/70 bg-secondary/60 px-2 py-0.5 font-mono text-[10px] font-medium text-muted-foreground">
@@ -162,42 +154,34 @@ export default async function DemoAccessPage() {
               <dl className="mt-4 grid grid-cols-1 gap-3.5 text-xs sm:grid-cols-2">
                 <div className="border-t border-border/60 pt-3">
                   <dt className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
-                    {locale === "es" ? "Rol clínico" : "Clinical Role"}
+                    {t.access.pass.roleLabel}
                   </dt>
                   <dd className="mt-1 font-semibold text-foreground">
-                    {locale === "es"
-                      ? "Dra. Jane Smith · Odontóloga principal"
-                      : "Dr. Jane Smith · Lead Dentist"}
+                    {t.access.pass.roleValue}
                   </dd>
                 </div>
                 <div className="border-t border-border/60 pt-3">
                   <dt className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
-                    {locale === "es" ? "Fecha de la clínica" : "Clinic Date"}
+                    {t.access.pass.dateLabel}
                   </dt>
                   <dd className="mt-1 font-mono font-medium text-foreground">
-                    {locale === "es"
-                      ? "Martes, 12 de mayo de 2026"
-                      : "Tuesday, May 12, 2026"}
+                    {t.access.pass.dateValue}
                   </dd>
                 </div>
                 <div className="border-t border-border/60 pt-3">
                   <dt className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
-                    {locale === "es" ? "Vistas del espacio" : "Included Views"}
+                    {t.access.pass.viewsLabel}
                   </dt>
                   <dd className="mt-1 text-muted-foreground leading-relaxed">
-                    {locale === "es"
-                      ? "Hoy, Agenda, Pacientes, Tratamientos y Notas."
-                      : "Today, Schedule, Patients, Treatments, and Notes."}
+                    {t.access.pass.viewsValue}
                   </dd>
                 </div>
                 <div className="border-t border-border/60 pt-3">
                   <dt className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
-                    {locale === "es" ? "Restablecimiento" : "Reset Safety"}
+                    {t.access.pass.resetLabel}
                   </dt>
                   <dd className="mt-1 text-muted-foreground leading-relaxed">
-                    {locale === "es"
-                      ? "Los datos de muestra pueden volver al estado inicial con un solo clic."
-                      : "Sample data can be restored to its initial state with a single click."}
+                    {t.access.pass.resetValue}
                   </dd>
                 </div>
               </dl>
@@ -206,21 +190,15 @@ export default async function DemoAccessPage() {
               <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-border/60 pt-4 text-[11px] text-muted-foreground">
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-secondary/50 px-2.5 py-0.5 font-medium text-foreground/80">
                   <span className="size-1 rounded-full bg-foreground/50" />
-                  {locale === "es"
-                    ? "Agenda semanal de 5 días"
-                    : "5-Day Weekly Schedule"}
+                  {t.access.highlights.schedule}
                 </span>
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-secondary/50 px-2.5 py-0.5 font-medium text-foreground/80">
                   <span className="size-1 rounded-full bg-foreground/50" />
-                  {locale === "es"
-                    ? "16 Historias clínicas"
-                    : "16 Patient Records"}
+                  {t.access.highlights.patients}
                 </span>
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-secondary/50 px-2.5 py-0.5 font-medium text-foreground/80">
                   <span className="size-1 rounded-full bg-foreground/50" />
-                  {locale === "es"
-                    ? "8 Protocolos de tratamiento"
-                    : "8 Treatment Protocols"}
+                  {t.access.highlights.treatments}
                 </span>
               </div>
             </div>
@@ -239,15 +217,13 @@ export default async function DemoAccessPage() {
                     Atelier Dental
                   </span>
                   <span className="text-xs text-muted-foreground">
-                    · {locale === "es" ? "Agenda de hoy" : "Today schedule"}
+                    · {t.access.preview.todayLabel}
                   </span>
                 </div>
                 <div className="flex items-center gap-2 text-xs text-muted-foreground">
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-surface px-2.5 py-0.5 border border-border/70 text-[11px] font-medium text-foreground">
                     <span className="size-1.5 rounded-full bg-accent" />
-                    {locale === "es"
-                      ? "Espacio clínico activo"
-                      : "Live Clinical Space"}
+                    {t.access.preview.liveLabel}
                   </span>
                 </div>
               </div>
@@ -255,11 +231,7 @@ export default async function DemoAccessPage() {
               {/* Embedded Screenshot with soft border */}
               <div className="p-2 sm:p-3 bg-secondary/10">
                 <Image
-                  alt={
-                    locale === "es"
-                      ? "DMS Vista de Hoy mostrando el próximo turno, agenda diaria, seguimientos y notas recientes para la clínica ficticia"
-                      : "DMS Today View showing next appointment, daily schedule, follow-ups, and recent notes"
-                  }
+                  alt={t.access.preview.screenshotAlt}
                   className="aspect-[4/3] w-full rounded-[var(--radius-lg)] border border-border/80 object-cover object-left-top shadow-xs"
                   priority
                   sizes="(min-width: 1024px) 58vw, 100vw"
@@ -271,22 +243,14 @@ export default async function DemoAccessPage() {
               <figcaption className="flex flex-wrap justify-between items-center gap-x-4 gap-y-1.5 border-t border-border/60 bg-surface/95 px-4 py-3 text-xs text-muted-foreground sm:px-5">
                 <div className="flex items-center gap-2 font-medium text-foreground">
                   <CalendarDays aria-hidden className="size-3.5 text-accent" />
-                  <span>
-                    {locale === "es"
-                      ? "Hoy · Martes, 12 de mayo de 2026"
-                      : "Today · Tuesday, May 12, 2026"}
-                  </span>
+                  <span>{t.access.preview.dateCaption}</span>
                 </div>
                 <div className="flex items-center gap-3">
                   <span className="text-xs text-muted-foreground">
-                    {locale === "es"
-                      ? "Atelier Dental · Espacio operativo"
-                      : "Atelier Dental · Operating Surface"}
+                    {t.access.preview.surfaceLabel}
                   </span>
                   <span className="hidden sm:inline-flex rounded-full border border-border/70 bg-secondary/50 px-2 py-0.5 text-[10px] font-medium text-foreground/80">
-                    {locale === "es"
-                      ? "Base estándar de la clínica"
-                      : "Clinical Standard"}
+                    {t.access.preview.standardLabel}
                   </span>
                 </div>
               </figcaption>
@@ -300,18 +264,14 @@ export default async function DemoAccessPage() {
               <div>
                 <div className="flex items-center gap-1.5">
                   <span className="text-xs font-semibold text-foreground">
-                    {locale === "es"
-                      ? "Próximo: Alex Quinn"
-                      : "Up Next: Alex Quinn"}
+                    {t.access.preview.upNext}
                   </span>
                   <span className="text-[10px] text-muted-foreground">
                     · 09:30
                   </span>
                 </div>
                 <p className="text-[11px] text-muted-foreground">
-                  {locale === "es"
-                    ? "Higiene dental · Sillón 1"
-                    : "Dental Hygiene · Operatory 1"}
+                  {t.access.preview.upNextDetail}
                 </p>
               </div>
             </div>

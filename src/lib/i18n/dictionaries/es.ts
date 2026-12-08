@@ -211,6 +211,187 @@ export const esDictionary: Dictionary = {
     footerRights: "DMS Atelier Dental · Todos los derechos reservados.",
     footerFictional:
       "Espacio de demostración con datos y pacientes estrictamente ficticios.",
+    header: {
+      sectionsNavLabel: "Secciones de la página",
+      spaceLabel: "Espacio clínico",
+      environmentLabel: "Entorno Atelier",
+    },
+    hero: {
+      operatoryLabel: "Operatoria clínica",
+      weekRange: "Semana del 11 al 15 de mayo de 2026",
+      accessNote: "Acceso inmediato · Sin contraseñas requeridas",
+      scheduleLabel: "Agenda semanal",
+      scheduleMeta: "Atención en sillones · Vista de 5 días",
+      screenshotAlt:
+        "Agenda de DMS con la semana de trabajo de Atelier Dental y turnos distribuidos en cinco días",
+      screenshotCaption: "Agenda · 11 al 15 de mayo de 2026",
+      workspaceLabel: "Espacio de trabajo Atelier Dental",
+      continuityLabel: "Continuidad operativa en clínica",
+      appointmentSample: "Examen integral · 09:30 · Sillón 1",
+      handoverNoteLabel: "Nota de pase de guardia",
+      handoverNoteTime: "Hoy · 09:45",
+      handoverNoteBody:
+        "Dra. Jane Smith: Control de profilaxis de rutina confirmado",
+    },
+    metrics: {
+      blocksLabel: "Bloques de agenda precisos",
+      blocksDesc: "Alineados con el ritmo clínico habitual",
+      conflictsLabel: "Conflictos o solapamientos de sillón",
+      conflictsDesc: "Prevención garantizada de dobles reservas",
+      contextLabel: "Contexto clínico preservado",
+      contextDesc: "Historial y alertas vinculados de forma permanente",
+      rhythmValue: "Continuo",
+      rhythmLabel: "Ritmo de trabajo clínico",
+      rhythmDesc: "Transición fluida entre recepción y gabinetes",
+    },
+    workflow: {
+      scheduleStep: "Agenda",
+      scheduleOperatory: "Sillón 1 · Turno mañana",
+      scheduleDate: "Martes, 12 de mayo",
+      scheduleAppointment: "Sofia Rossi · Examen integral",
+      scheduleDuration: "Sillón 1 · 45 min de duración base",
+      scheduleCoordination: "Coordinación de sillones de atención",
+      scheduleResolution: "Resolución de grilla en 30 min",
+      patientsStep: "Pacientes",
+      patientsRecord: "PT-0081 · 3 visitas registradas",
+      patientsAllergy: "Alergia a la penicilina",
+      patientsPreference: "Prefiere turnos por la mañana",
+      patientsTimeline: "Línea de tiempo clínica directa",
+      patientsHistory: "Historial preservado",
+      protocolsStep: "Protocolos",
+      protocolsName: "Examen integral y limpieza",
+      protocolsCategory: "Atención preventiva · Protocolo clínico",
+      protocolsPreload: "Precarga la duración del turno automáticamente",
+      protocolsStandard: "Protocolos estándar de Atelier",
+      handoverStep: "Guardia",
+      handoverPatient: "Sofia Rossi · Pase en sillón",
+      handoverTime: "Hoy · 09:45",
+      handoverBody:
+        "La paciente prefiere turnos por la mañana. Se agendó control semestral de profilaxis para noviembre. Se verificó el odontograma de restauraciones.",
+      handoverAuthor: "Registrado por Dra. Jane Smith",
+      handoverVerified: "Entrada de sesión verificada",
+    },
+    journey: {
+      title: "Recorrido clínico coordinado · Una mañana habitual en Atelier",
+      summary: "4 etapas operativas · Sin registros fragmentados",
+      receptionTitle: "Recepción e identificación",
+      receptionDesc:
+        "La paciente llega a recepción. Se confirma su identidad y se visualiza de inmediato la alerta por alergia a la penicilina.",
+      operatoryTitle: "Asignación de sillón",
+      operatoryDesc:
+        "Se asigna el Sillón 1 a las 09:30. Bloque de 45 minutos reservado en la agenda semanal sin riesgo de superposición.",
+      protocolTitle: "Guía por protocolo",
+      protocolDesc:
+        "El protocolo de examen integral precarga los tiempos y parámetros habituales del procedimiento.",
+      handoverTitle: "Pase de guardia y próximo turno",
+      handoverDesc:
+        "Se asienta la nota clínica al pie del sillón. El turno de control a los 6 meses queda agendado antes de que la paciente deje recepción.",
+    },
+    engineering: {
+      serverComponents: "Server Components por diseño",
+      designTokens: "Tokens sin sobrecarga en runtime",
+      typescriptLabel: "TypeScript estricto",
+      schemaValidation: "Validación de esquemas de punta a punta",
+      responsiveCoverage: "Cobertura responsive multidispositivo",
+    },
+    manifesto: {
+      quote:
+        "“En un consultorio de ritmo ágil, la claridad no es un capricho estético: es un principio de seguridad para el paciente. DMS elimina el ruido visual y los elementos superfluos para que el equipo clínico dedique toda su atención a lo verdaderamente importante: las personas.”",
+      authorName: "Dra. Jane Smith",
+      authorRole: "Directora de Operaciones Clínicas · Atelier Dental",
+      standard:
+        "Estándar Operativo Atelier Dental · Arquitectura clínica a medida",
+      ergonomicsLabel: "Ergonomía serena",
+      ergonomicsTitle: "Interfaces calmas",
+      ergonomicsDesc:
+        "Los gabinetes de atención demandan concentración y serenidad. Sin ventanas emergentes, sin elementos publicitarios ni menús innecesarios.",
+      rhythmLabel: "Ritmo temporal",
+      rhythmTitle: "Cadencia estructurada",
+      rhythmDesc:
+        "Diseñado en torno a intervalos realistas de 30 minutos que contemplan tiempos de esterilización, preparación de sillón y consulta con el paciente.",
+      reliabilityLabel: "Confiabilidad rigurosa",
+      reliabilityTitle: "Sincronización transaccional",
+      reliabilityDesc:
+        "Persistencia inmediata respaldada por integridad relacional, manteniendo a recepción y a los odontólogos en continua sincronía.",
+    },
+    demo: {
+      scheduleItem:
+        "Agenda de cinco días y múltiples sillones con turnos en vivo",
+      patientsItem:
+        "Dieciséis fichas de pacientes con alertas médicas e historial de visitas",
+      treatmentsItem:
+        "Catálogo clínico de tratamientos con duraciones de referencia",
+      notesItem:
+        "Notas cronológicas de pase de guardia con autoría profesional",
+      sessionSummary:
+        "Sesión instantánea preconfigurada · Entorno seguro de muestra · Datos reajustables",
+      passTitle: "Pase de acreditación clínica",
+      passVerified: "Sesión verificada",
+      passRoleLabel: "Rol en clínica",
+      passRoleValue: "Directora de Operaciones Clínicas",
+      passIdentityLabel: "Identidad de sesión",
+      passIdentityValue: "Dra. Jane Smith · Directora Médica",
+      passDateLabel: "Fecha del espacio",
+      passDateValue: "Martes, 12 de mayo de 2026",
+      passPrivacyLabel: "Resguardo de privacidad",
+      passPrivacyValue: "Entorno clínico aislado",
+      passFootnote: "Acceso directo sin claves · Entorno de práctica aislado",
+    },
+    footer: {
+      description:
+        "Un espacio de gestión clínica enfocado, concebido para el ritmo semanal del consultorio. Turnos diarios, fichas de pacientes, catálogo de tratamientos y notas de pase de guardia unificados en un entorno sereno.",
+      privacyNote: "Entorno clínico sintético con privacidad garantizada",
+      viewsHeading: "Vistas del espacio",
+      viewsSchedule: "Agenda · Vista semanal de 5 días",
+      viewsToday: "Hoy · Agenda del día",
+      viewsPatients: "Pacientes · Directorio e historial",
+      viewsTreatments: "Tratamientos · Catálogo clínico",
+      viewsNotes: "Notas · Pases de guardia y evoluciones",
+      standardsHeading: "Sistemas y estándares",
+      standardsServerRendered: "Interfaz ágil renderizada en servidor",
+      standardsNoOverlap: "Agenda sin riesgo de solapamiento",
+      standardsFeedback: "Respuesta inmediata en cada acción",
+      standardsIsolatedSessions: "Sesiones de demostración aisladas",
+      standardsAccessibility: "Accesibilidad completa WCAG AA",
+      evaluationHeading: "Evaluación",
+      evaluationNoSignUp: "Sin registro ni formularios",
+      evaluationReset: "Restablecimiento de datos en un clic",
+      evaluationNoRealData: "Sin datos reales de pacientes",
+      copyright:
+        "© 2026 Atelier Dental. Diseñado para la continuidad operativa en la práctica clínica.",
+      engineeringLabel: "Ingeniería a medida",
+      systemsDesignLabel: "Diseño de sistemas clínicos",
+    },
+    engineeringSignals: [
+      {
+        badge: "Sincronización clínica",
+        description:
+          "Un ritmo clínico semanal ordenado en bloques de 30 minutos. Evita superposiciones y desajustes de sillón con total claridad.",
+        label: "Agenda sincronizada",
+        spec: "16 pacientes · 8 tratamientos · ciclo de 5 días",
+      },
+      {
+        badge: "Solidez del registro clínico",
+        description:
+          "Consistencia inmediata entre la recepción y los sillones de atención. Cada turno, cambio de estado y nota clínica queda preservado de forma segura.",
+        label: "Integridad relacional",
+        spec: "Registro unificado · Sincronización inmediata",
+      },
+      {
+        badge: "Ergonomía de alto contraste",
+        description:
+          "Diseñado para el ritmo intenso de la práctica clínica. Navegación fluida, tipografía de alto contraste y control completo por teclado.",
+        label: "Accesible por diseño",
+        spec: "Legibilidad clínica y control ágil por teclado",
+      },
+      {
+        badge: "Demostración clínica confidencial",
+        description:
+          "Exploración operativa completa con resguardo total de la privacidad. Datos de muestra aislados sin exposición de información real.",
+        label: "Espacio protegido",
+        spec: "Cohorte ficticia de Atelier · Sin datos personales reales",
+      },
+    ],
   },
   access: {
     metaTitle: "Acceso a la demostración",
@@ -234,6 +415,51 @@ export const esDictionary: Dictionary = {
     },
     footerFictional:
       "Todos los datos de pacientes, turnos y profesionales son ficticios.",
+    header: {
+      backToDms: "Volver a DMS",
+    },
+    hero: {
+      workspaceLabel: "Espacio de la clínica",
+      weekLabel: "Semana 20",
+      title: "Abrir el espacio de demostración de DMS",
+      description:
+        "No se requiere cuenta, contraseña ni datos personales. Ingresa a una jornada completa de una clínica ficticia y explora el espacio con total libertad.",
+      accessSummary:
+        "Acceso inmediato · Demostración restablecible · Sin registro",
+    },
+    pass: {
+      title: "Resumen de la sesión demo",
+      roleLabel: "Rol clínico",
+      roleValue: "Dra. Jane Smith · Odontóloga principal",
+      dateLabel: "Fecha de la clínica",
+      dateValue: "Martes, 12 de mayo de 2026",
+      viewsLabel: "Vistas del espacio",
+      viewsValue: "Hoy, Agenda, Pacientes, Tratamientos y Notas.",
+      resetLabel: "Restablecimiento",
+      resetValue:
+        "Los datos de muestra pueden volver al estado inicial con un solo clic.",
+    },
+    highlights: {
+      schedule: "Agenda semanal de 5 días",
+      patients: "16 Historias clínicas",
+      treatments: "8 Protocolos de tratamiento",
+    },
+    preview: {
+      todayLabel: "Agenda de hoy",
+      liveLabel: "Espacio clínico activo",
+      screenshotAlt:
+        "DMS Vista de Hoy mostrando el próximo turno, agenda diaria, seguimientos y notas recientes para la clínica ficticia",
+      dateCaption: "Hoy · Martes, 12 de mayo de 2026",
+      surfaceLabel: "Atelier Dental · Espacio operativo",
+      standardLabel: "Base estándar de la clínica",
+      upNext: "Próximo: Alex Quinn",
+      upNextDetail: "Higiene dental · Sillón 1",
+    },
+    button: {
+      openError: "No se pudo abrir el espacio de demostración. Reintentá.",
+      opening: "Abriendo espacio…",
+      open: "Abrir espacio de demostración",
+    },
   },
   guide: {
     badge: "Guía de la clínica",
@@ -504,5 +730,15 @@ export const esDictionary: Dictionary = {
     emptyTitle: "No hay notas clínicas.",
     emptyDesc:
       "No se encontraron registros que coincidan con la búsqueda o el filtro seleccionado.",
+  },
+  notFound: {
+    metaTitle: "Página no encontrada",
+    metaDescription:
+      "La ruta solicitada no está disponible en el espacio de trabajo de DMS.",
+    heading: "Esta página no está disponible.",
+    description:
+      "No encontramos la ruta solicitada. Volvé al inicio de DMS o abrí el espacio de demostración para continuar.",
+    openDemo: "Abrir espacio de demostración",
+    backToDms: "Volver a DMS",
   },
 };

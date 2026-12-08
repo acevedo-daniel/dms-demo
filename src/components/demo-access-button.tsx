@@ -9,7 +9,7 @@ import { useI18n } from "@/lib/i18n";
 
 export function DemoAccessButton() {
   const router = useRouter();
-  const { locale } = useI18n();
+  const { t } = useI18n();
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
 
@@ -24,23 +24,14 @@ export function DemoAccessButton() {
       } | null;
 
       if (!response.ok) {
-        throw new Error(
-          payload?.error ??
-            (locale === "es"
-              ? "No se pudo abrir el espacio de demostración. Reintentá."
-              : "Could not open demo workspace. Try again."),
-        );
+        throw new Error(payload?.error ?? t.access.button.openError);
       }
 
       router.push("/demo/dashboard");
       router.refresh();
     } catch (cause) {
       setError(
-        cause instanceof Error
-          ? cause.message
-          : locale === "es"
-            ? "No se pudo abrir el espacio de demostración. Reintentá."
-            : "Could not open demo workspace. Try again.",
+        cause instanceof Error ? cause.message : t.access.button.openError,
       );
     } finally {
       setIsLoading(false);
@@ -56,13 +47,7 @@ export function DemoAccessButton() {
         onClick={openDemoWorkspace}
         size="lg"
       >
-        {isLoading
-          ? locale === "es"
-            ? "Abriendo espacio…"
-            : "Opening workspace…"
-          : locale === "es"
-            ? "Abrir espacio de demostración"
-            : "Open demo workspace"}
+        {isLoading ? t.access.button.opening : t.access.button.open}
         {!isLoading ? <ArrowRight aria-hidden className="size-4" /> : null}
       </Button>
       <p
