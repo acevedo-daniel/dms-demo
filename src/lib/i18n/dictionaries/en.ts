@@ -505,6 +505,8 @@ export const enDictionary: Dictionary = {
       emptyTitle: "No appointments scheduled for today.",
       emptyAction: "New appointment",
       viewInSchedule: "View in schedule",
+      viewAppointmentAria: (patientName: string, time: string) =>
+        `View appointment for ${patientName} at ${time} in schedule`,
     },
     needsAttention: {
       badge: "Follow-up",
@@ -521,6 +523,39 @@ export const enDictionary: Dictionary = {
       emptyTitle: "No notes recorded today.",
       emptyDesc: "No clinical handover notes issued during today's shift.",
       emptyAction: "Write note",
+    },
+    loadingLabel: "Loading Today",
+    loadError: {
+      title: "Could not load workspace data.",
+      description:
+        "Sample data is temporarily unavailable. Retry to reload today's schedule.",
+      retry: "Retry",
+    },
+    header: {
+      eyebrow: "Daily operational view",
+      practiceTimeLabel: "Practice time",
+      sessionLabel: "Active clinical session",
+      newAppointment: "New appointment",
+    },
+    summary: {
+      todayLabel: "Today's Schedule",
+      clinicalHours: "09:00 – 16:30 clinical day",
+      frontDeskLabel: "Front Desk Tracking",
+      toConfirm: "to confirm",
+      awaitingConfirmation: "Awaiting patient confirmation",
+      allConfirmed: "All appointments confirmed",
+      operatoryLabel: "Operatory Allocation",
+      operatoriesActive: "Chairs 1 & 2 operational",
+      operatoryFlow: "Continuous flow across operatories",
+      visitCount: (count: number) => (count === 1 ? "Visit" : "Visits"),
+    },
+    upNext: {
+      immediateCare: "· Immediate care",
+      operatoryAssigned: (operatory: number) =>
+        `Operatory ${operatory} · Assigned`,
+    },
+    notes: {
+      authorName: "Dr. Jane Smith",
     },
   },
   schedule: {
@@ -596,6 +631,12 @@ export const enDictionary: Dictionary = {
       confirmed: "Appointment confirmed.",
       arrived: "Arrival marked in reception.",
     },
+    loadingLabel: "Loading schedule",
+    loadError: {
+      title: "Could not load schedule.",
+      description: "Sample data is temporarily unavailable. Retry.",
+      retry: "Retry",
+    },
   },
   patients: {
     metaTitle: "Patients · Directory",
@@ -646,6 +687,53 @@ export const enDictionary: Dictionary = {
       tabAppointments: "Appointments",
       tabNotes: "Notes",
       emptyActivity: "No activity recorded for this patient.",
+      loadingLabel: "Loading patient record",
+      notFoundTitle: "Patient not found",
+      schedulingPref: {
+        none: "Flexible schedule",
+        morning: "Prefers morning slots",
+        afternoon: "Prefers afternoon slots",
+        flexible: "Flexible schedule",
+      },
+      alerts: {
+        none: "No clinical alert recorded",
+        penicillin: "Penicillin allergy",
+        latex: "Latex sensitivity",
+        hypertension: "Controlled hypertension",
+        anticoagulants: "Anticoagulant therapy",
+      },
+      eyebrow: "Patient Record",
+      loadError: {
+        title: "Could not load patient record.",
+        description:
+          "Patient data is currently unavailable. Please retry or return to the directory.",
+        backToPatients: "Back to Patients",
+      },
+      breadcrumbPatients: "Patients",
+      archivedBadge: "Archived",
+      scheduleAppointment: "Schedule appointment",
+      edit: "Edit",
+      summaryLabel: "Patient summary",
+      alertLabel: "Clinical Alert",
+      alertPrecautions: "Verify clinical precautions prior to procedure",
+      alertStandard: "Standard clinical protocol applies",
+      visitsLabel: "Completed visits",
+      visitsDesc: "Completed appointments at Atelier Dental",
+      schedulingPrefLabel: "Scheduling preference",
+      schedulingPrefDesc: "Patient's preferred appointment window",
+      upcomingLabel: "Upcoming appointment and protocol",
+      nextAppointmentLabel: "Next appointment",
+      viewInSchedule: "View in schedule",
+      linkedTreatmentLabel: "Linked treatment",
+      viewTreatment: "View treatment",
+      scheduledCareLabel: "Scheduled care",
+      noUpcomingTitle: "No upcoming visits scheduled.",
+      noUpcomingDesc:
+        "Future visits will be displayed here, differentiated from historical timeline.",
+      bookAppointment: "Schedule appointment",
+      archivedNotice: (date: string) =>
+        `Record archived on ${date}. This record is read-only and preserved for clinical reference.`,
+      visitCount: (count: number) => (count === 1 ? "visit" : "visits"),
     },
     form: {
       titleNew: "Add patient",
@@ -669,6 +757,7 @@ export const enDictionary: Dictionary = {
       feedbackCreated: "Patient added to directory.",
       feedbackUpdated: "Patient record updated.",
     },
+    loadingLabel: "Loading patient directory",
   },
   treatments: {
     metaTitle: "Treatments · Clinical catalog",
@@ -689,6 +778,28 @@ export const enDictionary: Dictionary = {
     emptyTitle: "No treatments found.",
     emptyDesc: "Try adjusting your search query or select another specialty.",
     minutes: "min",
+    loadingLabel: "Loading treatment catalog",
+    loadError: {
+      eyebrow: "Treatment Catalog",
+      title: "Could not load treatment catalog.",
+      description: "Catalog data is currently unavailable. Please retry.",
+      retry: "Retry",
+    },
+    header: {
+      eyebrow: "Treatment Catalog",
+      protocolsLabel: "protocols",
+      specialtiesLabel: "specialties",
+    },
+    summary: {
+      formularyLabel: "Clinical Formulary",
+      standardProtocols: "standard protocols",
+      chairTimeLabel: "Chair Time",
+      chairTimeDesc: "Reference durations to avoid scheduling conflicts",
+      schedulingLabel: "Scheduling Coordination",
+      schedulingValue: "Direct booking",
+      schedulingDesc: "Automatic duration filling on weekly schedule",
+      specialtiesCount: (count: number) => `Across ${count} dental specialties`,
+    },
   },
   notes: {
     metaTitle: "Notes · Clinical handover log",
@@ -720,6 +831,13 @@ export const enDictionary: Dictionary = {
     },
     emptyTitle: "No clinical notes.",
     emptyDesc: "No records found matching the search query or selected filter.",
+    loadingLabel: "Loading patient notes",
+    loadError: {
+      eyebrow: "Clinical Notes",
+      title: "Could not load clinical notes.",
+      description: "Clinical note data is currently unavailable. Please retry.",
+      retry: "Retry",
+    },
   },
   notFound: {
     metaTitle: "Page Not Found",

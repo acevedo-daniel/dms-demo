@@ -88,23 +88,17 @@ export default async function DashboardPage() {
             className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-foreground"
             id="dashboard-error-title"
           >
-            {locale === "es"
-              ? "No se pudieron cargar los datos del espacio."
-              : "Could not load workspace data."}
+            {t.dashboard.loadError.title}
           </h1>
           <p className="mt-3 leading-7 text-muted-foreground">
-            {locale === "es"
-              ? "Los datos de muestra no están disponibles temporalmente. Reintente para recargar la agenda del día."
-              : "Sample data is temporarily unavailable. Retry to reload today's schedule."}
+            {t.dashboard.loadError.description}
           </p>
           <Button
             asChild
             className="mt-6 font-semibold shadow-xs"
             variant="outline"
           >
-            <Link href="/demo/dashboard">
-              {locale === "es" ? "Reintentar" : "Retry"}
-            </Link>
+            <Link href="/demo/dashboard">{t.dashboard.loadError.retry}</Link>
           </Button>
         </section>
       </main>
@@ -128,9 +122,7 @@ export default async function DashboardPage() {
         <div>
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
             <span className="font-semibold uppercase tracking-wider text-accent">
-              {locale === "es"
-                ? "Vista operativa diaria"
-                : "Daily operational view"}
+              {t.dashboard.header.eyebrow}
             </span>
             <span className="text-muted-foreground/40">·</span>
             <span className="font-medium text-foreground">Atelier Dental</span>
@@ -146,7 +138,7 @@ export default async function DashboardPage() {
               ·
             </span>
             <span className="text-xs text-muted-foreground">
-              {locale === "es" ? "Hora de clínica" : "Practice time"}{" "}
+              {t.dashboard.header.practiceTimeLabel}{" "}
               <span className="font-mono font-medium text-foreground">
                 {formatDemoTime(getDemoClock(), locale)}
               </span>
@@ -159,9 +151,7 @@ export default async function DashboardPage() {
             </span>
             <span className="hidden sm:inline-flex items-center gap-1.5 text-xs text-muted-foreground font-medium">
               <span className="size-1.5 rounded-full bg-accent" />
-              {locale === "es"
-                ? "Sesión clínica activa"
-                : "Active clinical session"}
+              {t.dashboard.header.sessionLabel}
             </span>
           </p>
         </div>
@@ -175,7 +165,7 @@ export default async function DashboardPage() {
           <Button asChild className="h-10 px-4 font-semibold shadow-xs">
             <Link href="/demo/schedule?create=1">
               <CalendarPlus aria-hidden className="size-4" />
-              {locale === "es" ? "Nuevo turno" : "New appointment"}
+              {t.dashboard.header.newAppointment}
             </Link>
           </Button>
         </div>
@@ -185,22 +175,14 @@ export default async function DashboardPage() {
       <div className="mt-6 grid grid-cols-1 divide-y divide-border/60 rounded-[var(--radius-lg)] border border-border/80 bg-card/40 shadow-xs sm:grid-cols-3 sm:divide-x sm:divide-y-0">
         <div className="p-4 sm:p-5">
           <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-            {locale === "es" ? "Agenda del día" : "Today's Schedule"}
+            {t.dashboard.summary.todayLabel}
           </p>
           <p className="mt-1 font-display text-xl font-semibold tracking-tight text-foreground">
             {dashboard.today.length}{" "}
-            {locale === "es"
-              ? dashboard.today.length === 1
-                ? "Consulta"
-                : "Consultas"
-              : dashboard.today.length === 1
-                ? "Visit"
-                : "Visits"}
+            {t.dashboard.summary.visitCount(dashboard.today.length)}
           </p>
           <p className="mt-0.5 text-xs text-muted-foreground">
-            {locale === "es"
-              ? "09:00 – 16:30 jornada clínica"
-              : "09:00 – 16:30 clinical day"}
+            {t.dashboard.summary.clinicalHours}
           </p>
         </div>
 
@@ -212,41 +194,28 @@ export default async function DashboardPage() {
               <span className="size-1.5 rounded-full bg-muted-foreground/60" />
             )}
             <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-              {locale === "es"
-                ? "Seguimiento de recepción"
-                : "Front Desk Tracking"}
+              {t.dashboard.summary.frontDeskLabel}
             </p>
           </div>
           <p className="mt-1 font-display text-xl font-semibold tracking-tight text-foreground">
-            {dashboard.needsAttention.length}{" "}
-            {locale === "es" ? "por confirmar" : "to confirm"}
+            {dashboard.needsAttention.length} {t.dashboard.summary.toConfirm}
           </p>
           <p className="mt-0.5 text-xs text-muted-foreground">
             {dashboard.needsAttention.length
-              ? locale === "es"
-                ? "A la espera de confirmación"
-                : "Awaiting patient confirmation"
-              : locale === "es"
-                ? "Todos los turnos confirmados"
-                : "All appointments confirmed"}
+              ? t.dashboard.summary.awaitingConfirmation
+              : t.dashboard.summary.allConfirmed}
           </p>
         </div>
 
         <div className="p-4 sm:p-5">
           <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-            {locale === "es"
-              ? "Distribución de sillones"
-              : "Operatory Allocation"}
+            {t.dashboard.summary.operatoryLabel}
           </p>
           <p className="mt-1 font-display text-xl font-semibold tracking-tight text-foreground">
-            {locale === "es"
-              ? "Sillones 1 y 2 operativos"
-              : "Chairs 1 & 2 operational"}
+            {t.dashboard.summary.operatoriesActive}
           </p>
           <p className="mt-0.5 text-xs text-muted-foreground">
-            {locale === "es"
-              ? "Flujo continuo entre gabinetes"
-              : "Continuous flow across operatories"}
+            {t.dashboard.summary.operatoryFlow}
           </p>
         </div>
       </div>
@@ -262,9 +231,7 @@ export default async function DashboardPage() {
                 </span>
                 <span className="inline-flex size-1.5 rounded-full bg-accent" />
                 <span className="text-xs text-muted-foreground hidden sm:inline">
-                  {locale === "es"
-                    ? "· Atención inmediata"
-                    : "· Immediate care"}
+                  {t.dashboard.upNext.immediateCare}
                 </span>
               </div>
               <div className="mt-3 flex flex-wrap items-baseline gap-x-3.5 gap-y-2">
@@ -309,9 +276,9 @@ export default async function DashboardPage() {
                     aria-hidden
                     className="size-3 text-muted-foreground"
                   />
-                  {locale === "es"
-                    ? `Sillón ${dashboard.upNext.operatory} · Asignado`
-                    : `Operatory ${dashboard.upNext.operatory} · Assigned`}
+                  {t.dashboard.upNext.operatoryAssigned(
+                    dashboard.upNext.operatory,
+                  )}
                 </Badge>
                 <AppointmentStatus
                   locale={locale}
@@ -439,11 +406,10 @@ export default async function DashboardPage() {
                         className="text-xs font-medium hover:bg-secondary"
                       >
                         <Link
-                          aria-label={
-                            locale === "es"
-                              ? `Ver turno de ${appointment.patientName} a las ${formatDemoTime(appointment.startsAt, locale)} en la agenda`
-                              : `View appointment for ${appointment.patientName} at ${formatDemoTime(appointment.startsAt, locale)} in schedule`
-                          }
+                          aria-label={t.dashboard.todayAgenda.viewAppointmentAria(
+                            appointment.patientName,
+                            formatDemoTime(appointment.startsAt, locale),
+                          )}
                           href={scheduleHref(appointment)}
                         >
                           {t.dashboard.todayAgenda.viewInSchedule}
@@ -637,7 +603,7 @@ export default async function DashboardPage() {
                       {formatDemoDate(note.createdAt, locale)}
                     </span>
                     <span className="font-medium text-foreground/70">
-                      {locale === "es" ? "Dra. Jane Smith" : "Dr. Jane Smith"}
+                      {t.dashboard.notes.authorName}
                     </span>
                   </div>
                 </div>

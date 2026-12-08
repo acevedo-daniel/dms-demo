@@ -29,7 +29,7 @@ type TreatmentsPageProps = {
 export default async function TreatmentsPage({
   searchParams,
 }: TreatmentsPageProps) {
-  const [{ locale, t }, treatments, parameters] = await Promise.all([
+  const [{ t }, treatments, parameters] = await Promise.all([
     getServerTranslations(),
     loadTreatmentCatalog(),
     searchParams,
@@ -44,9 +44,7 @@ export default async function TreatmentsPage({
         >
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
             <span className="font-semibold uppercase tracking-wider text-accent">
-              {locale === "es"
-                ? "Catálogo de tratamientos"
-                : "Treatment Catalog"}
+              {t.treatments.loadError.eyebrow}
             </span>
             <span className="text-muted-foreground/40">·</span>
             <span>Atelier Dental</span>
@@ -55,19 +53,13 @@ export default async function TreatmentsPage({
             className="mt-3 text-2xl font-semibold tracking-tight text-foreground"
             id="treatments-error-title"
           >
-            {locale === "es"
-              ? "No se pudo cargar el catálogo de tratamientos."
-              : "Could not load treatment catalog."}
+            {t.treatments.loadError.title}
           </h1>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            {locale === "es"
-              ? "Los datos del catálogo no están disponibles en este momento. Por favor reintentá."
-              : "Catalog data is currently unavailable. Please retry."}
+            {t.treatments.loadError.description}
           </p>
           <Button asChild className="mt-6 font-semibold" variant="outline">
-            <Link href="/demo/treatments">
-              {locale === "es" ? "Reintentar" : "Retry"}
-            </Link>
+            <Link href="/demo/treatments">{t.treatments.loadError.retry}</Link>
           </Button>
         </section>
       </main>
@@ -85,9 +77,7 @@ export default async function TreatmentsPage({
         <div>
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
             <span className="font-semibold uppercase tracking-wider text-accent">
-              {locale === "es"
-                ? "Catálogo de tratamientos"
-                : "Treatment Catalog"}
+              {t.treatments.header.eyebrow}
             </span>
             <span className="text-muted-foreground/40">·</span>
             <span>Atelier Dental</span>
@@ -104,13 +94,13 @@ export default async function TreatmentsPage({
             <span className="font-semibold text-foreground">
               {treatments.length}
             </span>{" "}
-            {locale === "es" ? "protocolos" : "protocols"}
+            {t.treatments.header.protocolsLabel}
           </div>
           <div className="rounded-full border border-border/70 bg-secondary/60 px-3 py-1 font-mono text-xs text-muted-foreground">
             <span className="font-semibold text-foreground">
               {uniqueCategories.length}
             </span>{" "}
-            {locale === "es" ? "especialidades" : "specialties"}
+            {t.treatments.header.specialtiesLabel}
           </div>
         </div>
       </header>
@@ -122,46 +112,37 @@ export default async function TreatmentsPage({
       >
         <div className="p-4 sm:p-5">
           <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-            {locale === "es" ? "Vademécum clínico" : "Clinical Formulary"}
+            {t.treatments.summary.formularyLabel}
           </p>
           <p className="mt-1 font-display text-xl font-semibold tracking-tight text-foreground">
-            {treatments.length}{" "}
-            {locale === "es" ? "protocolos estándar" : "standard protocols"}
+            {treatments.length} {t.treatments.summary.standardProtocols}
           </p>
           <p className="mt-0.5 text-xs text-muted-foreground">
-            {locale === "es"
-              ? `En ${uniqueCategories.length} especialidades odontológicas`
-              : `Across ${uniqueCategories.length} dental specialties`}
+            {t.treatments.summary.specialtiesCount(uniqueCategories.length)}
           </p>
         </div>
 
         <div className="p-4 sm:p-5">
           <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-            {locale === "es" ? "Tiempos de sillón" : "Chair Time"}
+            {t.treatments.summary.chairTimeLabel}
           </p>
           <p className="mt-1 font-display text-xl font-semibold tracking-tight text-foreground">
             {t.treatments.standardsLedger.standardDuration}
           </p>
           <p className="mt-0.5 text-xs text-muted-foreground">
-            {locale === "es"
-              ? "Duraciones de referencia para evitar superposiciones"
-              : "Reference durations to avoid scheduling conflicts"}
+            {t.treatments.summary.chairTimeDesc}
           </p>
         </div>
 
         <div className="p-4 sm:p-5">
           <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-            {locale === "es"
-              ? "Coordinación de turnos"
-              : "Scheduling Coordination"}
+            {t.treatments.summary.schedulingLabel}
           </p>
           <p className="mt-1 font-display text-xl font-semibold tracking-tight text-foreground">
-            {locale === "es" ? "Agendamiento directo" : "Direct booking"}
+            {t.treatments.summary.schedulingValue}
           </p>
           <p className="mt-0.5 text-xs text-muted-foreground">
-            {locale === "es"
-              ? "Carga automática de duración en la agenda semanal"
-              : "Automatic duration filling on weekly schedule"}
+            {t.treatments.summary.schedulingDesc}
           </p>
         </div>
       </section>
