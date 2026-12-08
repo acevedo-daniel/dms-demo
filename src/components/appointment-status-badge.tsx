@@ -2,27 +2,11 @@
 
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
-import { useLocale, type Locale } from "@/lib/i18n";
+import { useLocale } from "@/components/i18n-provider";
+import { getDictionary, type Locale } from "@/lib/i18n";
 
 type AppointmentStatus =
   "SCHEDULED" | "CONFIRMED" | "ARRIVED" | "COMPLETED" | "CANCELLED";
-
-const statusLabels: Record<Locale, Record<AppointmentStatus, string>> = {
-  es: {
-    SCHEDULED: "Programado",
-    CONFIRMED: "Confirmado",
-    ARRIVED: "En recepción",
-    COMPLETED: "Completado",
-    CANCELLED: "Cancelado",
-  },
-  en: {
-    SCHEDULED: "Scheduled",
-    CONFIRMED: "Confirmed",
-    ARRIVED: "Arrived",
-    COMPLETED: "Completed",
-    CANCELLED: "Cancelled",
-  },
-};
 
 const dotClasses: Record<AppointmentStatus, string> = {
   SCHEDULED: "bg-muted-foreground/60",
@@ -43,7 +27,10 @@ export function AppointmentStatusBadge({
 }) {
   const contextLocale = useLocale();
   const activeLocale = propLocale || contextLocale || "es";
-  const label = statusLabels[activeLocale]?.[status] ?? statusLabels.es[status];
+  const label =
+    getDictionary(activeLocale).common.statuses[
+      status.toLowerCase() as Lowercase<AppointmentStatus>
+    ];
   const dotClass = dotClasses[status];
 
   return (

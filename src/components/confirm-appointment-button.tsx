@@ -6,7 +6,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { announceWorkspaceFeedback } from "@/components/workspace-feedback";
 import { cn } from "@/lib/utils";
-import { useI18n } from "@/lib/i18n";
+import { useI18n } from "@/components/i18n-provider";
 
 type ConfirmAppointmentButtonProps = {
   appointmentId: string;
@@ -25,7 +25,7 @@ export function ConfirmAppointmentButton({
   variant = "outline",
 }: ConfirmAppointmentButtonProps) {
   const router = useRouter();
-  const { locale } = useI18n();
+  const { t } = useI18n();
   const [error, setError] = useState<string | null>(null);
   const [isPending, setIsPending] = useState(false);
 
@@ -45,24 +45,15 @@ export function ConfirmAppointmentButton({
 
       if (!response.ok) {
         throw new Error(
-          payload.error?.message ??
-            (locale === "es"
-              ? "No se pudo confirmar el turno."
-              : "Could not confirm appointment."),
+          payload.error?.message ?? t.schedule.confirmButton.error,
         );
       }
 
-      announceWorkspaceFeedback(
-        locale === "es" ? "Turno confirmado." : "Appointment confirmed.",
-      );
+      announceWorkspaceFeedback(t.schedule.confirmButton.confirmed);
       router.refresh();
     } catch (cause) {
       setError(
-        cause instanceof Error
-          ? cause.message
-          : locale === "es"
-            ? "No se pudo confirmar el turno."
-            : "Could not confirm appointment.",
+        cause instanceof Error ? cause.message : t.schedule.confirmButton.error,
       );
     } finally {
       setIsPending(false);
@@ -72,11 +63,7 @@ export function ConfirmAppointmentButton({
   return (
     <div className={cn("inline-flex flex-col items-start gap-1", className)}>
       <Button
-        aria-label={
-          locale === "es"
-            ? `Confirmar turno de ${patientName}`
-            : `Confirm appointment for ${patientName}`
-        }
+        aria-label={t.schedule.confirmButton.confirmLabel(patientName)}
         disabled={isPending}
         onClick={confirmAppointment}
         size={size}
@@ -90,12 +77,8 @@ export function ConfirmAppointmentButton({
           )}
         />
         {isPending
-          ? locale === "es"
-            ? "Confirmando…"
-            : "Confirming…"
-          : locale === "es"
-            ? "Confirmar"
-            : "Confirm"}
+          ? t.schedule.confirmButton.confirming
+          : t.schedule.confirmButton.confirm}
       </Button>
       {error ? (
         <p className="max-w-48 text-left text-xs text-destructive" role="alert">

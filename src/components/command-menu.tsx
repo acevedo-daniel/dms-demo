@@ -28,7 +28,8 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
-import { useI18n, getLocalizedTreatment } from "@/lib/i18n";
+import { useI18n } from "@/components/i18n-provider";
+import { getLocalizedTreatment } from "@/lib/i18n";
 
 type CommandPatient = {
   id: string;
@@ -124,36 +125,36 @@ export function CommandMenu({
           href: "/demo/dashboard",
           icon: <CalendarDays aria-hidden className="size-4" />,
           id: "action-today",
-          label: locale === "es" ? "Ir a Hoy" : "Go to Today",
-          meta: locale === "es" ? "Resumen" : "Summary",
+          label: t.commandMenu.items.todayLabel,
+          meta: t.commandMenu.items.todayMeta,
         },
         {
           href: "/demo/schedule",
           icon: <CalendarDays aria-hidden className="size-4" />,
           id: "action-schedule",
-          label: locale === "es" ? "Abrir Agenda" : "Open Schedule",
-          meta: locale === "es" ? "Semanal" : "Weekly",
+          label: t.commandMenu.items.scheduleLabel,
+          meta: t.commandMenu.items.scheduleMeta,
         },
         {
           href: "/demo/patients",
           icon: <UsersRound aria-hidden className="size-4" />,
           id: "action-patients",
-          label: locale === "es" ? "Abrir Pacientes" : "Open Patients",
-          meta: locale === "es" ? "Directorio" : "Directory",
+          label: t.commandMenu.items.patientsLabel,
+          meta: t.commandMenu.items.patientsMeta,
         },
         {
           href: "/demo/patients?create=1",
           icon: <FilePlus2 aria-hidden className="size-4" />,
           id: "action-add-patient",
           label: t.patients.addPatient,
-          meta: locale === "es" ? "Registro" : "Registration",
+          meta: t.commandMenu.items.registrationMeta,
         },
         {
           href: "/demo/notes?create=1",
           icon: <NotebookPen aria-hidden className="size-4" />,
           id: "action-log-note",
           label: t.notes.newNote,
-          meta: locale === "es" ? "Evolución" : "Evolution",
+          meta: t.commandMenu.items.evolutionMeta,
         },
       ];
     }
@@ -177,7 +178,7 @@ export function CommandMenu({
     );
 
     return [...patientEntries, ...treatmentEntries];
-  }, [locale, matchingPatients, matchingTreatments, normalized, t]);
+  }, [matchingPatients, matchingTreatments, normalized, t]);
 
   function handleKeyDown(event: React.KeyboardEvent<HTMLInputElement>) {
     if (!allEntries.length) return;
@@ -204,11 +205,7 @@ export function CommandMenu({
     <>
       {/* Mobile / Tablet Compact Search Trigger */}
       <button
-        aria-label={
-          locale === "es"
-            ? `Abrir menú de comandos (${shortcutLabel})`
-            : `Open command menu (${shortcutLabel})`
-        }
+        aria-label={t.commandMenu.dialog.openLabel(shortcutLabel)}
         className="flex h-9 w-9 items-center justify-center rounded-full border border-border/80 bg-background/70 text-muted-foreground shadow-2xs transition-colors hover:border-foreground/30 hover:bg-secondary/50 hover:text-foreground md:hidden"
         onClick={() => {
           setQuery("");
@@ -222,11 +219,7 @@ export function CommandMenu({
 
       {/* Desktop / Laptop Command Capsule */}
       <button
-        aria-label={
-          locale === "es"
-            ? `Abrir menú de comandos (${shortcutLabel})`
-            : `Open command menu (${shortcutLabel})`
-        }
+        aria-label={t.commandMenu.dialog.openLabel(shortcutLabel)}
         className="hidden h-9 min-w-44 items-center justify-between gap-3 rounded-full border border-border/80 bg-background/70 px-3 text-left text-xs text-muted-foreground shadow-2xs transition-colors hover:border-foreground/30 hover:bg-secondary/40 hover:text-foreground md:flex lg:min-w-56"
         onClick={() => {
           setQuery("");
@@ -237,9 +230,7 @@ export function CommandMenu({
       >
         <span className="flex items-center gap-2">
           <Search aria-hidden className="size-3.5 text-muted-foreground" />
-          <span>
-            {locale === "es" ? "Buscar en el espacio" : "Search workspace"}
-          </span>
+          <span>{t.commandMenu.dialog.searchLabel}</span>
         </span>
         <kbd className="rounded border border-border/80 bg-secondary/80 px-1.5 py-0.5 font-mono text-[10px] font-medium text-foreground/80">
           {shortcutLabel}
@@ -249,13 +240,9 @@ export function CommandMenu({
       <Dialog onOpenChange={setOpen} open={open}>
         <DialogContent className="max-w-xl overflow-hidden p-0">
           <DialogHeader className="border-b border-border/80 px-5 py-4">
-            <DialogTitle>
-              {locale === "es" ? "Buscar en el espacio" : "Search workspace"}
-            </DialogTitle>
+            <DialogTitle>{t.commandMenu.dialog.searchLabel}</DialogTitle>
             <DialogDescription>
-              {locale === "es"
-                ? "Acceso directo a pacientes, tratamientos o acciones frecuentes."
-                : "Direct access to patients, treatments, or frequent actions."}
+              {t.commandMenu.dialog.description}
             </DialogDescription>
           </DialogHeader>
           <div className="p-4">
@@ -273,22 +260,14 @@ export function CommandMenu({
                 }
                 aria-autocomplete="list"
                 aria-controls="cmd-listbox"
-                aria-label={
-                  locale === "es"
-                    ? "Buscar pacientes, tratamientos y acciones"
-                    : "Search patients, treatments, and actions"
-                }
+                aria-label={t.commandMenu.dialog.inputLabel}
                 className="h-10 pl-9 pr-4 text-sm"
                 onChange={(event) => {
                   setQuery(event.target.value);
                   setActiveIndex(0);
                 }}
                 onKeyDown={handleKeyDown}
-                placeholder={
-                  locale === "es"
-                    ? "Buscar pacientes, tratamientos o acciones…"
-                    : "Search patients, treatments, or actions…"
-                }
+                placeholder={t.commandMenu.dialog.inputPlaceholder}
                 value={query}
               />
             </div>
@@ -313,9 +292,7 @@ export function CommandMenu({
 
               {normalized && !allEntries.length ? (
                 <p className="px-3 py-8 text-center text-sm text-muted-foreground">
-                  {locale === "es"
-                    ? "No se encontraron resultados en el espacio."
-                    : "No results found in the workspace."}
+                  {t.commandMenu.dialog.noResults}
                 </p>
               ) : null}
             </div>
@@ -329,22 +306,20 @@ export function CommandMenu({
                 <kbd className="rounded border border-border/80 bg-secondary/80 px-1 py-0.5 font-mono text-[10px] text-foreground/80">
                   ↓
                 </kbd>
-                <span>{locale === "es" ? "para navegar" : "to navigate"}</span>
+                <span>{t.commandMenu.dialog.navigateHint}</span>
               </span>
               <span className="inline-flex items-center gap-1">
                 <kbd className="rounded border border-border/80 bg-secondary/80 px-1.5 py-0.5 font-mono text-[10px] font-medium text-foreground/80">
                   ↵
                 </kbd>
-                <span>
-                  {locale === "es" ? "para seleccionar" : "to select"}
-                </span>
+                <span>{t.commandMenu.dialog.selectHint}</span>
               </span>
             </div>
             <span className="inline-flex items-center gap-1">
               <kbd className="rounded border border-border/80 bg-secondary/80 px-1.5 py-0.5 font-mono text-[10px] font-medium text-foreground/80">
                 esc
               </kbd>
-              <span>{locale === "es" ? "para cerrar" : "to close"}</span>
+              <span>{t.commandMenu.dialog.closeHint}</span>
             </span>
           </div>
         </DialogContent>

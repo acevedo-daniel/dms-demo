@@ -16,7 +16,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { announceWorkspaceFeedback } from "@/components/workspace-feedback";
-import { useI18n } from "@/lib/i18n";
+import { useI18n } from "@/components/i18n-provider";
 
 type DemoUserControlsProps = {
   onActionComplete?: () => void;
@@ -29,7 +29,7 @@ export function DemoUserControls({
   userName,
   variant = "menu",
 }: DemoUserControlsProps) {
-  const { t, locale } = useI18n();
+  const { t } = useI18n();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isResetOpen, setIsResetOpen] = useState(false);
   const [isResetPending, setIsResetPending] = useState(false);
@@ -161,7 +161,7 @@ export function DemoUserControls({
                   <RotateCcw aria-hidden className="size-4" />
                 </div>
                 <span className="text-xs font-medium text-muted-foreground">
-                  {locale === "es" ? "Restablecer clínica" : "Reset practice"}
+                  {t.controls.demoMenu.resetPractice}
                 </span>
               </div>
               <AlertDialogTitle>{t.controls.resetTitle}</AlertDialogTitle>
@@ -172,7 +172,7 @@ export function DemoUserControls({
             <div className="rounded-[var(--radius-lg)] border border-border/70 bg-secondary/40 p-4 text-xs leading-relaxed text-muted-foreground">
               <p>
                 <strong className="font-semibold text-foreground">
-                  {locale === "es" ? "Reinicio de sesión:" : "Session reset:"}
+                  {t.controls.demoMenu.sessionReset}
                 </strong>{" "}
                 {t.controls.resetNotice}
               </p>
@@ -224,7 +224,7 @@ export function DemoUserControls({
   if (variant === "sheet") {
     return (
       <section
-        aria-label={locale === "es" ? "Controles de la demo" : "Demo controls"}
+        aria-label={t.controls.demoMenu.label}
         className="border-t border-border"
       >
         {controls}
@@ -237,9 +237,7 @@ export function DemoUserControls({
       <Button
         aria-expanded={isMenuOpen}
         aria-haspopup="dialog"
-        aria-label={
-          locale === "es" ? "Abrir controles de la demo" : "Open demo controls"
-        }
+        aria-label={t.controls.demoMenu.openLabel}
         className="h-9 gap-2 rounded-full border border-border/80 bg-background/50 px-2 sm:px-2.5 transition-colors hover:border-foreground/25 hover:bg-secondary/60"
         onClick={() => setIsMenuOpen((open) => !open)}
         variant="ghost"

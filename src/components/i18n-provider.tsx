@@ -11,8 +11,12 @@ import {
   type ReactNode,
 } from "react";
 import { useRouter } from "next/navigation";
-import { getDictionary } from "./dictionaries";
-import { LOCALE_COOKIE_NAME, type Dictionary, type Locale } from "./types";
+import {
+  getDictionary,
+  LOCALE_COOKIE_NAME,
+  type Dictionary,
+  type Locale,
+} from "@/lib/i18n";
 
 interface I18nContextValue {
   isPending: boolean;

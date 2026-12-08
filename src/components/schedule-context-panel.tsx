@@ -28,7 +28,7 @@ import {
   practiceTimeInputValue,
   toPracticeDateTime,
 } from "@/lib/demo/schedule";
-import { useI18n } from "@/lib/i18n";
+import { useI18n } from "@/components/i18n-provider";
 import { getLocalizedAppointmentNote } from "@/lib/i18n/demo-content";
 import type {
   ScheduleAppointment,
@@ -121,14 +121,12 @@ function ScheduleContextFrame({
   open: boolean;
   presentation: ScheduleContextPanelProps["presentation"];
 }) {
-  const { locale } = useI18n();
+  const { t } = useI18n();
 
   if (presentation === "integrated") {
     return (
       <aside
-        aria-label={
-          locale === "es" ? "Detalles del turno" : "Appointment details"
-        }
+        aria-label={t.schedule.contextPanel.detailsLabel}
         className="sticky top-[calc(var(--header-height)+1rem)] flex max-h-[calc(100vh-var(--header-height)-2rem)] min-h-0 flex-col overflow-hidden rounded-[var(--radius-lg)] border border-border/80 bg-card shadow-raised"
         onKeyDownCapture={(event) => {
           if (event.key === "Escape" && isDirty) {
@@ -240,59 +238,35 @@ export function ScheduleContextPanel({
     event.preventDefault();
 
     if (!values.patientId) {
-      setError(
-        locale === "es"
-          ? "Seleccione un paciente del directorio."
-          : "Select a patient from the directory.",
-      );
+      setError(t.schedule.contextPanel.patientRequired);
       return;
     }
 
     if (!values.treatmentId) {
-      setError(
-        locale === "es"
-          ? "Seleccione un tratamiento clínico."
-          : "Select a clinical treatment.",
-      );
+      setError(t.schedule.contextPanel.treatmentRequired);
       return;
     }
 
     if (!values.date) {
-      setError(
-        locale === "es"
-          ? "Seleccione una fecha para el turno."
-          : "Select a date for the appointment.",
-      );
+      setError(t.schedule.contextPanel.dateRequired);
       return;
     }
 
     if (!values.time) {
-      setError(
-        locale === "es"
-          ? "Seleccione un horario para el turno."
-          : "Select a time for the appointment.",
-      );
+      setError(t.schedule.contextPanel.timeRequired);
       return;
     }
 
     const startsAt = toPracticeDateTime(values.date, values.time);
 
     if (!startsAt) {
-      setError(
-        locale === "es"
-          ? "Ingrese una fecha y horario válidos para el turno."
-          : "Enter a valid appointment date and time.",
-      );
+      setError(t.schedule.contextPanel.dateTimeInvalid);
       return;
     }
 
     const duration = Number(values.durationMinutes);
     if (!duration || duration < 15 || duration > 180 || duration % 15 !== 0) {
-      setError(
-        locale === "es"
-          ? "La duración debe ser entre 15 y 180 minutos en intervalos de 15 minutos."
-          : "Duration must be between 15 and 180 minutes in 15-minute intervals.",
-      );
+      setError(t.schedule.contextPanel.durationInvalid);
       return;
     }
 
@@ -323,12 +297,7 @@ export function ScheduleContextPanel({
 
       if (!response.ok) {
         throw new Error(
-          getServerError(
-            payload,
-            locale === "es"
-              ? "No se pudo guardar el turno."
-              : "Could not save appointment.",
-          ),
+          getServerError(payload, t.schedule.contextPanel.saveError),
         );
       }
 
@@ -344,9 +313,7 @@ export function ScheduleContextPanel({
       setError(
         cause instanceof Error
           ? cause.message
-          : locale === "es"
-            ? "No se pudo guardar el turno."
-            : "Could not save appointment.",
+          : t.schedule.contextPanel.saveError,
       );
     } finally {
       setIsPending(false);
@@ -375,12 +342,7 @@ export function ScheduleContextPanel({
 
       if (!response.ok) {
         throw new Error(
-          getServerError(
-            payload,
-            locale === "es"
-              ? "No se pudo actualizar el turno."
-              : "Could not update appointment.",
-          ),
+          getServerError(payload, t.schedule.contextPanel.updateError),
         );
       }
 
@@ -400,9 +362,7 @@ export function ScheduleContextPanel({
       setError(
         cause instanceof Error
           ? cause.message
-          : locale === "es"
-            ? "No se pudo actualizar el turno."
-            : "Could not update appointment.",
+          : t.schedule.contextPanel.updateError,
       );
     } finally {
       setIsStatusPending(false);
@@ -425,9 +385,7 @@ export function ScheduleContextPanel({
                   <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                     {isEditing && appointment
                       ? `${practiceTimeInputValue(new Date(appointment.startsAt))} · ${appointment.patientName}`
-                      : locale === "es"
-                        ? "Nuevo turno"
-                        : "New appointment"}
+                      : t.schedule.contextPanel.newAppointment}
                   </span>
                 </div>
                 <DialogTitle className="mt-1 text-xl font-semibold tracking-tight text-foreground">
@@ -446,9 +404,7 @@ export function ScheduleContextPanel({
                 <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                   {isEditing && appointment
                     ? `${practiceTimeInputValue(new Date(appointment.startsAt))} · ${appointment.patientName}`
-                    : locale === "es"
-                      ? "Turno en borrador"
-                      : "Draft appointment"}
+                    : t.schedule.contextPanel.draftAppointment}
                 </p>
                 <h2
                   className="mt-1 text-xl font-semibold tracking-tight text-foreground"
@@ -499,16 +455,14 @@ export function ScheduleContextPanel({
                 />
               </div>
               <span className="text-xs font-medium text-muted-foreground">
-                {locale === "es" ? "Cambios sin guardar" : "Unsaved changes"}
+                {t.schedule.contextPanel.unsavedChanges}
               </span>
             </div>
             <AlertDialogTitle>
-              {locale === "es" ? "¿Descartar cambios?" : "Discard changes?"}
+              {t.schedule.contextPanel.discardTitle}
             </AlertDialogTitle>
             <AlertDialogDescription>
-              {locale === "es"
-                ? "Se perderán las modificaciones no guardadas del turno."
-                : "Unsaved modifications to this appointment will be lost."}
+              {t.schedule.contextPanel.discardDesc}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
@@ -523,7 +477,7 @@ export function ScheduleContextPanel({
               }}
             >
               <AlertTriangle aria-hidden className="size-3.5" />
-              {locale === "es" ? "Descartar cambios" : "Discard changes"}
+              {t.schedule.contextPanel.discardChanges}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

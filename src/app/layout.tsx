@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist_Mono, Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { getSiteUrl, isSearchIndexableDeployment, siteName } from "@/lib/site";
 import { getServerLocale, getServerTranslations } from "@/lib/i18n/server";
-import { I18nProvider } from "@/lib/i18n";
+import { I18nProvider } from "@/components/i18n-provider";
 import { getOpenGraphLocale } from "@/lib/i18n/locale-tags";
 import "./globals.css";
 

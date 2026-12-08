@@ -26,7 +26,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { announceWorkspaceFeedback } from "@/components/workspace-feedback";
-import { useI18n } from "@/lib/i18n";
+import { useI18n } from "@/components/i18n-provider";
 
 export type EditablePatient = {
   email: string | null;
@@ -85,7 +85,7 @@ export function PatientFormPanel({
   trigger,
 }: PatientFormPanelProps) {
   const router = useRouter();
-  const { locale, t } = useI18n();
+  const { t } = useI18n();
   const formId = useId();
   const [isDiscardOpen, setIsDiscardOpen] = useState(false);
   const [isOpen, setIsOpen] = useState(defaultOpen);
@@ -154,34 +154,22 @@ export function PatientFormPanel({
     } = {};
 
     if (!values.identifier.trim()) {
-      nextFieldErrors.identifier =
-        locale === "es"
-          ? "El identificador es obligatorio (ej. PAT-010)."
-          : "Identifier is required (e.g. PAT-010).";
+      nextFieldErrors.identifier = t.patients.formPanel.identifierRequired;
     }
 
     if (!values.firstName.trim()) {
-      nextFieldErrors.firstName =
-        locale === "es"
-          ? "El nombre es obligatorio."
-          : "First name is required.";
+      nextFieldErrors.firstName = t.patients.formPanel.firstNameRequired;
     }
 
     if (!values.lastName.trim()) {
-      nextFieldErrors.lastName =
-        locale === "es"
-          ? "El apellido es obligatorio."
-          : "Last name is required.";
+      nextFieldErrors.lastName = t.patients.formPanel.lastNameRequired;
     }
 
     if (
       values.email.trim() &&
       !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())
     ) {
-      nextFieldErrors.email =
-        locale === "es"
-          ? "Ingresá un correo electrónico válido (ej. nombre@dominio.com)."
-          : "Enter a valid email address (e.g. name@domain.com).";
+      nextFieldErrors.email = t.patients.formPanel.emailInvalid;
     }
 
     if (Object.values(nextFieldErrors).some(Boolean)) {
@@ -191,9 +179,7 @@ export function PatientFormPanel({
           nextFieldErrors.firstName ||
           nextFieldErrors.lastName ||
           nextFieldErrors.email ||
-          (locale === "es"
-            ? "Por favor completá todos los campos obligatorios."
-            : "Please fill out all required fields."),
+          t.patients.formPanel.requiredFields,
       );
       return;
     }
@@ -215,12 +201,7 @@ export function PatientFormPanel({
 
       if (!response.ok) {
         throw new Error(
-          getServerMessage(
-            payload,
-            locale === "es"
-              ? "No se pudo guardar la ficha del paciente."
-              : "Could not save patient record.",
-          ),
+          getServerMessage(payload, t.patients.formPanel.saveError),
         );
       }
 
@@ -237,11 +218,7 @@ export function PatientFormPanel({
       router.refresh();
     } catch (cause) {
       setError(
-        cause instanceof Error
-          ? cause.message
-          : locale === "es"
-            ? "No se pudo guardar la ficha del paciente."
-            : "Could not save patient record.",
+        cause instanceof Error ? cause.message : t.patients.formPanel.saveError,
       );
     } finally {
       setIsPending(false);
@@ -283,7 +260,7 @@ export function PatientFormPanel({
           <DialogHeader className="border-b border-border/80 bg-secondary/15 px-6 py-5 text-left">
             <div className="flex items-center gap-2 text-xs text-muted-foreground">
               <span className="font-medium text-foreground">
-                {locale === "es" ? "Ficha de paciente" : "Patient file"}
+                {t.patients.formPanel.eyebrow}
               </span>
               <span className="text-muted-foreground/40">·</span>
               <span>Atelier Dental</span>
@@ -306,7 +283,7 @@ export function PatientFormPanel({
               {/* Clinical Identity Section */}
               <div className="space-y-4">
                 <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                  {locale === "es" ? "Identidad clínica" : "Clinical identity"}
+                  {t.patients.formPanel.identitySection}
                 </p>
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
@@ -314,18 +291,16 @@ export function PatientFormPanel({
                       className="text-xs font-semibold text-foreground"
                       htmlFor={`${formId}-identifier`}
                     >
-                      {locale === "es" ? "Identificador" : "Identifier"}
+                      {t.patients.formPanel.identifierLabel}
                     </Label>
                     {identifierError ? (
                       <span className="inline-flex items-center gap-1 rounded-full bg-destructive/10 px-2 py-0.5 text-xs font-medium text-destructive animate-in fade-in-0 duration-150">
                         <AlertCircle aria-hidden className="size-3 shrink-0" />
-                        {locale === "es" ? "Obligatorio" : "Required"}
+                        {t.patients.formPanel.required}
                       </span>
                     ) : (
                       <span className="text-xs text-muted-foreground">
-                        {locale === "es"
-                          ? "N° de ficha único"
-                          : "Unique record ID"}
+                        {t.patients.formPanel.identifierHint}
                       </span>
                     )}
                   </div>
@@ -341,9 +316,7 @@ export function PatientFormPanel({
                     onChange={(event) =>
                       updateValue("identifier", event.target.value)
                     }
-                    placeholder={
-                      locale === "es" ? "ej. PAT-010" : "e.g. PAT-010"
-                    }
+                    placeholder={t.patients.formPanel.identifierPlaceholder}
                     required
                     value={values.identifier}
                   />
@@ -366,7 +339,7 @@ export function PatientFormPanel({
                         className="text-xs font-semibold text-foreground"
                         htmlFor={`${formId}-first-name`}
                       >
-                        {locale === "es" ? "Nombre" : "First name"}
+                        {t.patients.formPanel.firstNameLabel}
                       </Label>
                       {firstNameError ? (
                         <span className="inline-flex items-center gap-1 rounded-full bg-destructive/10 px-2 py-0.5 text-xs font-medium text-destructive animate-in fade-in-0 duration-150">
@@ -374,7 +347,7 @@ export function PatientFormPanel({
                             aria-hidden
                             className="size-3 shrink-0"
                           />
-                          {locale === "es" ? "Obligatorio" : "Required"}
+                          {t.patients.formPanel.required}
                         </span>
                       ) : null}
                     </div>
@@ -389,7 +362,7 @@ export function PatientFormPanel({
                       onChange={(event) =>
                         updateValue("firstName", event.target.value)
                       }
-                      placeholder={locale === "es" ? "ej. Elena" : "e.g. Elena"}
+                      placeholder={t.patients.formPanel.firstNamePlaceholder}
                       required
                       value={values.firstName}
                     />
@@ -413,7 +386,7 @@ export function PatientFormPanel({
                         className="text-xs font-semibold text-foreground"
                         htmlFor={`${formId}-last-name`}
                       >
-                        {locale === "es" ? "Apellido" : "Last name"}
+                        {t.patients.formPanel.lastNameLabel}
                       </Label>
                       {lastNameError ? (
                         <span className="inline-flex items-center gap-1 rounded-full bg-destructive/10 px-2 py-0.5 text-xs font-medium text-destructive animate-in fade-in-0 duration-150">
@@ -421,7 +394,7 @@ export function PatientFormPanel({
                             aria-hidden
                             className="size-3 shrink-0"
                           />
-                          {locale === "es" ? "Obligatorio" : "Required"}
+                          {t.patients.formPanel.required}
                         </span>
                       ) : null}
                     </div>
@@ -434,9 +407,7 @@ export function PatientFormPanel({
                       onChange={(event) =>
                         updateValue("lastName", event.target.value)
                       }
-                      placeholder={
-                        locale === "es" ? "ej. Rostova" : "e.g. Rostova"
-                      }
+                      placeholder={t.patients.formPanel.lastNamePlaceholder}
                       required
                       value={values.lastName}
                     />
@@ -460,7 +431,7 @@ export function PatientFormPanel({
               {/* Contact Information Section */}
               <div className="space-y-4 border-t border-border/80 pt-6">
                 <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                  {locale === "es" ? "Datos de contacto" : "Contact details"}
+                  {t.patients.formPanel.contactSection}
                 </p>
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
@@ -473,13 +444,11 @@ export function PatientFormPanel({
                     {emailError ? (
                       <span className="inline-flex items-center gap-1 rounded-full bg-destructive/10 px-2 py-0.5 text-xs font-medium text-destructive animate-in fade-in-0 duration-150">
                         <AlertCircle aria-hidden className="size-3 shrink-0" />
-                        {locale === "es"
-                          ? "Formato inválido"
-                          : "Invalid format"}
+                        {t.patients.formPanel.invalidFormat}
                       </span>
                     ) : (
                       <span className="text-xs text-muted-foreground">
-                        {locale === "es" ? "Opcional" : "Optional"}
+                        {t.patients.formPanel.optional}
                       </span>
                     )}
                   </div>
@@ -492,11 +461,7 @@ export function PatientFormPanel({
                     onChange={(event) =>
                       updateValue("email", event.target.value)
                     }
-                    placeholder={
-                      locale === "es"
-                        ? "paciente@ejemplo.com"
-                        : "patient@example.com"
-                    }
+                    placeholder={t.patients.formPanel.emailPlaceholder}
                     type="email"
                     value={values.email}
                   />
@@ -547,7 +512,7 @@ export function PatientFormPanel({
 
             <DialogFooter className="mt-auto border-t border-border/80 bg-secondary/15 px-6 py-4 sm:justify-between">
               <Button onClick={requestClose} type="button" variant="ghost">
-                {locale === "es" ? "Cerrar" : "Close"}
+                {t.patients.formPanel.close}
               </Button>
               <Button disabled={isPending} type="submit">
                 {isEditing ? (
@@ -558,9 +523,7 @@ export function PatientFormPanel({
                 {isPending
                   ? isEditing
                     ? t.patients.form.saving
-                    : locale === "es"
-                      ? "Agregando…"
-                      : "Adding…"
+                    : t.patients.formPanel.adding
                   : isEditing
                     ? t.patients.form.saveEdit
                     : t.patients.form.saveNew}
@@ -581,21 +544,19 @@ export function PatientFormPanel({
                 />
               </div>
               <span className="text-xs font-medium text-muted-foreground">
-                {locale === "es" ? "Cambios sin guardar" : "Unsaved changes"}
+                {t.patients.formPanel.unsavedChanges}
               </span>
             </div>
             <AlertDialogTitle>
-              {locale === "es" ? "¿Descartar cambios?" : "Discard changes?"}
+              {t.patients.formPanel.discardTitle}
             </AlertDialogTitle>
             <AlertDialogDescription>
-              {locale === "es"
-                ? "Se perderán las modificaciones no guardadas en esta ficha."
-                : "Unsaved modifications to this record will be lost."}
+              {t.patients.formPanel.discardDesc}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel autoFocus>
-              {locale === "es" ? "Continuar editando" : "Continue editing"}
+              {t.patients.formPanel.continueEditing}
             </AlertDialogCancel>
             <AlertDialogAction
               className="dms-pressable rounded-full border border-destructive/20 bg-destructive px-4 text-xs font-semibold text-destructive-foreground shadow-xs transition-all hover:bg-destructive/90 active:scale-[0.98]"
@@ -605,7 +566,7 @@ export function PatientFormPanel({
               }}
             >
               <AlertTriangle aria-hidden className="size-3.5" />
-              {locale === "es" ? "Descartar cambios" : "Discard changes"}
+              {t.patients.formPanel.discardChanges}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

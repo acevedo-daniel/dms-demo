@@ -88,6 +88,10 @@ pnpm db:reset
 
 The demo seed dataset is deterministic and immutable. Whenever exploratory testing modifies data, running `pnpm db:reset` cleanly restores the baseline expected by automated tests and screenshots.
 
+## Localization
+
+User-facing copy lives in `src/lib/i18n/dictionaries/` (Spanish default, English second), and locale tags come from `src/lib/i18n/locale-tags.ts`. ESLint rejects conditional expressions that branch on the locale outside `src/lib/i18n/`.
+
 ## Related documentation
 
 - [README.md](../README.md): project overview, live demo link, and local setup.

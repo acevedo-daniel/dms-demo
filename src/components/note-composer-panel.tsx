@@ -26,7 +26,7 @@ import { Label } from "@/components/ui/label";
 import { NativeSelect as Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { announceWorkspaceFeedback } from "@/components/workspace-feedback";
-import { useI18n } from "@/lib/i18n";
+import { useI18n } from "@/components/i18n-provider";
 import type {
   NoteComposerPatient,
   NoteComposerTreatment,
@@ -90,7 +90,7 @@ export function NoteComposerPanel({
   treatments,
   trigger,
 }: NoteComposerPanelProps) {
-  const { locale, t } = useI18n();
+  const { t } = useI18n();
   const formId = useId();
   const isEditing = Boolean(note);
   const [isOpen, setIsOpen] = useState(defaultOpen);
@@ -145,17 +145,11 @@ export function NoteComposerPanel({
     const nextFieldErrors: { body?: string; patientId?: string } = {};
 
     if (!values.patientId) {
-      nextFieldErrors.patientId =
-        locale === "es"
-          ? "Seleccioná un paciente antes de guardar la nota."
-          : "Please select a patient before saving.";
+      nextFieldErrors.patientId = t.notes.composerPanel.patientRequired;
     }
 
     if (!values.body.trim()) {
-      nextFieldErrors.body =
-        locale === "es"
-          ? "El contenido de la nota es obligatorio."
-          : "Note content is required.";
+      nextFieldErrors.body = t.notes.composerPanel.bodyRequired;
     }
 
     if (Object.values(nextFieldErrors).some(Boolean)) {
@@ -163,9 +157,7 @@ export function NoteComposerPanel({
       setError(
         nextFieldErrors.patientId ||
           nextFieldErrors.body ||
-          (locale === "es"
-            ? "Por favor completá los campos obligatorios."
-            : "Please fill in all required fields."),
+          t.notes.composerPanel.requiredFields,
       );
       return;
     }
@@ -187,12 +179,7 @@ export function NoteComposerPanel({
 
       if (!response.ok) {
         throw new Error(
-          getServerError(
-            payload,
-            locale === "es"
-              ? "No se pudo guardar la nota del paciente."
-              : "Could not save patient note.",
-          ),
+          getServerError(payload, t.notes.composerPanel.saveError),
         );
       }
 
@@ -202,18 +189,14 @@ export function NoteComposerPanel({
       onSaved?.(savedNote);
       announceWorkspaceFeedback(
         isEditing
-          ? locale === "es"
-            ? "Nota de paciente actualizada."
-            : "Patient note updated."
+          ? t.notes.composerPanel.updated
           : t.notes.composer.feedbackSaved,
       );
     } catch (cause) {
       setError(
         cause instanceof Error
           ? cause.message
-          : locale === "es"
-            ? "No se pudo guardar la nota del paciente."
-            : "Could not save patient note.",
+          : t.notes.composerPanel.saveError,
       );
     } finally {
       setIsPending(false);
@@ -259,16 +242,14 @@ export function NoteComposerPanel({
           <DialogHeader className="border-b border-border/80 bg-secondary/15 px-6 py-5 text-left">
             <div className="flex items-center gap-2 text-xs text-muted-foreground">
               <span className="font-medium text-foreground">
-                {locale === "es" ? "Editor de notas" : "Note Editor"}
+                {t.notes.composerPanel.eyebrow}
               </span>
               <span className="text-muted-foreground/40">·</span>
               <span>Atelier Dental</span>
             </div>
             <DialogTitle className="mt-1.5 text-xl font-semibold tracking-tight text-foreground">
               {isEditing
-                ? locale === "es"
-                  ? "Editar nota de paciente"
-                  : "Edit patient note"
+                ? t.notes.composerPanel.editTitle
                 : t.notes.composer.title}
             </DialogTitle>
             <DialogDescription className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
@@ -295,13 +276,11 @@ export function NoteComposerPanel({
                   {patientError ? (
                     <span className="inline-flex items-center gap-1 rounded-full bg-destructive/10 px-2 py-0.5 text-xs font-medium text-destructive animate-in fade-in-0 duration-150">
                       <AlertCircle aria-hidden className="size-3 shrink-0" />
-                      {locale === "es" ? "Obligatorio" : "Required"}
+                      {t.notes.composerPanel.required}
                     </span>
                   ) : (
                     <span className="text-xs text-muted-foreground">
-                      {locale === "es"
-                        ? "Asociación requerida"
-                        : "Association required"}
+                      {t.notes.composerPanel.associationRequired}
                     </span>
                   )}
                 </div>
@@ -357,7 +336,7 @@ export function NoteComposerPanel({
                     {t.notes.composer.category}
                   </Label>
                   <span className="text-xs text-muted-foreground">
-                    {locale === "es" ? "Contexto opcional" : "Optional context"}
+                    {t.notes.composerPanel.optionalContext}
                   </span>
                 </div>
                 <Select
@@ -367,11 +346,7 @@ export function NoteComposerPanel({
                   }
                   value={values.treatmentId}
                 >
-                  <option value="">
-                    {locale === "es"
-                      ? "Sin vinculación a tratamiento"
-                      : "No linked treatment"}
-                  </option>
+                  <option value="">{t.notes.composerPanel.noTreatment}</option>
                   {treatments.map((treatment) => (
                     <option key={treatment.id} value={treatment.id}>
                       {treatment.name}
@@ -392,13 +367,11 @@ export function NoteComposerPanel({
                   {bodyError ? (
                     <span className="inline-flex items-center gap-1 rounded-full bg-destructive/10 px-2 py-0.5 text-xs font-medium text-destructive animate-in fade-in-0 duration-150">
                       <AlertCircle aria-hidden className="size-3 shrink-0" />
-                      {locale === "es" ? "Obligatorio" : "Required"}
+                      {t.notes.composerPanel.required}
                     </span>
                   ) : (
                     <span className="text-xs text-muted-foreground">
-                      {locale === "es"
-                        ? "Observación clínica"
-                        : "Clinical observation"}
+                      {t.notes.composerPanel.observationLabel}
                     </span>
                   )}
                 </div>
@@ -440,7 +413,7 @@ export function NoteComposerPanel({
 
             <DialogFooter className="mt-auto border-t border-border/80 bg-secondary/15 px-6 py-4 sm:justify-between">
               <Button onClick={requestClose} type="button" variant="ghost">
-                {locale === "es" ? "Cerrar" : "Close"}
+                {t.notes.composerPanel.close}
               </Button>
               <Button disabled={isPending} type="submit">
                 <FilePenLine aria-hidden className="size-4" />
@@ -464,21 +437,19 @@ export function NoteComposerPanel({
                 />
               </div>
               <span className="text-xs font-medium text-muted-foreground">
-                {locale === "es" ? "Cambios sin guardar" : "Unsaved changes"}
+                {t.notes.composerPanel.unsavedChanges}
               </span>
             </div>
             <AlertDialogTitle>
-              {locale === "es" ? "¿Descartar cambios?" : "Discard changes?"}
+              {t.notes.composerPanel.discardTitle}
             </AlertDialogTitle>
             <AlertDialogDescription>
-              {locale === "es"
-                ? "Se perderán las modificaciones no guardadas en la nota."
-                : "Unsaved modifications to this note will be lost."}
+              {t.notes.composerPanel.discardDesc}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel autoFocus>
-              {locale === "es" ? "Continuar editando" : "Continue editing"}
+              {t.notes.composerPanel.continueEditing}
             </AlertDialogCancel>
             <AlertDialogAction
               className="dms-pressable rounded-full border border-destructive/20 bg-destructive px-4 text-xs font-semibold text-destructive-foreground shadow-xs transition-all hover:bg-destructive/90 active:scale-[0.98]"
@@ -488,7 +459,7 @@ export function NoteComposerPanel({
               }}
             >
               <AlertTriangle aria-hidden className="size-3.5" />
-              {locale === "es" ? "Descartar cambios" : "Discard changes"}
+              {t.notes.composerPanel.discardChanges}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

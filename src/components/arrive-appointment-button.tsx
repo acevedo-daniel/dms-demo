@@ -6,7 +6,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { announceWorkspaceFeedback } from "@/components/workspace-feedback";
 import { cn } from "@/lib/utils";
-import { useI18n } from "@/lib/i18n";
+import { useI18n } from "@/components/i18n-provider";
 
 export function ArriveAppointmentButton({
   appointmentId,
@@ -18,7 +18,7 @@ export function ArriveAppointmentButton({
   size?: "sm" | "default";
 }) {
   const router = useRouter();
-  const { locale } = useI18n();
+  const { t } = useI18n();
   const [pending, setPending] = useState(false);
 
   async function markArrived() {
@@ -30,24 +30,14 @@ export function ArriveAppointmentButton({
         body: JSON.stringify({ status: "ARRIVED" }),
       });
       if (!response.ok) {
-        throw new Error(
-          locale === "es"
-            ? "No se pudo actualizar el turno."
-            : "Could not update appointment.",
-        );
+        throw new Error(t.schedule.arriveButton.error);
       }
       announceWorkspaceFeedback(
-        locale === "es"
-          ? `${patientName} registrado en recepción.`
-          : `${patientName} marked arrived in reception.`,
+        t.schedule.arriveButton.arrivedNotice(patientName),
       );
       router.refresh();
     } catch {
-      announceWorkspaceFeedback(
-        locale === "es"
-          ? "No se pudo actualizar el turno."
-          : "Could not update appointment.",
-      );
+      announceWorkspaceFeedback(t.schedule.arriveButton.error);
     } finally {
       setPending(false);
     }
@@ -55,11 +45,7 @@ export function ArriveAppointmentButton({
 
   return (
     <Button
-      aria-label={
-        locale === "es"
-          ? `Registrar llegada de ${patientName}`
-          : `Mark arrival for ${patientName}`
-      }
+      aria-label={t.schedule.arriveButton.markLabel(patientName)}
       className={cn("gap-1.5 font-semibold", size === "sm" && "text-xs")}
       disabled={pending}
       onClick={markArrived}
@@ -68,12 +54,8 @@ export function ArriveAppointmentButton({
     >
       <UserCheck aria-hidden className="size-3.5 text-info" />
       {pending
-        ? locale === "es"
-          ? "Actualizando…"
-          : "Updating…"
-        : locale === "es"
-          ? "En recepción"
-          : "Arrived"}
+        ? t.schedule.arriveButton.updating
+        : t.schedule.arriveButton.arrived}
     </Button>
   );
 }

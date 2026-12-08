@@ -2,7 +2,8 @@
 
 import { useSyncExternalStore, useState } from "react";
 import { Globe, Moon, Sun } from "lucide-react";
-import { useI18n } from "@/lib/i18n";
+import { useI18n } from "@/components/i18n-provider";
+import { getDictionary } from "@/lib/i18n";
 
 interface StudioControlsProps {
   className?: string;
@@ -32,7 +33,9 @@ export function StudioControls({ className = "" }: StudioControlsProps) {
     getServerThemeSnapshot,
   );
 
-  const { locale, setLocale } = useI18n();
+  const { locale, setLocale, t } = useI18n();
+  const spanishActive = locale === "es";
+  const englishActive = locale === "en";
   const [notice, setNotice] = useState<string | null>(null);
 
   const toggleTheme = () => {
@@ -52,7 +55,7 @@ export function StudioControls({ className = "" }: StudioControlsProps) {
   const handleSelectLocale = (selectedLocale: "en" | "es") => {
     if (selectedLocale === locale) return;
     setLocale(selectedLocale);
-    setNotice(selectedLocale === "en" ? "English active" : "Español activado");
+    setNotice(getDictionary(selectedLocale).controls.studio.languageActivated);
     setTimeout(() => setNotice(null), 2500);
   };
 
@@ -62,17 +65,15 @@ export function StudioControls({ className = "" }: StudioControlsProps) {
       <div className="flex h-8 items-center gap-1 rounded-full border border-border/80 bg-surface/90 p-0.5 shadow-2xs backdrop-blur-xs transition-colors">
         {/* Language Segmented Switch */}
         <div
-          aria-label={
-            locale === "es" ? "Selección de idioma" : "Language selection"
-          }
+          aria-label={t.controls.studio.languageGroup}
           className="flex items-center rounded-full bg-secondary/50 p-0.5"
           role="group"
         >
           <button
-            aria-label={locale === "es" ? "Idioma español" : "Spanish language"}
-            aria-pressed={locale === "es"}
+            aria-label={t.controls.studio.spanish}
+            aria-pressed={spanishActive}
             className={`rounded-full px-2.5 py-0.5 text-xs font-medium transition-all ${
-              locale === "es"
+              spanishActive
                 ? "bg-surface dark:bg-surface-raised text-foreground shadow-2xs"
                 : "text-muted-foreground hover:text-foreground"
             }`}
@@ -83,10 +84,10 @@ export function StudioControls({ className = "" }: StudioControlsProps) {
             ES
           </button>
           <button
-            aria-label={locale === "es" ? "Idioma inglés" : "English language"}
-            aria-pressed={locale === "en"}
+            aria-label={t.controls.studio.english}
+            aria-pressed={englishActive}
             className={`rounded-full px-2.5 py-0.5 text-xs font-medium transition-all ${
-              locale === "en"
+              englishActive
                 ? "bg-surface dark:bg-surface-raised text-foreground shadow-2xs"
                 : "text-muted-foreground hover:text-foreground"
             }`}
@@ -104,23 +105,15 @@ export function StudioControls({ className = "" }: StudioControlsProps) {
         <button
           aria-label={
             theme === "light"
-              ? locale === "es"
-                ? "Cambiar a modo oscuro"
-                : "Switch to dark theme"
-              : locale === "es"
-                ? "Cambiar a modo claro"
-                : "Switch to light theme"
+              ? t.controls.studio.switchToDark
+              : t.controls.studio.switchToLight
           }
           className="flex size-7 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-secondary/60 hover:text-foreground"
           onClick={toggleTheme}
           title={
             theme === "light"
-              ? locale === "es"
-                ? "Activar modo oscuro"
-                : "Activate Dark Mode"
-              : locale === "es"
-                ? "Activar modo claro"
-                : "Activate Light Mode"
+              ? t.controls.studio.activateDark
+              : t.controls.studio.activateLight
           }
           type="button"
         >
