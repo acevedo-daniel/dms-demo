@@ -63,6 +63,21 @@ type ContextState =
 type StatusFilter = "ALL" | "CONFIRMED" | "SCHEDULED" | "ARRIVED";
 type OperatoryFilter = "ALL" | "1" | "2";
 
+const appointmentBlockSurface =
+  "dms-raised-action border border-border/90 bg-card text-foreground shadow-xs hover:border-foreground/30 hover:bg-card hover:shadow-sm dark:bg-surface-raised/70 dark:hover:bg-surface-raised";
+
+const appointmentBlockTone = {
+  ARRIVED: `${appointmentBlockSurface} border-l-info`,
+  CONFIRMED: `${appointmentBlockSurface} border-l-accent`,
+  OTHER: `${appointmentBlockSurface} border-l-foreground/30`,
+} as const;
+
+function appointmentTone(status: string) {
+  return status === "ARRIVED" || status === "CONFIRMED"
+    ? appointmentBlockTone[status]
+    : appointmentBlockTone.OTHER;
+}
+
 function dayLabel(date: Date, locale: "es" | "en" = "es") {
   return new Intl.DateTimeFormat(getScheduleIntlLocale(locale), {
     day: "numeric",
@@ -558,21 +573,18 @@ export function ScheduleBoard({
                   { label: t.schedule.filterScheduled, value: "SCHEDULED" },
                 ] as const
               ).map((tab) => (
-                <button
+                <Button
                   aria-checked={filter === tab.value}
-                  className={cn(
-                    "dms-pressable rounded-full px-3 py-1 text-xs font-medium transition-all",
-                    filter === tab.value
-                      ? "bg-secondary text-foreground font-semibold shadow-2xs"
-                      : "text-muted-foreground hover:text-foreground",
-                  )}
+                  className="px-3 py-1"
                   key={tab.value}
                   onClick={() => setFilter(tab.value)}
                   role="radio"
+                  size="auto"
                   type="button"
+                  variant="segment"
                 >
                   {tab.label}
-                </button>
+                </Button>
               ))}
             </div>
             <div
@@ -581,25 +593,22 @@ export function ScheduleBoard({
               role="radiogroup"
             >
               {(["ALL", "1", "2"] as const).map((value) => (
-                <button
+                <Button
                   aria-checked={operatoryFilter === value}
-                  className={cn(
-                    "dms-pressable rounded-full px-3 py-1 text-xs font-medium",
-                    operatoryFilter === value
-                      ? "bg-secondary font-semibold text-foreground shadow-2xs"
-                      : "text-muted-foreground hover:text-foreground",
-                  )}
+                  className="px-3 py-1"
                   key={value}
                   onClick={() => setOperatoryFilter(value)}
                   role="radio"
+                  size="auto"
                   type="button"
+                  variant="segment"
                 >
                   {value === "ALL"
                     ? t.schedule.filterOperatoryAll
                     : value === "1"
                       ? t.schedule.filterOperatory1
                       : t.schedule.filterOperatory2}
-                </button>
+                </Button>
               ))}
             </div>
           </div>
@@ -738,27 +747,30 @@ export function ScheduleBoard({
                           }
 
                           return (
-                            <button
-                              aria-label={t.schedule.bookSlotAria(
-                                dayLabel(day, locale),
-                                formatDemoTime(new Date(startsAt), locale),
-                              )}
-                              className={cn(
-                                "group/slot dms-pressable relative block h-12 w-full text-left transition-colors hover:bg-primary/5 focus-visible:relative focus-visible:z-20 focus-visible:outline-none",
-                                slotBorder,
-                              )}
+                            <div
+                              className={cn("block h-12 w-full", slotBorder)}
                               key={startsAt}
-                              onClick={(event) =>
-                                openCreate(startsAt, event.currentTarget)
-                              }
-                              type="button"
                             >
-                              <span className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-150 group-hover/slot:opacity-100">
-                                <span className="rounded-full border border-border/80 bg-surface px-2 py-0.5 font-mono text-xs font-medium text-foreground/80 shadow-2xs">
-                                  {t.schedule.board.book}
+                              <Button
+                                aria-label={t.schedule.bookSlotAria(
+                                  dayLabel(day, locale),
+                                  formatDemoTime(new Date(startsAt), locale),
+                                )}
+                                className="group/slot relative block size-full text-left focus-visible:z-20"
+                                onClick={(event) =>
+                                  openCreate(startsAt, event.currentTarget)
+                                }
+                                size="auto"
+                                type="button"
+                                variant="surface"
+                              >
+                                <span className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-150 group-hover/slot:opacity-100">
+                                  <span className="rounded-full border border-border/80 bg-surface px-2 py-0.5 font-mono text-xs font-medium text-foreground/80 shadow-2xs">
+                                    {t.schedule.board.book}
+                                  </span>
                                 </span>
-                              </span>
-                            </button>
+                              </Button>
+                            </div>
                           );
                         },
                       )}
@@ -813,7 +825,7 @@ export function ScheduleBoard({
                         );
 
                         return (
-                          <button
+                          <Button
                             aria-label={t.schedule.openAppointmentAria(
                               appointmentStatusLabel(
                                 appointment,
@@ -827,14 +839,8 @@ export function ScheduleBoard({
                             )}
                             aria-pressed={isSelected}
                             className={cn(
-                              "dms-pressable dms-raised-action group absolute right-1.5 left-1.5 z-10 overflow-hidden rounded-md border text-left transition-all duration-150 focus-visible:outline-none shadow-xs hover:shadow-sm",
-                              isArrived
-                                ? "border-border/90 border-l-[3.5px] border-l-info bg-card dark:bg-surface-raised/70 dark:hover:bg-surface-raised text-foreground hover:border-foreground/30"
-                                : isConfirmed
-                                  ? "border-border/90 border-l-[3.5px] border-l-accent bg-card dark:bg-surface-raised/70 dark:hover:bg-surface-raised text-foreground hover:border-foreground/30"
-                                  : "border-border/90 border-l-[3.5px] border-l-foreground/30 bg-card dark:bg-surface-raised/70 dark:hover:bg-surface-raised text-foreground hover:border-foreground/30",
-                              isSelected &&
-                                "ring-2 ring-primary ring-offset-2 ring-offset-background",
+                              "group absolute right-1.5 left-1.5 z-10 block overflow-hidden border-l-[3.5px] text-left font-normal",
+                              appointmentTone(appointment.status),
                               isCompact ? "px-2 py-1" : "px-2.5 py-1.5",
                             )}
                             key={appointment.id}
@@ -845,7 +851,9 @@ export function ScheduleBoard({
                               height: `${(appointment.durationMinutes / 30) * 3}rem`,
                               top: `${slotIndex(appointment.startsAt) * 3}rem`,
                             }}
+                            size="auto"
                             type="button"
+                            variant="surface"
                           >
                             <div className="flex items-center justify-between gap-1.5">
                               <span className="shrink-0 text-xs font-semibold tabular-nums tracking-tight">
@@ -893,7 +901,7 @@ export function ScheduleBoard({
                                 {treatment.name}
                               </span>
                             ) : null}
-                          </button>
+                          </Button>
                         );
                       })}
                     </div>
@@ -945,27 +953,21 @@ export function ScheduleBoard({
               const shortName = shortNames[idx];
               const dateNum = day.getDate();
               return (
-                <button
+                <Button
+                  aria-current={isDemoDay ? "date" : undefined}
+                  aria-pressed={isSelected}
+                  className="h-auto flex-col gap-0.5 py-2"
                   key={day.toISOString()}
                   onClick={() => setMobileDayIndex(idx)}
-                  className={cn(
-                    "flex flex-col items-center py-2 rounded-md border text-xs transition-all",
-                    isSelected
-                      ? "border-primary bg-primary text-primary-foreground font-semibold shadow-xs"
-                      : "border-transparent bg-secondary/40 text-muted-foreground hover:bg-secondary hover:text-foreground",
-                    !isSelected &&
-                      isDemoDay &&
-                      "border-border/80 text-foreground font-medium",
-                  )}
+                  size="auto"
                   type="button"
+                  variant="segment"
                 >
                   <span className="text-xs font-medium uppercase tracking-wider">
                     {shortName}
                   </span>
-                  <span className="text-sm font-semibold mt-0.5">
-                    {dateNum}
-                  </span>
-                </button>
+                  <span className="text-sm font-semibold">{dateNum}</span>
+                </Button>
               );
             })}
           </div>
@@ -1004,7 +1006,7 @@ export function ScheduleBoard({
                       locale,
                     );
                     return (
-                      <button
+                      <Button
                         aria-label={t.schedule.openAppointmentAria(
                           appointmentStatusLabel(appointment, t).toLowerCase(),
                           appointmentName(appointment, locale),
@@ -1015,20 +1017,16 @@ export function ScheduleBoard({
                         )}
                         aria-pressed={appointment.id === selectedAppointmentId}
                         className={cn(
-                          "dms-pressable dms-raised-action min-w-0 flex-1 rounded-md border px-3 py-2 text-left focus-visible:outline-none shadow-xs",
-                          appointment.status === "ARRIVED"
-                            ? "border-border/90 border-l-4 border-l-info bg-card dark:bg-surface-raised/70"
-                            : appointment.status === "CONFIRMED"
-                              ? "border-border/90 border-l-4 border-l-accent bg-card dark:bg-surface-raised/70"
-                              : "border-border/90 border-l-4 border-l-foreground/30 bg-card dark:bg-surface-raised/70",
-                          appointment.id === selectedAppointmentId &&
-                            "ring-2 ring-primary ring-offset-1",
+                          "block min-w-0 flex-1 border-l-4 px-3 py-2 text-left font-normal",
+                          appointmentTone(appointment.status),
                         )}
                         key={appointment.id}
                         onClick={(event) =>
                           openAppointment(appointment, event.currentTarget)
                         }
+                        size="auto"
                         type="button"
+                        variant="surface"
                       >
                         <p className="truncate text-sm font-semibold text-foreground">
                           {appointment.patientName}
@@ -1043,7 +1041,7 @@ export function ScheduleBoard({
                             status={appointment.status}
                           />
                         </div>
-                      </button>
+                      </Button>
                     );
                   })
                 ) : (

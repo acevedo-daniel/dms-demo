@@ -9,6 +9,7 @@ import { useI18n } from "@/components/i18n-provider";
 import { getLocalizedTreatment } from "@/lib/i18n/treatment-labels";
 import { getLocalizedPatientNote } from "@/lib/i18n/demo-content";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 
 type ActivityItem =
   | {
@@ -94,24 +95,21 @@ export function PatientRecordActivity({ items }: PatientRecordActivityProps) {
           role="group"
         >
           {filters.map((option) => (
-            <button
+            <Button
               aria-label={option.label}
               aria-pressed={filter === option.value}
-              className={cn(
-                "dms-pressable rounded-full px-3 py-1 text-xs font-medium transition-all",
-                filter === option.value
-                  ? "bg-secondary text-foreground font-semibold shadow-2xs"
-                  : "text-muted-foreground hover:text-foreground",
-              )}
+              className="px-3 py-1"
               key={option.value}
               onClick={() => setFilter(option.value)}
+              size="auto"
               type="button"
+              variant="segment"
             >
               <span>{option.label}</span>
-              <span aria-hidden="true" className="ml-1 text-muted-foreground">
+              <span aria-hidden="true" className="text-muted-foreground">
                 ({option.count})
               </span>
-            </button>
+            </Button>
           ))}
         </div>
       </div>

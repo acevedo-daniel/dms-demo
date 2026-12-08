@@ -3,6 +3,7 @@
 import { CheckCircle2, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useI18n } from "@/components/i18n-provider";
+import { Button } from "@/components/ui/button";
 
 const workspaceFeedbackEvent = "dms:workspace-feedback";
 
@@ -70,14 +71,16 @@ export function WorkspaceFeedback() {
       <p className="flex-1 pr-1 text-xs font-semibold tracking-tight text-foreground sm:text-sm">
         {message}
       </p>
-      <button
+      <Button
         aria-label={t.workspaceFeedback.dismissLabel}
-        className="dms-pressable flex size-7 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground active:scale-95"
+        className="size-7"
         onClick={() => setMessage("")}
+        size="auto"
         type="button"
+        variant="segment"
       >
         <X aria-hidden className="size-3.5" />
-      </button>
+      </Button>
     </div>
   );
 }

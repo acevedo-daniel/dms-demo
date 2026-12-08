@@ -13,7 +13,6 @@ import { formatDemoDate, formatDemoTime } from "@/lib/demo/format";
 import { useI18n } from "@/components/i18n-provider";
 import { getLocalizedTreatment, type Dictionary } from "@/lib/i18n";
 import type { PatientDirectoryItem } from "@/lib/patients";
-import { cn } from "@/lib/utils";
 
 type PatientDirectoryProps = {
   initialCreate?: boolean;
@@ -291,54 +290,39 @@ export function PatientDirectory({
           className="inline-flex items-center rounded-full border border-border/80 bg-surface/80 p-1 shadow-xs backdrop-blur-xs self-start lg:self-end"
           role="group"
         >
-          <button
+          <Button
             aria-pressed={statusFilter === "all"}
-            className={cn(
-              "dms-pressable rounded-full px-3 py-1 text-xs font-medium transition-all",
-              statusFilter === "all"
-                ? "bg-secondary text-foreground font-semibold shadow-2xs"
-                : "text-muted-foreground hover:text-foreground",
-            )}
+            className="px-3 py-1"
             onClick={() => setStatusFilter("all")}
+            size="auto"
             type="button"
+            variant="segment"
           >
             <span>{t.patients.filterAll}</span>
-            <span className="ml-1 text-muted-foreground">
-              ({patients.length})
-            </span>
-          </button>
-          <button
+            <span className="text-muted-foreground">({patients.length})</span>
+          </Button>
+          <Button
             aria-pressed={statusFilter === "upcoming"}
-            className={cn(
-              "dms-pressable rounded-full px-3 py-1 text-xs font-medium transition-all",
-              statusFilter === "upcoming"
-                ? "bg-secondary text-foreground font-semibold shadow-2xs"
-                : "text-muted-foreground hover:text-foreground",
-            )}
+            className="px-3 py-1"
             onClick={() => setStatusFilter("upcoming")}
+            size="auto"
             type="button"
+            variant="segment"
           >
             <span>{t.patients.filterScheduled}</span>
-            <span className="ml-1 text-muted-foreground">
-              ({upcomingCount})
-            </span>
-          </button>
-          <button
+            <span className="text-muted-foreground">({upcomingCount})</span>
+          </Button>
+          <Button
             aria-pressed={statusFilter === "unscheduled"}
-            className={cn(
-              "dms-pressable rounded-full px-3 py-1 text-xs font-medium transition-all",
-              statusFilter === "unscheduled"
-                ? "bg-secondary text-foreground font-semibold shadow-2xs"
-                : "text-muted-foreground hover:text-foreground",
-            )}
+            className="px-3 py-1"
             onClick={() => setStatusFilter("unscheduled")}
+            size="auto"
             type="button"
+            variant="segment"
           >
             <span>{t.patients.filterNoUpcoming}</span>
-            <span className="ml-1 text-muted-foreground">
-              ({unscheduledCount})
-            </span>
-          </button>
+            <span className="text-muted-foreground">({unscheduledCount})</span>
+          </Button>
         </div>
       </div>
 

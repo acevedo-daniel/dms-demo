@@ -178,40 +178,34 @@ export function TreatmentCatalog({
           aria-label={t.treatments.catalog.categoryFilterLabel}
           className="inline-flex min-w-0 max-w-full items-center self-start overflow-x-auto rounded-full border border-border/80 bg-surface/80 p-1 shadow-xs backdrop-blur-xs lg:self-end"
         >
-          <button
+          <Button
             aria-pressed={selectedCategory === "all"}
-            className={cn(
-              "dms-pressable shrink-0 rounded-full px-3 py-1 text-xs font-medium whitespace-nowrap transition-all",
-              selectedCategory === "all"
-                ? "bg-secondary text-foreground font-semibold shadow-2xs"
-                : "text-muted-foreground hover:text-foreground",
-            )}
+            className="shrink-0 px-3 py-1 whitespace-nowrap"
             onClick={() => setSelectedCategory("all")}
+            size="auto"
             type="button"
+            variant="segment"
           >
             <span>{t.treatments.allCategories}</span>
-            <span className="ml-1 text-muted-foreground">
+            <span className="text-muted-foreground">
               ({localizedTreatments.length})
             </span>
-          </button>
+          </Button>
           {groups.map((group) => (
-            <button
+            <Button
               aria-pressed={selectedCategory === group.category}
-              className={cn(
-                "dms-pressable shrink-0 rounded-full px-3 py-1 text-xs font-medium whitespace-nowrap transition-all",
-                selectedCategory === group.category
-                  ? "bg-secondary text-foreground font-semibold shadow-2xs"
-                  : "text-muted-foreground hover:text-foreground",
-              )}
+              className="shrink-0 px-3 py-1 whitespace-nowrap"
               key={group.category}
               onClick={() => setSelectedCategory(group.category)}
+              size="auto"
               type="button"
+              variant="segment"
             >
               <span>{group.category}</span>
-              <span className="ml-1 text-muted-foreground">
+              <span className="text-muted-foreground">
                 ({group.treatments.length})
               </span>
-            </button>
+            </Button>
           ))}
         </nav>
       </div>
@@ -322,14 +316,16 @@ function TreatmentCatalogGroup({
                   </div>
 
                   <div className="mt-1.5">
-                    <button
+                    <Button
                       aria-controls={`treatment-details-${treatment.id}`}
                       aria-expanded={expanded}
-                      className="dms-pressable -ml-1 inline-flex min-h-8 items-center gap-2 rounded-sm px-1 text-left text-base font-semibold tracking-tight text-foreground transition-opacity hover:opacity-85 focus-visible:outline-none"
+                      className="-ml-1 min-h-8 justify-start px-1 text-left text-base tracking-tight whitespace-normal"
                       onClick={() =>
                         onExpandedChange(expanded ? null : treatment.id)
                       }
+                      size="auto"
                       type="button"
+                      variant="link"
                     >
                       <span>{treatment.name}</span>
                       <ChevronDown
@@ -339,7 +335,7 @@ function TreatmentCatalogGroup({
                           expanded && "rotate-180 text-foreground",
                         )}
                       />
-                    </button>
+                    </Button>
                     <p className="mt-0.5 max-w-3xl text-xs sm:text-sm leading-relaxed text-muted-foreground">
                       {treatment.description}
                     </p>

@@ -30,6 +30,7 @@ import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/components/i18n-provider";
 import { getLocalizedTreatment } from "@/lib/i18n";
+import { Button } from "@/components/ui/button";
 
 type CommandPatient = {
   id: string;
@@ -204,38 +205,46 @@ export function CommandMenu({
   return (
     <>
       {/* Mobile / Tablet Compact Search Trigger */}
-      <button
-        aria-label={t.commandMenu.dialog.openLabel(shortcutLabel)}
-        className="flex h-9 w-9 items-center justify-center rounded-full border border-border/80 bg-background/70 text-muted-foreground shadow-2xs transition-colors hover:border-foreground/30 hover:bg-secondary/50 hover:text-foreground md:hidden"
-        onClick={() => {
-          setQuery("");
-          setActiveIndex(0);
-          setOpen(true);
-        }}
-        type="button"
-      >
-        <Search aria-hidden className="size-4" />
-      </button>
+      <div className="flex rounded-full border border-border/80 bg-background/70 shadow-2xs transition-colors hover:border-foreground/30 hover:bg-secondary/50 md:hidden">
+        <Button
+          aria-label={t.commandMenu.dialog.openLabel(shortcutLabel)}
+          className="size-9"
+          onClick={() => {
+            setQuery("");
+            setActiveIndex(0);
+            setOpen(true);
+          }}
+          size="auto"
+          type="button"
+          variant="segment"
+        >
+          <Search aria-hidden className="size-4" />
+        </Button>
+      </div>
 
       {/* Desktop / Laptop Command Capsule */}
-      <button
-        aria-label={t.commandMenu.dialog.openLabel(shortcutLabel)}
-        className="hidden h-9 min-w-44 items-center justify-between gap-3 rounded-full border border-border/80 bg-background/70 px-3 text-left text-xs text-muted-foreground shadow-2xs transition-colors hover:border-foreground/30 hover:bg-secondary/40 hover:text-foreground md:flex lg:min-w-56"
-        onClick={() => {
-          setQuery("");
-          setActiveIndex(0);
-          setOpen(true);
-        }}
-        type="button"
-      >
-        <span className="flex items-center gap-2">
-          <Search aria-hidden className="size-3.5 text-muted-foreground" />
-          <span>{t.commandMenu.dialog.searchLabel}</span>
-        </span>
-        <kbd className="rounded border border-border/80 bg-secondary/80 px-1.5 py-0.5 font-mono text-xs font-medium text-foreground/80">
-          {shortcutLabel}
-        </kbd>
-      </button>
+      <div className="hidden rounded-full border border-border/80 bg-background/70 shadow-2xs transition-colors hover:border-foreground/30 hover:bg-secondary/40 md:flex">
+        <Button
+          aria-label={t.commandMenu.dialog.openLabel(shortcutLabel)}
+          className="h-9 min-w-44 justify-between gap-3 px-3 text-left font-normal lg:min-w-56"
+          onClick={() => {
+            setQuery("");
+            setActiveIndex(0);
+            setOpen(true);
+          }}
+          size="auto"
+          type="button"
+          variant="segment"
+        >
+          <span className="flex items-center gap-2">
+            <Search aria-hidden className="size-3.5 text-muted-foreground" />
+            <span>{t.commandMenu.dialog.searchLabel}</span>
+          </span>
+          <kbd className="rounded border border-border/80 bg-secondary/80 px-1.5 py-0.5 font-mono text-xs font-medium text-foreground/80">
+            {shortcutLabel}
+          </kbd>
+        </Button>
+      </div>
 
       <Dialog onOpenChange={setOpen} open={open}>
         <DialogContent className="max-w-xl overflow-hidden p-0">

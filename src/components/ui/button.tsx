@@ -19,12 +19,17 @@ const buttonVariants = cva(
           "dms-raised-action border border-border bg-card text-foreground hover:bg-secondary",
         ghost: "hover:bg-secondary active:bg-secondary/80",
         link: "text-foreground underline-offset-4 hover:underline active:no-underline",
+        segment:
+          "shrink gap-1 rounded-full text-xs font-medium whitespace-normal text-muted-foreground hover:text-foreground aria-pressed:bg-secondary aria-pressed:font-semibold aria-pressed:text-foreground aria-pressed:shadow-2xs aria-checked:bg-secondary aria-checked:font-semibold aria-checked:text-foreground aria-checked:shadow-2xs aria-[current=date]:text-foreground aria-[current=date]:ring-1 aria-[current=date]:ring-border aria-[current=date]:ring-inset group-data-[segment-tone=surface]/segments:aria-pressed:bg-surface dark:group-data-[segment-tone=surface]/segments:aria-pressed:bg-surface-raised",
+        surface:
+          "rounded-md border-0 bg-transparent text-foreground hover:bg-secondary aria-pressed:ring-2 aria-pressed:ring-primary aria-pressed:ring-offset-2 aria-pressed:ring-offset-background",
       },
       size: {
         default: "h-[var(--control-md)] px-4 py-2 has-[>svg]:px-3",
         sm: "h-[var(--control-sm)] gap-1.5 px-3 has-[>svg]:px-2.5",
         lg: "h-[var(--control-lg)] px-6 has-[>svg]:px-4",
         icon: "size-[var(--touch-target-min)]",
+        auto: "",
       },
     },
     defaultVariants: {
