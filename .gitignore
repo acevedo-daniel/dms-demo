@@ -1,3 +1,24 @@
+# Local working space: plans, audits, review screenshots (never linked from tracked docs)
+local-docs/
+
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+
+# Private agent workflow: instructions, skills, and plans stay local
+.agents/
+.claude/
+AGENTS.md
+CLAUDE.md
+CLAUDE.local.md
+GEMINI.md
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
 # Dependencies
 /node_modules/
 /.pnp
@@ -14,30 +35,9 @@
 *.tsbuildinfo
 next-env.d.ts
 
-# Local environment and deployment state
-.env*
-!.env.example
+# Deployment state
 /.vercel/
 
-# Logs and operating-system files
+# Logs and keys
 *.log
 *.pem
-.DS_Store
-Thumbs.db
-Desktop.ini
-
-# Local working resources and AI planning
-/temporal/
-AGENTS.md
-CLAUDE.md
-GEMINI.md
-/ROADMAP.md
-/DMS-FINAL-CURATION-ROADMAP.md
-/DMS-DEPLOYMENT-RUNBOOK.md
-/DESIGN-DIRECTION.md
-/SCREEN-DESIGN.md
-/docs/*ROADMAP*.md
-/docs/PROJECT-DESIGN.md
-/docs/UI-SPEC.md
-/docs/DESIGN*.md
-/docs/templates/
