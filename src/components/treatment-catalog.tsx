@@ -331,7 +331,7 @@ function TreatmentCatalogGroup({
                       <ChevronDown
                         aria-hidden
                         className={cn(
-                          "size-3.5 text-muted-foreground/60 transition-transform duration-[var(--motion-fast)] motion-reduce:transition-none",
+                          "size-3.5 text-foreground-tertiary transition-transform duration-[var(--motion-fast)] motion-reduce:transition-none",
                           expanded && "rotate-180 text-foreground",
                         )}
                       />

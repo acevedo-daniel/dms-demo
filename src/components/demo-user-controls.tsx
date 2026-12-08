@@ -52,8 +52,10 @@ export function DemoUserControls({
       }
     }
 
+    // An Escape that closed the reset dialog is already handled; the menu
+    // stays open so focus can return to the reset button.
     function closeOnEscape(event: KeyboardEvent) {
-      if (event.key === "Escape") {
+      if (event.key === "Escape" && !isResetOpen && !event.defaultPrevented) {
         setIsMenuOpen(false);
       }
     }

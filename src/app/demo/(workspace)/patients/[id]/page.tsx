@@ -130,7 +130,9 @@ export default async function PatientPage({ params }: PatientPageProps) {
             <span className="font-semibold uppercase tracking-wider text-accent">
               {t.patients.record.eyebrow}
             </span>
-            <span className="text-muted-foreground/40">·</span>
+            <span aria-hidden className="text-muted-foreground/40">
+              ·
+            </span>
             <span>Atelier Dental</span>
           </div>
           <h1
@@ -221,7 +223,9 @@ export default async function PatientPage({ params }: PatientPageProps) {
               <span className="font-semibold uppercase tracking-wider text-accent">
                 {t.patients.record.eyebrow}
               </span>
-              <span className="text-muted-foreground/40">·</span>
+              <span aria-hidden className="text-muted-foreground/40">
+                ·
+              </span>
               <span>Atelier Dental</span>
             </div>
 

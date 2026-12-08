@@ -9,18 +9,19 @@ DMS uses four complementary layers of automated verification:
 1. **Unit tests** verify domain rules, schedule calculations, and contract validation schemas without external I/O or network dependencies.
 2. **Integration tests** verify real PostgreSQL queries, relational integrity, constraints, transactions, and migration consistency against an isolated Docker container.
 3. **End-to-end tests** verify full user interactions in Chromium via Playwright, covering the unauthenticated public entry, server-side demo provisioning, and workspace flows.
-4. **Accessibility, responsive, and localization audits** run through Playwright using AxeBuilder (WCAG 2.1 AA), a multi-breakpoint viewport matrix, and dynamic language toggling.
+4. **Accessibility, responsive, and localization audits** run through Playwright using AxeBuilder (WCAG 2.2 AA), a multi-breakpoint viewport matrix, and dynamic language toggling.
 
 ## Test layers
 
-| Layer         | Purpose                                                                                                 | Tool and location                                  |
-| ------------- | ------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
-| Unit          | Domain logic, calendar calculations, and contract schemas.                                              | Vitest (`src/**/*.test.ts`)                        |
-| Integration   | PostgreSQL queries, foreign keys, constraints, fresh migrations, deterministic seeding, and demo reset. | Vitest + Docker (`tests/integration/`)             |
-| E2E           | Public entry, demo access, workspace workflows, and recovery states.                                    | Playwright (`tests/e2e/demo-workspace.spec.ts`)    |
-| Accessibility | Automated WCAG 2.1 AA compliance audits on key routes.                                                  | AxeBuilder (`tests/e2e/accessibility.spec.ts`)     |
-| Responsive    | Layout stability across mobile (390px, 430px) and desktop (1280px, 1440px) widths.                      | Playwright (`tests/e2e/responsive-matrix.spec.ts`) |
-| Localization  | Spanish default language persistence and dynamic English toggle.                                        | Playwright (`tests/e2e/i18n-toggle.spec.ts`)       |
+| Layer         | Purpose                                                                                                                    | Tool and location                                  |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| Unit          | Domain logic, calendar calculations, and contract schemas.                                                                 | Vitest (`src/**/*.test.ts`)                        |
+| Integration   | PostgreSQL queries, foreign keys, constraints, fresh migrations, deterministic seeding, and demo reset.                    | Vitest + Docker (`tests/integration/`)             |
+| E2E           | Public entry, demo access, workspace workflows, and recovery states.                                                       | Playwright (`tests/e2e/demo-workspace.spec.ts`)    |
+| Accessibility | WCAG 2.2 AA checks on every primary route in both schemes and languages, and on every dialog, menu, and drawer.            | AxeBuilder (`tests/e2e/accessibility.spec.ts`)     |
+| Keyboard      | Overlay focus trapping, Escape, and focus return; keyboard select, date, and time entry; focus on the first invalid field. | Playwright (`tests/e2e/keyboard.spec.ts`)          |
+| Responsive    | Layout stability across mobile (390px, 430px) and desktop (1280px, 1440px) widths.                                         | Playwright (`tests/e2e/responsive-matrix.spec.ts`) |
+| Localization  | Spanish default language persistence and dynamic English toggle.                                                           | Playwright (`tests/e2e/i18n-toggle.spec.ts`)       |
 
 ## Test data and dependencies
 
@@ -73,7 +74,11 @@ Proves server-provisioned demo sessions, Today dashboard orientation and Daily H
 
 ### Accessibility (`tests/e2e/accessibility.spec.ts`)
 
-Proves automated WCAG 2.1 AA compliance via `@axe-core/playwright` on `/demo/access` and core workspace views, keyboard focus trapping and restoration in patient and discard dialogs, visible focus indicators under `prefers-reduced-motion: reduce`, focus transfer when dismissing the quick-start guide, and mobile navigation sheet behavior.
+Proves zero automated WCAG 2.2 AA violations via `@axe-core/playwright` (tags `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22aa`, with no excluded elements or disabled rules). One test per route, language (Spanish and English), and color scheme (light and dark) covers `/`, `/demo/access`, the not-found page, and every workspace view: Today, Schedule, Patients, a patient record, Treatments, and Notes. One test per overlay and color scheme, in Spanish, scans the page with each dialog, menu, and drawer open: the command menu, daily huddle, appointment form, appointment details, patient form, archive confirmation, note composer, reset confirmation, and the navigation sheet at 375px. The file also proves keyboard focus trapping and restoration in patient and discard dialogs, visible focus indicators under `prefers-reduced-motion: reduce`, focus transfer when dismissing the quick-start guide, and mobile navigation sheet behavior.
+
+### Keyboard (`tests/e2e/keyboard.spec.ts`)
+
+Proves that every overlay works from the keyboard alone, in Spanish at 1280px. The daily huddle, appointment form, appointment details, archive confirmation, note composer, and reset confirmation open with Enter on their focused trigger; the command menu opens with Control+K at 1280px and with Enter on its compact trigger at 375px. Each overlay receives focus, keeps it through one more Tab and Shift+Tab than it has tabbable elements, closes on Escape, and returns focus to its trigger, or for Control+K to the element focused before the shortcut. The appointment form's treatment select opens with Enter, Space, and ArrowDown, moves with ArrowDown, and selects with Enter, returning focus to its trigger with the new value; its date and time are typed without a pointer. A keyboard submit of the empty patient form, appointment form, and note composer moves focus to the first invalid field, which carries `aria-invalid="true"` and an `aria-describedby` pointing at visible error text. The patient dialog and navigation sheet keep their keyboard checks in `tests/e2e/accessibility.spec.ts`.
 
 ### Responsive matrix (`tests/e2e/responsive-matrix.spec.ts`)
 

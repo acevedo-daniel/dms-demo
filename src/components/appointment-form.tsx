@@ -164,7 +164,7 @@ export function AppointmentForm({
         {/* Patient Selection Field */}
         <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <Label htmlFor={`${formId}-patient`}>
+            <Label htmlFor={`${formId}-patient`} id={`${formId}-patient-label`}>
               {t.schedule.form.patient}
             </Label>
             {patientError ? (
@@ -184,6 +184,7 @@ export function AppointmentForm({
             }
             aria-invalid={Boolean(patientError)}
             autoFocus
+            aria-labelledby={`${formId}-patient-label`}
             id={`${formId}-patient`}
             onChange={(event) => onValueChange("patientId", event.target.value)}
             required
@@ -209,10 +210,14 @@ export function AppointmentForm({
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor={`${formId}-operatory`}>
+          <Label
+            htmlFor={`${formId}-operatory`}
+            id={`${formId}-operatory-label`}
+          >
             {t.schedule.form.operatory}
           </Label>
           <Select
+            aria-labelledby={`${formId}-operatory-label`}
             id={`${formId}-operatory`}
             onChange={(event) => onValueChange("operatory", event.target.value)}
             value={values.operatory}
@@ -225,7 +230,10 @@ export function AppointmentForm({
         {/* Treatment Protocol Selection Field */}
         <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <Label htmlFor={`${formId}-treatment`}>
+            <Label
+              htmlFor={`${formId}-treatment`}
+              id={`${formId}-treatment-label`}
+            >
               {t.schedule.form.treatment}
             </Label>
             {treatmentError ? (
@@ -244,6 +252,7 @@ export function AppointmentForm({
               treatmentError ? `${formId}-treatment-error` : undefined
             }
             aria-invalid={Boolean(treatmentError)}
+            aria-labelledby={`${formId}-treatment-label`}
             id={`${formId}-treatment`}
             onChange={(event) => {
               const treatment = treatments.find(

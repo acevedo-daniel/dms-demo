@@ -1,5 +1,40 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
+import type { Locale } from "@/lib/i18n";
+import {
+  alexQuinnId,
+  openOverlay,
+  overlayNames,
+  type OverlayName,
+} from "../support/overlays";
+import {
+  newWorkspaceContext,
+  signInToDemo,
+  waitForStablePage,
+  type ColorScheme,
+} from "../support/workspace";
+
+const locales: Locale[] = ["es", "en"];
+const schemes: ColorScheme[] = ["light", "dark"];
+
+const publicRoutes = ["/", "/demo/access", "/this-route-does-not-exist"];
+const workspaceRoutes = [
+  "/demo/dashboard",
+  "/demo/schedule",
+  "/demo/patients",
+  `/demo/patients/${alexQuinnId}`,
+  "/demo/treatments",
+  "/demo/notes",
+];
+
+const desktopViewport = { height: 900, width: 1280 };
+
+/** The navigation sheet only exists below the desktop breakpoint. */
+const overlayViewports: Partial<
+  Record<OverlayName, { height: number; width: number }>
+> = {
+  "navigation-sheet": { height: 844, width: 375 },
+};
 
 async function openDemoWorkspace(page: Page) {
   await page.goto("/demo/access");
@@ -32,30 +67,76 @@ async function expectNoWcagViolations(page: Page) {
   expect(results.violations).toEqual([]);
 }
 
-test("meets automated WCAG AA checks on the public and core workspace screens", async ({
-  page,
-}) => {
-  await page.goto("/demo/access");
-  await expectNoWcagViolations(page);
+/** Waits for an overlay's entry animation so colors are scanned at rest. */
+async function waitForOverlayAnimations(overlay: Locator) {
+  await overlay.evaluate(async (element) => {
+    await Promise.all(
+      element
+        .getAnimations({ subtree: true })
+        .map((animation) => animation.finished),
+    );
+  });
+}
 
-  await openResetDemoWorkspace(page);
-  await expectNoWcagViolations(page);
+for (const route of [...publicRoutes, ...workspaceRoutes]) {
+  for (const locale of locales) {
+    for (const scheme of schemes) {
+      test(`${route} has no WCAG AA violations (${locale}, ${scheme})`, async ({
+        baseURL,
+        browser,
+      }) => {
+        const context = await newWorkspaceContext(browser, {
+          baseURL: baseURL!,
+          locale,
+          scheme,
+          viewport: desktopViewport,
+        });
 
-  await page.getByRole("link", { name: "Pacientes" }).click();
-  await expect(
-    page.getByRole("heading", { level: 1, name: "Pacientes" }),
-  ).toBeVisible();
-  await expectNoWcagViolations(page);
+        try {
+          const page = await context.newPage();
 
-  await page.getByRole("link", { name: "Agenda", exact: true }).click();
-  await expect(
-    page.getByRole("heading", { level: 1, name: "Agenda" }),
-  ).toBeVisible();
-  await expect(
-    page.getByRole("button", { name: /^Agendar turno para/ }).first(),
-  ).toBeVisible();
-  await expectNoWcagViolations(page);
-});
+          if (workspaceRoutes.includes(route)) {
+            await signInToDemo(page, locale);
+          }
+
+          await page.goto(route);
+          await waitForStablePage(page);
+          await expectNoWcagViolations(page);
+        } finally {
+          await context.close();
+        }
+      });
+    }
+  }
+}
+
+for (const overlay of overlayNames) {
+  for (const scheme of schemes) {
+    test(`${overlay} overlay has no WCAG AA violations (es, ${scheme})`, async ({
+      baseURL,
+      browser,
+    }) => {
+      const context = await newWorkspaceContext(browser, {
+        baseURL: baseURL!,
+        locale: "es",
+        scheme,
+        viewport: overlayViewports[overlay] ?? desktopViewport,
+      });
+
+      try {
+        const page = await context.newPage();
+
+        await signInToDemo(page, "es");
+        const dialog = await openOverlay(page, overlay, "es");
+        await waitForStablePage(page);
+        await waitForOverlayAnimations(dialog);
+        await expectNoWcagViolations(page);
+      } finally {
+        await context.close();
+      }
+    });
+  }
+}
 
 test("keeps keyboard focus in the patient dialog and restores it to its trigger", async ({
   page,

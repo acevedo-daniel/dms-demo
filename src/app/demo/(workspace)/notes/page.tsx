@@ -44,7 +44,9 @@ export default async function NotesPage({
             <span className="font-semibold uppercase tracking-wider text-accent">
               {t.notes.loadError.eyebrow}
             </span>
-            <span className="text-muted-foreground/40">·</span>
+            <span aria-hidden className="text-muted-foreground/40">
+              ·
+            </span>
             <span>Atelier Dental</span>
           </div>
           <h1

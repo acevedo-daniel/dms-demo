@@ -384,6 +384,11 @@ export function ScheduleBoard({
     function handleShortcut(event: KeyboardEvent) {
       const target = event.target;
       if (
+        event.defaultPrevented ||
+        (target instanceof Element &&
+          target.closest(
+            '[role="dialog"], [role="alertdialog"], [role="listbox"], [role="menu"]',
+          )) ||
         target instanceof HTMLInputElement ||
         target instanceof HTMLSelectElement ||
         target instanceof HTMLTextAreaElement ||
@@ -486,7 +491,9 @@ export function ScheduleBoard({
               <span className="font-semibold uppercase tracking-wider text-accent">
                 {t.schedule.board.eyebrow}
               </span>
-              <span className="text-muted-foreground/40">·</span>
+              <span aria-hidden className="text-muted-foreground/40">
+                ·
+              </span>
               <span>Atelier Dental</span>
             </div>
             <h1
@@ -685,7 +692,7 @@ export function ScheduleBoard({
                   {Array.from({ length: scheduleSlotsPerDay }, (_, index) => (
                     <div
                       className={cn(
-                        "h-12 border-b border-border/50 bg-surface px-3 pt-1.5 font-mono text-xs text-muted-foreground/80",
+                        "h-12 border-b border-border/50 bg-surface px-3 pt-1.5 font-mono text-xs text-foreground-tertiary",
                         index % 2 === 0
                           ? "border-b-border/70"
                           : "border-b-border/30",

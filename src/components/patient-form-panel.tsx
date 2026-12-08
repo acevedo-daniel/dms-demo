@@ -27,6 +27,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { announceWorkspaceFeedback } from "@/components/workspace-feedback";
 import { useI18n } from "@/components/i18n-provider";
+import { useFocusFirstInvalidField } from "@/components/use-focus-first-invalid-field";
 
 export type EditablePatient = {
   email: string | null;
@@ -91,6 +92,7 @@ export function PatientFormPanel({
   const [isOpen, setIsOpen] = useState(defaultOpen);
   const [isPending, setIsPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const focusFirstInvalidField = useFocusFirstInvalidField();
   const [values, setValues] = useState(() => toFormState(patient));
   const [initialValues, setInitialValues] = useState(() =>
     toFormState(patient),
@@ -174,6 +176,7 @@ export function PatientFormPanel({
 
     if (Object.values(nextFieldErrors).some(Boolean)) {
       setFieldErrors(nextFieldErrors);
+      focusFirstInvalidField(event.currentTarget);
       setError(
         nextFieldErrors.identifier ||
           nextFieldErrors.firstName ||
@@ -262,7 +265,9 @@ export function PatientFormPanel({
               <span className="font-medium text-foreground">
                 {t.patients.formPanel.eyebrow}
               </span>
-              <span className="text-muted-foreground/40">·</span>
+              <span aria-hidden className="text-muted-foreground/40">
+                ·
+              </span>
               <span>Atelier Dental</span>
             </div>
             <DialogTitle className="mt-1.5 text-xl font-semibold tracking-tight text-foreground">

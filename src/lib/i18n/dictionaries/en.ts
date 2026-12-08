@@ -109,6 +109,7 @@ export const enDictionary: Dictionary = {
       description:
         "Direct access to patients, treatments, or frequent actions.",
       inputLabel: "Search patients, treatments, and actions",
+      resultsLabel: "Search results",
       inputPlaceholder: "Search patients, treatments, or actions…",
       noResults: "No results found in the workspace.",
       navigateHint: "to navigate",

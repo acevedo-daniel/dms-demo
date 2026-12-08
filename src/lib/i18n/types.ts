@@ -106,6 +106,7 @@ export interface Dictionary {
       searchLabel: string;
       description: string;
       inputLabel: string;
+      resultsLabel: string;
       inputPlaceholder: string;
       noResults: string;
       navigateHint: string;

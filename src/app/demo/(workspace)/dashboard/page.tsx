@@ -81,7 +81,9 @@ export default async function DashboardPage() {
         >
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
             <span className="font-medium text-foreground">{t.nav.today}</span>
-            <span className="text-muted-foreground/40">·</span>
+            <span aria-hidden className="text-muted-foreground/40">
+              ·
+            </span>
             <span>Atelier Dental</span>
           </div>
           <h1
@@ -124,7 +126,9 @@ export default async function DashboardPage() {
             <span className="font-semibold uppercase tracking-wider text-accent">
               {t.dashboard.header.eyebrow}
             </span>
-            <span className="text-muted-foreground/40">·</span>
+            <span aria-hidden className="text-muted-foreground/40">
+              ·
+            </span>
             <span className="font-medium text-foreground">Atelier Dental</span>
           </div>
           <h1 className="mt-3 text-3xl font-semibold tracking-title sm:text-4xl text-foreground">
@@ -534,7 +538,9 @@ export default async function DashboardPage() {
               <span className="font-semibold uppercase tracking-wider text-accent">
                 {t.dashboard.recentNotes.badge}
               </span>
-              <span className="text-muted-foreground/40">·</span>
+              <span aria-hidden className="text-muted-foreground/40">
+                ·
+              </span>
               <span>{t.dashboard.recentNotes.sub}</span>
             </div>
             <h2
@@ -598,7 +604,7 @@ export default async function DashboardPage() {
                     <span className="flex items-center gap-1">
                       <Clock
                         aria-hidden
-                        className="size-3 text-muted-foreground/60"
+                        className="size-3 text-foreground-tertiary"
                       />
                       {formatDemoDate(note.createdAt, locale)}
                     </span>

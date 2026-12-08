@@ -156,7 +156,9 @@ export function PatientDirectory({
             <span className="font-semibold uppercase tracking-wider text-accent">
               {t.patients.directory.heading}
             </span>
-            <span className="text-muted-foreground/40">·</span>
+            <span aria-hidden className="text-muted-foreground/40">
+              ·
+            </span>
             <span>Atelier Dental</span>
           </div>
           <h1
@@ -389,7 +391,7 @@ export function PatientDirectory({
                             </p>
                           </div>
                         ) : (
-                          <p className="mt-0.5 truncate text-xs text-muted-foreground/80 sm:text-sm">
+                          <p className="mt-0.5 truncate text-xs text-foreground-tertiary sm:text-sm">
                             {t.patients.directory.noUpcoming}
                           </p>
                         )}
@@ -410,7 +412,7 @@ export function PatientDirectory({
 
                     <ChevronRight
                       aria-hidden
-                      className="size-4 shrink-0 text-muted-foreground/60 transition-all duration-[var(--motion-fast)] group-hover:translate-x-0.5 group-hover:text-foreground group-hover:opacity-100 motion-reduce:transition-none"
+                      className="size-4 shrink-0 text-foreground-tertiary transition-all duration-[var(--motion-fast)] group-hover:translate-x-0.5 group-hover:text-foreground group-hover:opacity-100 motion-reduce:transition-none"
                     />
                   </div>
                 </Link>
