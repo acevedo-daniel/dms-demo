@@ -13,14 +13,14 @@ DMS uses four complementary layers of automated verification:
 
 ## Test layers
 
-| Layer         | Purpose                                                                            | Tool and location                                  |
-| ------------- | ---------------------------------------------------------------------------------- | -------------------------------------------------- |
-| Unit          | Domain logic, calendar calculations, and contract schemas.                         | Vitest (`src/**/*.test.ts`)                        |
-| Integration   | PostgreSQL queries, foreign keys, constraints, and seed behavior.                  | Vitest + Docker (`tests/integration/`)             |
-| E2E           | Public entry, demo access, workspace workflows, and recovery states.               | Playwright (`tests/e2e/demo-workspace.spec.ts`)    |
-| Accessibility | Automated WCAG 2.1 AA compliance audits on key routes.                             | AxeBuilder (`tests/e2e/accessibility.spec.ts`)     |
-| Responsive    | Layout stability across mobile (390px, 430px) and desktop (1280px, 1440px) widths. | Playwright (`tests/e2e/responsive-matrix.spec.ts`) |
-| Localization  | Spanish default language persistence and dynamic English toggle.                   | Playwright (`tests/e2e/i18n-toggle.spec.ts`)       |
+| Layer         | Purpose                                                                                                 | Tool and location                                  |
+| ------------- | ------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| Unit          | Domain logic, calendar calculations, and contract schemas.                                              | Vitest (`src/**/*.test.ts`)                        |
+| Integration   | PostgreSQL queries, foreign keys, constraints, fresh migrations, deterministic seeding, and demo reset. | Vitest + Docker (`tests/integration/`)             |
+| E2E           | Public entry, demo access, workspace workflows, and recovery states.                                    | Playwright (`tests/e2e/demo-workspace.spec.ts`)    |
+| Accessibility | Automated WCAG 2.1 AA compliance audits on key routes.                                                  | AxeBuilder (`tests/e2e/accessibility.spec.ts`)     |
+| Responsive    | Layout stability across mobile (390px, 430px) and desktop (1280px, 1440px) widths.                      | Playwright (`tests/e2e/responsive-matrix.spec.ts`) |
+| Localization  | Spanish default language persistence and dynamic English toggle.                                        | Playwright (`tests/e2e/i18n-toggle.spec.ts`)       |
 
 ## Test data and dependencies
 
