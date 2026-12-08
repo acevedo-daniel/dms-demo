@@ -414,6 +414,7 @@ export interface Dictionary {
       emptyTitle: string;
       emptyAction: string;
       viewInSchedule: string;
+      viewAppointmentAria: (patientName: string, time: string) => string;
     };
     needsAttention: {
       badge: string;
@@ -429,6 +430,37 @@ export interface Dictionary {
       emptyTitle: string;
       emptyDesc: string;
       emptyAction: string;
+    };
+    loadingLabel: string;
+    loadError: {
+      title: string;
+      description: string;
+      retry: string;
+    };
+    header: {
+      eyebrow: string;
+      practiceTimeLabel: string;
+      sessionLabel: string;
+      newAppointment: string;
+    };
+    summary: {
+      todayLabel: string;
+      clinicalHours: string;
+      frontDeskLabel: string;
+      toConfirm: string;
+      awaitingConfirmation: string;
+      allConfirmed: string;
+      operatoryLabel: string;
+      operatoriesActive: string;
+      operatoryFlow: string;
+      visitCount: (count: number) => string;
+    };
+    upNext: {
+      immediateCare: string;
+      operatoryAssigned: (operatory: number) => string;
+    };
+    notes: {
+      authorName: string;
     };
   };
   schedule: {
@@ -501,6 +533,12 @@ export interface Dictionary {
       confirmed: string;
       arrived: string;
     };
+    loadingLabel: string;
+    loadError: {
+      title: string;
+      description: string;
+      retry: string;
+    };
   };
   patients: {
     metaTitle: string;
@@ -546,6 +584,50 @@ export interface Dictionary {
       tabAppointments: string;
       tabNotes: string;
       emptyActivity: string;
+      loadingLabel: string;
+      notFoundTitle: string;
+      schedulingPref: {
+        none: string;
+        morning: string;
+        afternoon: string;
+        flexible: string;
+      };
+      alerts: {
+        none: string;
+        penicillin: string;
+        latex: string;
+        hypertension: string;
+        anticoagulants: string;
+      };
+      eyebrow: string;
+      loadError: {
+        title: string;
+        description: string;
+        backToPatients: string;
+      };
+      breadcrumbPatients: string;
+      archivedBadge: string;
+      scheduleAppointment: string;
+      edit: string;
+      summaryLabel: string;
+      alertLabel: string;
+      alertPrecautions: string;
+      alertStandard: string;
+      visitsLabel: string;
+      visitsDesc: string;
+      schedulingPrefLabel: string;
+      schedulingPrefDesc: string;
+      upcomingLabel: string;
+      nextAppointmentLabel: string;
+      viewInSchedule: string;
+      linkedTreatmentLabel: string;
+      viewTreatment: string;
+      scheduledCareLabel: string;
+      noUpcomingTitle: string;
+      noUpcomingDesc: string;
+      bookAppointment: string;
+      archivedNotice: (date: string) => string;
+      visitCount: (count: number) => string;
     };
     form: {
       titleNew: string;
@@ -567,6 +649,7 @@ export interface Dictionary {
       feedbackCreated: string;
       feedbackUpdated: string;
     };
+    loadingLabel: string;
   };
   treatments: {
     metaTitle: string;
@@ -585,6 +668,28 @@ export interface Dictionary {
     emptyTitle: string;
     emptyDesc: string;
     minutes: string;
+    loadingLabel: string;
+    loadError: {
+      eyebrow: string;
+      title: string;
+      description: string;
+      retry: string;
+    };
+    header: {
+      eyebrow: string;
+      protocolsLabel: string;
+      specialtiesLabel: string;
+    };
+    summary: {
+      formularyLabel: string;
+      standardProtocols: string;
+      chairTimeLabel: string;
+      chairTimeDesc: string;
+      schedulingLabel: string;
+      schedulingValue: string;
+      schedulingDesc: string;
+      specialtiesCount: (count: number) => string;
+    };
   };
   notes: {
     metaTitle: string;
@@ -612,6 +717,13 @@ export interface Dictionary {
     };
     emptyTitle: string;
     emptyDesc: string;
+    loadingLabel: string;
+    loadError: {
+      eyebrow: string;
+      title: string;
+      description: string;
+      retry: string;
+    };
   };
   notFound: {
     metaTitle: string;

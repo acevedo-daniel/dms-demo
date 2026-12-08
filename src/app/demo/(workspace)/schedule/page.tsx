@@ -48,7 +48,7 @@ export default async function SchedulePage({
   const weekStart = selectedAppointment
     ? scheduleWeekStart(new Date(selectedAppointment.startsAt))
     : (parseScheduleWeek(parameters.week) ?? scheduleWeekStart(getDemoClock()));
-  const [{ locale, t }, schedule] = await Promise.all([
+  const [{ t }, schedule] = await Promise.all([
     getServerTranslations(),
     loadSchedule(weekStart),
   ]);
@@ -67,19 +67,13 @@ export default async function SchedulePage({
             className="mt-3 text-3xl font-semibold tracking-[-0.03em]"
             id="schedule-error-title"
           >
-            {locale === "es"
-              ? "No se pudo cargar la agenda."
-              : "Could not load schedule."}
+            {t.schedule.loadError.title}
           </h1>
           <p className="mt-3 leading-7 text-muted-foreground">
-            {locale === "es"
-              ? "Los datos de muestra no están disponibles temporalmente. Reintente."
-              : "Sample data is temporarily unavailable. Retry."}
+            {t.schedule.loadError.description}
           </p>
           <Button asChild className="mt-6" variant="outline">
-            <Link href="/demo/schedule">
-              {locale === "es" ? "Reintentar" : "Retry"}
-            </Link>
+            <Link href="/demo/schedule">{t.schedule.loadError.retry}</Link>
           </Button>
         </section>
       </main>

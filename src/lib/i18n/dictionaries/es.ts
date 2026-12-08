@@ -510,6 +510,8 @@ export const esDictionary: Dictionary = {
       emptyTitle: "No hay turnos programados para hoy.",
       emptyAction: "Nuevo turno",
       viewInSchedule: "Ver en la agenda",
+      viewAppointmentAria: (patientName: string, time: string) =>
+        `Ver turno de ${patientName} a las ${time} en la agenda`,
     },
     needsAttention: {
       badge: "Seguimiento",
@@ -526,6 +528,39 @@ export const esDictionary: Dictionary = {
       emptyTitle: "Sin notas registradas hoy.",
       emptyDesc: "No se han emitido evoluciones clínicas en la jornada actual.",
       emptyAction: "Escribir nota",
+    },
+    loadingLabel: "Cargando la vista de hoy",
+    loadError: {
+      title: "No se pudieron cargar los datos del espacio.",
+      description:
+        "Los datos de muestra no están disponibles temporalmente. Reintente para recargar la agenda del día.",
+      retry: "Reintentar",
+    },
+    header: {
+      eyebrow: "Vista operativa diaria",
+      practiceTimeLabel: "Hora de clínica",
+      sessionLabel: "Sesión clínica activa",
+      newAppointment: "Nuevo turno",
+    },
+    summary: {
+      todayLabel: "Agenda del día",
+      clinicalHours: "09:00 – 16:30 jornada clínica",
+      frontDeskLabel: "Seguimiento de recepción",
+      toConfirm: "por confirmar",
+      awaitingConfirmation: "A la espera de confirmación",
+      allConfirmed: "Todos los turnos confirmados",
+      operatoryLabel: "Distribución de sillones",
+      operatoriesActive: "Sillones 1 y 2 operativos",
+      operatoryFlow: "Flujo continuo entre gabinetes",
+      visitCount: (count: number) => (count === 1 ? "Consulta" : "Consultas"),
+    },
+    upNext: {
+      immediateCare: "· Atención inmediata",
+      operatoryAssigned: (operatory: number) =>
+        `Sillón ${operatory} · Asignado`,
+    },
+    notes: {
+      authorName: "Dra. Jane Smith",
     },
   },
   schedule: {
@@ -603,6 +638,13 @@ export const esDictionary: Dictionary = {
       confirmed: "Turno confirmado.",
       arrived: "Llegada registrada en recepción.",
     },
+    loadingLabel: "Cargando la agenda",
+    loadError: {
+      title: "No se pudo cargar la agenda.",
+      description:
+        "Los datos de muestra no están disponibles temporalmente. Reintente.",
+      retry: "Reintentar",
+    },
   },
   patients: {
     metaTitle: "Pacientes · Directorio de fichas",
@@ -653,6 +695,54 @@ export const esDictionary: Dictionary = {
       tabAppointments: "Turnos",
       tabNotes: "Notas",
       emptyActivity: "Sin actividad registrada para este paciente.",
+      loadingLabel: "Cargando la ficha del paciente",
+      notFoundTitle: "Paciente no encontrado",
+      schedulingPref: {
+        none: "Preferencia flexible",
+        morning: "Prefiere turno mañana",
+        afternoon: "Prefiere turno tarde",
+        flexible: "Horario flexible",
+      },
+      alerts: {
+        none: "Sin alerta médica registrada",
+        penicillin: "Alergia a la penicilina",
+        latex: "Sensibilidad al látex",
+        hypertension: "Hipertensión controlada",
+        anticoagulants: "Paciente bajo anticoagulantes",
+      },
+      eyebrow: "Ficha del paciente",
+      loadError: {
+        title: "No se pudo cargar la ficha del paciente.",
+        description:
+          "Los datos no están disponibles en este momento. Reintentá o volvé al directorio de pacientes.",
+        backToPatients: "Volver a pacientes",
+      },
+      breadcrumbPatients: "Pacientes",
+      archivedBadge: "Archivado",
+      scheduleAppointment: "Crear turno",
+      edit: "Editar",
+      summaryLabel: "Resumen del paciente",
+      alertLabel: "Alerta clínica",
+      alertPrecautions:
+        "Verificar precauciones clínicas antes de iniciar el tratamiento",
+      alertStandard: "Aplica protocolo clínico estándar",
+      visitsLabel: "Historial de atenciones",
+      visitsDesc: "Consultas finalizadas en Atelier Dental",
+      schedulingPrefLabel: "Preferencia de horario",
+      schedulingPrefDesc: "Franja horaria preferida por el paciente",
+      upcomingLabel: "Próximo turno y tratamiento vinculado",
+      nextAppointmentLabel: "Próximo turno",
+      viewInSchedule: "Ver en la agenda",
+      linkedTreatmentLabel: "Tratamiento vinculado",
+      viewTreatment: "Ver tratamiento",
+      scheduledCareLabel: "Atención programada",
+      noUpcomingTitle: "Sin turnos próximos agendados.",
+      noUpcomingDesc:
+        "Las próximas consultas programadas se reflejarán aquí y se mantienen diferenciadas de la cronología histórica.",
+      bookAppointment: "Agendar turno",
+      archivedNotice: (date: string) =>
+        `Ficha archivada el ${date}. Este registro es de solo lectura y se conserva como referencia histórica.`,
+      visitCount: (count: number) => (count === 1 ? "consulta" : "consultas"),
     },
     form: {
       titleNew: "Nuevo paciente",
@@ -676,6 +766,7 @@ export const esDictionary: Dictionary = {
       feedbackCreated: "Paciente agregado al directorio.",
       feedbackUpdated: "Ficha del paciente actualizada.",
     },
+    loadingLabel: "Cargando el directorio de pacientes",
   },
   treatments: {
     metaTitle: "Tratamientos · Catálogo clínico",
@@ -697,6 +788,30 @@ export const esDictionary: Dictionary = {
     emptyDesc:
       "Intenta con otro término de búsqueda o selecciona otra especialidad.",
     minutes: "min",
+    loadingLabel: "Cargando el catálogo de tratamientos",
+    loadError: {
+      eyebrow: "Catálogo de tratamientos",
+      title: "No se pudo cargar el catálogo de tratamientos.",
+      description:
+        "Los datos del catálogo no están disponibles en este momento. Por favor reintentá.",
+      retry: "Reintentar",
+    },
+    header: {
+      eyebrow: "Catálogo de tratamientos",
+      protocolsLabel: "protocolos",
+      specialtiesLabel: "especialidades",
+    },
+    summary: {
+      formularyLabel: "Vademécum clínico",
+      standardProtocols: "protocolos estándar",
+      chairTimeLabel: "Tiempos de sillón",
+      chairTimeDesc: "Duraciones de referencia para evitar superposiciones",
+      schedulingLabel: "Coordinación de turnos",
+      schedulingValue: "Agendamiento directo",
+      schedulingDesc: "Carga automática de duración en la agenda semanal",
+      specialtiesCount: (count: number) =>
+        `En ${count} especialidades odontológicas`,
+    },
   },
   notes: {
     metaTitle: "Notas · Pase de guardia clínico",
@@ -730,6 +845,14 @@ export const esDictionary: Dictionary = {
     emptyTitle: "No hay notas clínicas.",
     emptyDesc:
       "No se encontraron registros que coincidan con la búsqueda o el filtro seleccionado.",
+    loadingLabel: "Cargando las notas de pacientes",
+    loadError: {
+      eyebrow: "Notas clínicas",
+      title: "No se pudieron cargar las notas.",
+      description:
+        "Los datos de notas clínicas no están disponibles en este momento. Por favor reintentá.",
+      retry: "Reintentar",
+    },
   },
   notFound: {
     metaTitle: "Página no encontrada",

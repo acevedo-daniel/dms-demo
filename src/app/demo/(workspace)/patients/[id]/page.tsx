@@ -15,6 +15,7 @@ import { Button } from "@/components/ui/button";
 import { formatDemoDate, formatDemoTime } from "@/lib/demo/format";
 import { NotFoundError } from "@/lib/domain/errors";
 import { getServerTranslations } from "@/lib/i18n/server";
+import type { Dictionary } from "@/lib/i18n/types";
 import {
   getLocalizedClinicalAlert,
   getLocalizedTimingPreference,
@@ -29,14 +30,14 @@ export async function generateMetadata({
   params,
 }: PatientPageProps): Promise<Metadata> {
   const { id } = await params;
-  const [{ locale, t }, patient] = await Promise.all([
+  const [{ t }, patient] = await Promise.all([
     getServerTranslations(),
     loadPatientRecord(id),
   ]);
 
   if (!patient || patient === "not-found") {
     return {
-      title: locale === "es" ? "Paciente no encontrado" : "Patient not found",
+      title: t.patients.record.notFoundTitle,
     };
   }
 
@@ -70,56 +71,46 @@ async function loadPatientRecord(id: string) {
 
 function localizeSchedulingPref(
   pref: string | null | undefined,
-  locale: "es" | "en",
+  t: Dictionary,
 ) {
-  if (!pref)
-    return locale === "es" ? "Preferencia flexible" : "Flexible schedule";
+  if (!pref) return t.patients.record.schedulingPref.none;
   const lower = pref.toLowerCase();
   if (lower.includes("mañana") || lower.includes("morning")) {
-    return locale === "es" ? "Prefiere turno mañana" : "Prefers morning slots";
+    return t.patients.record.schedulingPref.morning;
   }
   if (lower.includes("tarde") || lower.includes("afternoon")) {
-    return locale === "es" ? "Prefiere turno tarde" : "Prefers afternoon slots";
+    return t.patients.record.schedulingPref.afternoon;
   }
-  return locale === "es" ? "Horario flexible" : "Flexible schedule";
+  return t.patients.record.schedulingPref.flexible;
 }
 
 function localizeClinicalAlert(
   alert: string | null | undefined,
-  locale: "es" | "en",
+  t: Dictionary,
 ) {
-  if (!alert)
-    return locale === "es"
-      ? "Sin alerta médica registrada"
-      : "No clinical alert recorded";
+  if (!alert) return t.patients.record.alerts.none;
   const lower = alert.toLowerCase();
   if (lower.includes("sin alerta") || lower.includes("no clinical alert")) {
-    return locale === "es"
-      ? "Sin alerta médica registrada"
-      : "No clinical alert recorded";
+    return t.patients.record.alerts.none;
   }
   if (lower.includes("penicilina") || lower.includes("penicillin")) {
-    return locale === "es" ? "Alergia a la penicilina" : "Penicillin allergy";
+    return t.patients.record.alerts.penicillin;
   }
   if (lower.includes("látex") || lower.includes("latex")) {
-    return locale === "es" ? "Sensibilidad al látex" : "Latex sensitivity";
+    return t.patients.record.alerts.latex;
   }
   if (lower.includes("hipertens") || lower.includes("hypertens")) {
-    return locale === "es"
-      ? "Hipertensión controlada"
-      : "Controlled hypertension";
+    return t.patients.record.alerts.hypertension;
   }
   if (lower.includes("anticoagulant")) {
-    return locale === "es"
-      ? "Paciente bajo anticoagulantes"
-      : "Anticoagulant therapy";
+    return t.patients.record.alerts.anticoagulants;
   }
   return alert;
 }
 
 export default async function PatientPage({ params }: PatientPageProps) {
   const { id } = await params;
-  const [{ locale }, patient] = await Promise.all([
+  const [{ locale, t }, patient] = await Promise.all([
     getServerTranslations(),
     loadPatientRecord(id),
   ]);
@@ -137,7 +128,7 @@ export default async function PatientPage({ params }: PatientPageProps) {
         >
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
             <span className="font-semibold uppercase tracking-wider text-accent">
-              {locale === "es" ? "Ficha del paciente" : "Patient Record"}
+              {t.patients.record.eyebrow}
             </span>
             <span className="text-muted-foreground/40">·</span>
             <span>Atelier Dental</span>
@@ -146,18 +137,14 @@ export default async function PatientPage({ params }: PatientPageProps) {
             className="mt-3 text-2xl font-semibold tracking-tight text-foreground"
             id="patient-record-error-title"
           >
-            {locale === "es"
-              ? "No se pudo cargar la ficha del paciente."
-              : "Could not load patient record."}
+            {t.patients.record.loadError.title}
           </h1>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            {locale === "es"
-              ? "Los datos no están disponibles en este momento. Reintentá o volvé al directorio de pacientes."
-              : "Patient data is currently unavailable. Please retry or return to the directory."}
+            {t.patients.record.loadError.description}
           </p>
           <Button asChild className="mt-6 font-semibold" variant="outline">
             <Link href="/demo/patients">
-              {locale === "es" ? "Volver a pacientes" : "Back to Patients"}
+              {t.patients.record.loadError.backToPatients}
             </Link>
           </Button>
         </section>
@@ -194,11 +181,11 @@ export default async function PatientPage({ params }: PatientPageProps) {
 
   const displayAlert = getLocalizedClinicalAlert(
     patient.id,
-    localizeClinicalAlert(rawAlert, locale),
+    localizeClinicalAlert(rawAlert, t),
     locale,
   );
   const displayPref = getLocalizedTimingPreference(
-    localizeSchedulingPref(patient.schedulingPreference, locale),
+    localizeSchedulingPref(patient.schedulingPreference, t),
     locale,
   );
 
@@ -222,7 +209,7 @@ export default async function PatientPage({ params }: PatientPageProps) {
           href="/demo/patients"
         >
           <ArrowLeft aria-hidden className="size-3.5" />
-          <span>{locale === "es" ? "Pacientes" : "Patients"}</span>
+          <span>{t.patients.record.breadcrumbPatients}</span>
         </Link>
       </div>
 
@@ -232,7 +219,7 @@ export default async function PatientPage({ params }: PatientPageProps) {
           <div>
             <div className="flex items-center gap-2 text-xs text-muted-foreground">
               <span className="font-semibold uppercase tracking-wider text-accent">
-                {locale === "es" ? "Ficha del paciente" : "Patient Record"}
+                {t.patients.record.eyebrow}
               </span>
               <span className="text-muted-foreground/40">·</span>
               <span>Atelier Dental</span>
@@ -258,7 +245,7 @@ export default async function PatientPage({ params }: PatientPageProps) {
                       className="border-destructive/30 bg-destructive/5 text-xs font-medium text-destructive"
                       variant="outline"
                     >
-                      {locale === "es" ? "Archivado" : "Archived"}
+                      {t.patients.record.archivedBadge}
                     </Badge>
                   ) : null}
                 </div>
@@ -276,7 +263,7 @@ export default async function PatientPage({ params }: PatientPageProps) {
               <Button asChild className="h-10 px-4 font-semibold shadow-xs">
                 <Link href={scheduleAppointmentHref}>
                   <CalendarPlus aria-hidden className="size-4" />
-                  {locale === "es" ? "Crear turno" : "Schedule appointment"}
+                  {t.patients.record.scheduleAppointment}
                 </Link>
               </Button>
               <PatientFormPanel
@@ -287,7 +274,7 @@ export default async function PatientPage({ params }: PatientPageProps) {
                     variant="outline"
                   >
                     <Pencil aria-hidden className="size-4" />
-                    {locale === "es" ? "Editar" : "Edit"}
+                    {t.patients.record.edit}
                   </Button>
                 }
               />
@@ -309,17 +296,15 @@ export default async function PatientPage({ params }: PatientPageProps) {
 
         {patient.archivedAt ? (
           <p className="mt-5 rounded-[var(--radius-md)] border border-destructive/20 bg-destructive/5 p-3.5 text-xs font-medium leading-relaxed text-muted-foreground">
-            {locale === "es"
-              ? `Ficha archivada el ${formatDemoDate(new Date(patient.archivedAt), locale)}. Este registro es de solo lectura y se conserva como referencia histórica.`
-              : `Record archived on ${formatDemoDate(new Date(patient.archivedAt), locale)}. This record is read-only and preserved for clinical reference.`}
+            {t.patients.record.archivedNotice(
+              formatDemoDate(new Date(patient.archivedAt), locale),
+            )}
           </p>
         ) : null}
 
         {/* Patient Summary Clinical Vitals Strip */}
         <section
-          aria-label={
-            locale === "es" ? "Resumen del paciente" : "Patient summary"
-          }
+          aria-label={t.patients.record.summaryLabel}
           className="mt-6 grid grid-cols-1 divide-y divide-border/60 rounded-[var(--radius-lg)] border border-border/80 bg-card/40 shadow-xs sm:grid-cols-3 sm:divide-x sm:divide-y-0"
         >
           {/* Clinical Alert Section */}
@@ -331,7 +316,7 @@ export default async function PatientPage({ params }: PatientPageProps) {
                 <span className="size-1.5 rounded-full bg-muted-foreground/50" />
               )}
               <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                {locale === "es" ? "Alerta clínica" : "Clinical Alert"}
+                {t.patients.record.alertLabel}
               </p>
             </div>
             <p className="mt-1 text-sm font-semibold tracking-tight text-foreground">
@@ -339,53 +324,37 @@ export default async function PatientPage({ params }: PatientPageProps) {
             </p>
             <p className="mt-0.5 text-xs text-muted-foreground">
               {hasAlert
-                ? locale === "es"
-                  ? "Verificar precauciones clínicas antes de iniciar el tratamiento"
-                  : "Verify clinical precautions prior to procedure"
-                : locale === "es"
-                  ? "Aplica protocolo clínico estándar"
-                  : "Standard clinical protocol applies"}
+                ? t.patients.record.alertPrecautions
+                : t.patients.record.alertStandard}
             </p>
           </div>
 
           {/* Visit History Section */}
           <div className="p-4 sm:p-5">
             <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-              {locale === "es" ? "Historial de atenciones" : "Completed visits"}
+              {t.patients.record.visitsLabel}
             </p>
             <p className="mt-1 text-sm font-semibold tracking-tight text-foreground">
               <span className="tabular-nums">
                 {patient.completedVisitCount}
               </span>{" "}
-              {locale === "es"
-                ? patient.completedVisitCount === 1
-                  ? "consulta"
-                  : "consultas"
-                : patient.completedVisitCount === 1
-                  ? "visit"
-                  : "visits"}
+              {t.patients.record.visitCount(patient.completedVisitCount)}
             </p>
             <p className="mt-0.5 text-xs text-muted-foreground">
-              {locale === "es"
-                ? "Consultas finalizadas en Atelier Dental"
-                : "Completed appointments at Atelier Dental"}
+              {t.patients.record.visitsDesc}
             </p>
           </div>
 
           {/* Scheduling Profile Section */}
           <div className="p-4 sm:p-5">
             <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-              {locale === "es"
-                ? "Preferencia de horario"
-                : "Scheduling preference"}
+              {t.patients.record.schedulingPrefLabel}
             </p>
             <p className="mt-1 text-sm font-semibold tracking-tight text-foreground">
               {displayPref}
             </p>
             <p className="mt-0.5 text-xs text-muted-foreground">
-              {locale === "es"
-                ? "Franja horaria preferida por el paciente"
-                : "Patient's preferred appointment window"}
+              {t.patients.record.schedulingPrefDesc}
             </p>
           </div>
         </section>
@@ -394,18 +363,14 @@ export default async function PatientPage({ params }: PatientPageProps) {
       {/* Upcoming Care & Related Treatment Section */}
       {patient.nextAppointment ? (
         <section
-          aria-label={
-            locale === "es"
-              ? "Próximo turno y tratamiento vinculado"
-              : "Upcoming appointment and protocol"
-          }
+          aria-label={t.patients.record.upcomingLabel}
           className="border-b border-border/70 py-8"
         >
           <div className="grid gap-6 md:grid-cols-2">
             <div className="rounded-[var(--radius-lg)] border border-border/80 bg-card/40 p-5 shadow-xs transition-all hover:border-foreground/20 hover:bg-card">
               <div className="flex items-center justify-between">
                 <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                  {locale === "es" ? "Próximo turno" : "Next appointment"}
+                  {t.patients.record.nextAppointmentLabel}
                 </p>
                 <AppointmentStatusBadge
                   status={patient.nextAppointment.status}
@@ -439,7 +404,7 @@ export default async function PatientPage({ params }: PatientPageProps) {
                   <Link
                     href={`/demo/schedule?appointment=${patient.nextAppointment.id}`}
                   >
-                    {locale === "es" ? "Ver en la agenda" : "View in schedule"}
+                    {t.patients.record.viewInSchedule}
                   </Link>
                 </Button>
               </div>
@@ -449,9 +414,7 @@ export default async function PatientPage({ params }: PatientPageProps) {
               <div className="rounded-[var(--radius-lg)] border border-border/80 bg-card/40 p-5 shadow-xs transition-all hover:border-foreground/20 hover:bg-card">
                 <div className="flex items-center justify-between">
                   <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                    {locale === "es"
-                      ? "Tratamiento vinculado"
-                      : "Linked treatment"}
+                    {t.patients.record.linkedTreatmentLabel}
                   </p>
                   <span className="rounded border border-border/70 bg-secondary/60 px-2 py-0.5 font-mono text-[10px] font-medium tabular-nums text-muted-foreground">
                     {localizedRelevantTreatment.defaultDurationMinutes} min
@@ -480,7 +443,7 @@ export default async function PatientPage({ params }: PatientPageProps) {
                       href={`/demo/treatments?treatment=${localizedRelevantTreatment.id}`}
                     >
                       <ClipboardList aria-hidden className="size-4" />
-                      {locale === "es" ? "Ver tratamiento" : "View treatment"}
+                      {t.patients.record.viewTreatment}
                     </Link>
                   </Button>
                 </div>
@@ -496,20 +459,16 @@ export default async function PatientPage({ params }: PatientPageProps) {
           <div className="flex flex-col gap-4 rounded-[var(--radius-lg)] border border-border/80 bg-card/40 p-5 shadow-xs sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                {locale === "es" ? "Atención programada" : "Scheduled care"}
+                {t.patients.record.scheduledCareLabel}
               </p>
               <h2
                 className="mt-1 text-base font-semibold tracking-tight text-foreground"
                 id="next-appointment-title"
               >
-                {locale === "es"
-                  ? "Sin turnos próximos agendados."
-                  : "No upcoming visits scheduled."}
+                {t.patients.record.noUpcomingTitle}
               </h2>
               <p className="mt-0.5 text-sm text-muted-foreground">
-                {locale === "es"
-                  ? "Las próximas consultas programadas se reflejarán aquí y se mantienen diferenciadas de la cronología histórica."
-                  : "Future visits will be displayed here, differentiated from historical timeline."}
+                {t.patients.record.noUpcomingDesc}
               </p>
             </div>
             {!patient.archivedAt ? (
@@ -520,7 +479,7 @@ export default async function PatientPage({ params }: PatientPageProps) {
               >
                 <Link href={scheduleAppointmentHref}>
                   <CalendarPlus aria-hidden className="size-4" />
-                  {locale === "es" ? "Agendar turno" : "Schedule appointment"}
+                  {t.patients.record.bookAppointment}
                 </Link>
               </Button>
             ) : null}

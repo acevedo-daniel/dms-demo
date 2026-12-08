@@ -1,4 +1,4 @@
-import { getServerLocale } from "@/lib/i18n/server";
+import { getServerTranslations } from "@/lib/i18n/server";
 
 function PlaceholderRow({ compact = false }: { compact?: boolean }) {
   return (
@@ -16,14 +16,12 @@ function PlaceholderRow({ compact = false }: { compact?: boolean }) {
 }
 
 export default async function DashboardLoading() {
-  const locale = await getServerLocale();
+  const { t } = await getServerTranslations();
 
   return (
     <main
       aria-busy="true"
-      aria-label={
-        locale === "es" ? "Cargando la vista de hoy" : "Loading Today"
-      }
+      aria-label={t.dashboard.loadingLabel}
       className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8"
     >
       <div className="animate-pulse border-b border-border/80 pb-8">

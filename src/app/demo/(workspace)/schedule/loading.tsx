@@ -1,12 +1,12 @@
-import { getServerLocale } from "@/lib/i18n/server";
+import { getServerTranslations } from "@/lib/i18n/server";
 
 export default async function ScheduleLoading() {
-  const locale = await getServerLocale();
+  const { t } = await getServerTranslations();
 
   return (
     <main
       aria-busy="true"
-      aria-label={locale === "es" ? "Cargando la agenda" : "Loading schedule"}
+      aria-label={t.schedule.loadingLabel}
       className="mx-auto w-full max-w-[var(--schedule-workspace-max)] px-4 py-8 sm:px-6 lg:px-8"
     >
       <div className="animate-pulse border-b border-border/80 pb-8">

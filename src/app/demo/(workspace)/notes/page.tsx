@@ -27,7 +27,7 @@ export default async function NotesPage({
 }: {
   searchParams: Promise<{ create?: string }>;
 }) {
-  const [{ locale }, parameters, data] = await Promise.all([
+  const [{ t }, parameters, data] = await Promise.all([
     getServerTranslations(),
     searchParams,
     loadNotes(),
@@ -42,7 +42,7 @@ export default async function NotesPage({
         >
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
             <span className="font-semibold uppercase tracking-wider text-accent">
-              {locale === "es" ? "Notas clínicas" : "Clinical Notes"}
+              {t.notes.loadError.eyebrow}
             </span>
             <span className="text-muted-foreground/40">·</span>
             <span>Atelier Dental</span>
@@ -51,19 +51,13 @@ export default async function NotesPage({
             className="mt-3 text-2xl font-semibold tracking-tight text-foreground"
             id="notes-error-title"
           >
-            {locale === "es"
-              ? "No se pudieron cargar las notas."
-              : "Could not load clinical notes."}
+            {t.notes.loadError.title}
           </h1>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            {locale === "es"
-              ? "Los datos de notas clínicas no están disponibles en este momento. Por favor reintentá."
-              : "Clinical note data is currently unavailable. Please retry."}
+            {t.notes.loadError.description}
           </p>
           <Button asChild className="mt-6 font-semibold" variant="outline">
-            <Link href="/demo/notes">
-              {locale === "es" ? "Reintentar" : "Retry"}
-            </Link>
+            <Link href="/demo/notes">{t.notes.loadError.retry}</Link>
           </Button>
         </section>
       </main>
