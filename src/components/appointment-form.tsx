@@ -123,7 +123,7 @@ export function AppointmentForm({
                 variant="outline"
               >
                 <Check aria-hidden className="size-3.5 text-accent" />
-                {locale === "es" ? "Confirmar" : "Confirm"}
+                {t.schedule.appointmentForm.confirm}
               </Button>
             ) : null}
             {appointment.status === "CONFIRMED" ? (
@@ -136,7 +136,7 @@ export function AppointmentForm({
                 variant="outline"
               >
                 <Check aria-hidden className="size-3.5 text-cyan-600" />
-                {locale === "es" ? "Marcar llegada" : "Mark arrived"}
+                {t.schedule.appointmentForm.markArrived}
               </Button>
             ) : null}
             <Button
@@ -151,11 +151,11 @@ export function AppointmentForm({
                 aria-hidden
                 className="size-3.5 text-foreground/70"
               />
-              {locale === "es" ? "Completar" : "Complete"}
+              {t.schedule.appointmentForm.complete}
             </Button>
             <Button asChild className="h-8 text-xs" size="sm" variant="ghost">
               <Link href={`/demo/patients/${appointment.patientId}`}>
-                {locale === "es" ? "Ver ficha" : "View record"}
+                {t.schedule.appointmentForm.viewRecord}
               </Link>
             </Button>
           </div>
@@ -170,11 +170,11 @@ export function AppointmentForm({
             {patientError ? (
               <span className="inline-flex items-center gap-1 rounded-full bg-destructive/10 px-2 py-0.5 text-xs font-medium text-destructive animate-in fade-in-0 duration-150">
                 <AlertCircle aria-hidden className="size-3 shrink-0" />
-                {locale === "es" ? "Obligatorio" : "Required"}
+                {t.schedule.appointmentForm.required}
               </span>
             ) : (
               <span className="text-xs text-muted-foreground">
-                {locale === "es" ? "Ficha del directorio" : "Directory file"}
+                {t.schedule.appointmentForm.patientHint}
               </span>
             )}
           </div>
@@ -217,12 +217,8 @@ export function AppointmentForm({
             onChange={(event) => onValueChange("operatory", event.target.value)}
             value={values.operatory}
           >
-            <option value="1">
-              {locale === "es" ? "Sillón 1" : "Operatory 1"}
-            </option>
-            <option value="2">
-              {locale === "es" ? "Sillón 2" : "Operatory 2"}
-            </option>
+            <option value="1">{t.schedule.appointmentForm.operatory1}</option>
+            <option value="2">{t.schedule.appointmentForm.operatory2}</option>
           </Select>
         </div>
 
@@ -235,11 +231,11 @@ export function AppointmentForm({
             {treatmentError ? (
               <span className="inline-flex items-center gap-1 rounded-full bg-destructive/10 px-2 py-0.5 text-xs font-medium text-destructive animate-in fade-in-0 duration-150">
                 <AlertCircle aria-hidden className="size-3 shrink-0" />
-                {locale === "es" ? "Obligatorio" : "Required"}
+                {t.schedule.appointmentForm.required}
               </span>
             ) : (
               <span className="text-xs text-muted-foreground">
-                {locale === "es" ? "Protocolo clínico" : "Clinical protocol"}
+                {t.schedule.appointmentForm.treatmentHint}
               </span>
             )}
           </div>
@@ -300,12 +296,8 @@ export function AppointmentForm({
                   <AlertCircle aria-hidden className="size-3 shrink-0" />
                   {dateTimeError.toLowerCase().includes("monday") ||
                   dateTimeError.toLowerCase().includes("lunes")
-                    ? locale === "es"
-                      ? "Solo días hábiles"
-                      : "Weekdays only"
-                    : locale === "es"
-                      ? "Obligatorio"
-                      : "Required"}
+                    ? t.schedule.appointmentForm.weekdaysOnly
+                    : t.schedule.appointmentForm.required}
                 </span>
               ) : null}
             </div>
@@ -330,7 +322,7 @@ export function AppointmentForm({
                 dateTimeError.toLowerCase().includes("slot")) ? (
                 <span className="inline-flex items-center gap-1 rounded-full bg-destructive/10 px-2 py-0.5 text-xs font-medium text-destructive animate-in fade-in-0 duration-150">
                   <AlertCircle aria-hidden className="size-3 shrink-0" />
-                  {locale === "es" ? "Obligatorio" : "Required"}
+                  {t.schedule.appointmentForm.required}
                 </span>
               ) : null}
             </div>
@@ -362,7 +354,7 @@ export function AppointmentForm({
                 onClick={onRequestClose}
                 type="button"
               >
-                {locale === "es" ? "Volver a la agenda" : "Back to schedule"}
+                {t.schedule.appointmentForm.backToSchedule}
               </button>
             ) : null}
           </p>
@@ -430,9 +422,7 @@ export function AppointmentForm({
             </p>
           ) : null}
           <p className="text-xs text-muted-foreground">
-            {locale === "es"
-              ? "Seleccioná entre 15 y 180 minutos en bloques de 15 min."
-              : "Select between 15 and 180 minutes in 15-minute intervals."}
+            {t.schedule.appointmentForm.durationHint}
           </p>
         </div>
 
@@ -512,7 +502,7 @@ export function AppointmentForm({
       </div>
       <DialogFooter className="mt-auto border-t border-border px-6 py-4 sm:justify-between">
         <Button onClick={onRequestClose} type="button" variant="ghost">
-          {locale === "es" ? "Cerrar" : "Close"}
+          {t.schedule.appointmentForm.close}
         </Button>
         <Button disabled={isPending || isStatusPending} type="submit">
           {isPending

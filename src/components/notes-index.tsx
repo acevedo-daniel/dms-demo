@@ -116,17 +116,13 @@ export function NotesIndex({
     if (filteredNotes.length !== previousResultCount.current) {
       const label = `${filteredNotes.length} ${
         filteredNotes.length === 1
-          ? locale === "es"
-            ? "nota encontrada"
-            : "note found"
-          : locale === "es"
-            ? "notas encontradas"
-            : "notes found"
+          ? t.notes.index.noteFound
+          : t.notes.index.notesFound
       }`;
       setResultAnnouncement(label);
       previousResultCount.current = filteredNotes.length;
     }
-  }, [filteredNotes.length, locale]);
+  }, [filteredNotes.length, t]);
 
   useEffect(() => {
     function handleShortcut(event: KeyboardEvent) {
@@ -167,8 +163,7 @@ export function NotesIndex({
     setDisplayNotes((current) => [
       {
         ...savedNote,
-        patientName:
-          patient?.name ?? (locale === "es" ? "Paciente" : "Patient"),
+        patientName: patient?.name ?? t.notes.index.patientFallback,
         treatmentName: treatment?.name ?? null,
       },
       ...current.filter((note) => note.id !== savedNote.id),
@@ -179,7 +174,7 @@ export function NotesIndex({
   }
 
   function resultLabel(count: number) {
-    return `${count} ${count === 1 ? (locale === "es" ? "nota" : "note") : locale === "es" ? "notas" : "notes"}`;
+    return `${count} ${count === 1 ? t.notes.index.noteSingular : t.notes.index.notePlural}`;
   }
 
   return (
@@ -207,36 +202,24 @@ export function NotesIndex({
                 {displayNotes.length}
               </span>{" "}
               {displayNotes.length === 1
-                ? locale === "es"
-                  ? "nota"
-                  : "note"
-                : locale === "es"
-                  ? "notas"
-                  : "notes"}
+                ? t.notes.index.noteSingular
+                : t.notes.index.notePlural}
             </div>
             <div className="rounded-full border border-border/70 bg-surface/80 px-3 py-1 text-xs font-medium text-muted-foreground shadow-2xs">
               <span className="font-semibold text-foreground">
                 {uniquePatientsCount}
               </span>{" "}
               {uniquePatientsCount === 1
-                ? locale === "es"
-                  ? "paciente"
-                  : "patient"
-                : locale === "es"
-                  ? "pacientes"
-                  : "patients"}
+                ? t.notes.index.patientSingular
+                : t.notes.index.patientPlural}
             </div>
             <div className="hidden sm:block rounded-full border border-border/70 bg-surface/80 px-3 py-1 text-xs font-medium text-muted-foreground shadow-2xs">
               <span className="font-semibold text-foreground">
                 {uniqueTreatmentsCount}
               </span>{" "}
               {uniqueTreatmentsCount === 1
-                ? locale === "es"
-                  ? "protocolo"
-                  : "protocol"
-                : locale === "es"
-                  ? "protocolos"
-                  : "protocols"}
+                ? t.notes.index.protocolSingular
+                : t.notes.index.protocolPlural}
             </div>
           </div>
           <NoteComposerPanel
@@ -261,7 +244,7 @@ export function NotesIndex({
             className="text-sm font-semibold text-foreground"
             htmlFor="notes-search"
           >
-            {locale === "es" ? "Buscar notas" : "Search notes"}
+            {t.notes.index.searchLabel}
           </label>
           <span
             className="text-xs text-muted-foreground font-medium"
@@ -286,11 +269,7 @@ export function NotesIndex({
           <div className="absolute top-1/2 right-3 -translate-y-1/2 flex items-center gap-1.5">
             {query ? (
               <Button
-                aria-label={
-                  locale === "es"
-                    ? "Limpiar búsqueda de notas"
-                    : "Clear notes search"
-                }
+                aria-label={t.notes.index.clearSearchLabel}
                 className="size-7 rounded-full text-muted-foreground hover:text-foreground"
                 onClick={() => setQuery("")}
                 size="icon"
@@ -356,11 +335,9 @@ export function NotesIndex({
                           <div className="min-w-0 flex-1">
                             <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
                               <Link
-                                aria-label={
-                                  locale === "es"
-                                    ? `Ver ficha de ${note.patientName}`
-                                    : `View record for ${note.patientName}`
-                                }
+                                aria-label={t.notes.index.viewRecordLabel(
+                                  note.patientName,
+                                )}
                                 className="text-base font-semibold tracking-tight text-foreground transition-colors group-hover:text-primary"
                                 href={`/demo/patients/${note.patientId}`}
                               >
@@ -402,16 +379,10 @@ export function NotesIndex({
                             </div>
 
                             <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-border/50 pt-3 text-[11px] text-muted-foreground">
-                              <span>
-                                {locale === "es"
-                                  ? "Registrado por Dra. Jane Smith · Odontóloga Responsable"
-                                  : "Recorded by Dr. Jane Smith · Lead Dentist"}
-                              </span>
+                              <span>{t.notes.index.recordedBy}</span>
                               <span className="font-medium text-foreground/70 flex items-center gap-1.5">
                                 <span className="size-1 rounded-full bg-foreground/40" />
-                                {locale === "es"
-                                  ? "Registro verificado"
-                                  : "Verified record"}
+                                {t.notes.index.verifiedRecord}
                               </span>
                             </div>
                           </div>
@@ -425,17 +396,15 @@ export function NotesIndex({
                             treatments={localizedTreatments}
                             trigger={
                               <Button
-                                aria-label={
-                                  locale === "es"
-                                    ? `Editar nota de ${note.patientName}`
-                                    : `Edit note for ${note.patientName}`
-                                }
+                                aria-label={t.notes.index.editNoteLabel(
+                                  note.patientName,
+                                )}
                                 className="h-8 px-2.5 text-xs font-medium text-muted-foreground hover:text-foreground"
                                 size="sm"
                                 variant="ghost"
                               >
                                 <Pencil aria-hidden className="size-3.5" />
-                                {locale === "es" ? "Editar" : "Edit"}
+                                {t.notes.index.edit}
                               </Button>
                             }
                           />
@@ -457,21 +426,17 @@ export function NotesIndex({
             className="text-base font-semibold text-foreground"
             id="no-note-results-title"
           >
-            {locale === "es"
-              ? "Ninguna nota coincide con esta búsqueda."
-              : "No notes matched this search."}
+            {t.notes.index.emptyTitle}
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            {locale === "es"
-              ? "Probá buscando por otro paciente, protocolo o contenido de la nota."
-              : "Try searching by another patient, treatment, or note text."}
+            {t.notes.index.emptyDesc}
           </p>
           <Button
             className="mt-4"
             onClick={() => setQuery("")}
             variant="outline"
           >
-            {locale === "es" ? "Limpiar búsqueda" : "Clear search"}
+            {t.notes.index.clearSearch}
           </Button>
         </section>
       ) : (

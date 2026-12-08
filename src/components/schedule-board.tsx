@@ -13,7 +13,12 @@ import { Button } from "@/components/ui/button";
 import { announceWorkspaceFeedback } from "@/components/workspace-feedback";
 import { cn } from "@/lib/utils";
 import { formatDemoDate, formatDemoTime } from "@/lib/demo/format";
-import { useI18n, getLocalizedTreatment } from "@/lib/i18n";
+import {
+  useI18n,
+  getLocalizedTreatment,
+  getScheduleIntlLocale,
+  type Dictionary,
+} from "@/lib/i18n";
 import {
   addPracticeDays,
   practiceDateInputValue,
@@ -59,7 +64,7 @@ type StatusFilter = "ALL" | "CONFIRMED" | "SCHEDULED" | "ARRIVED";
 type OperatoryFilter = "ALL" | "1" | "2";
 
 function dayLabel(date: Date, locale: "es" | "en" = "es") {
-  return new Intl.DateTimeFormat(locale === "es" ? "es-AR" : "en-US", {
+  return new Intl.DateTimeFormat(getScheduleIntlLocale(locale), {
     day: "numeric",
     month: "short",
     timeZone: "America/Argentina/Buenos_Aires",
@@ -71,20 +76,18 @@ function dayLabel(date: Date, locale: "es" | "en" = "es") {
     .toLowerCase();
 }
 
-function weekRange(days: Date[], locale: "es" | "en" = "es") {
-  const formatter = new Intl.DateTimeFormat(
-    locale === "es" ? "es-AR" : "en-US",
-    {
-      day: "numeric",
-      month: "short",
-      timeZone: "America/Argentina/Buenos_Aires",
-      year: "numeric",
-    },
-  );
+function weekRange(days: Date[], locale: "es" | "en", t: Dictionary) {
+  const formatter = new Intl.DateTimeFormat(getScheduleIntlLocale(locale), {
+    day: "numeric",
+    month: "short",
+    timeZone: "America/Argentina/Buenos_Aires",
+    year: "numeric",
+  });
 
-  return locale === "es"
-    ? `${formatter.format(days[0])} al ${formatter.format(days[4])}`
-    : `${formatter.format(days[0])} to ${formatter.format(days[4])}`;
+  return t.schedule.board.weekRange(
+    formatter.format(days[0]),
+    formatter.format(days[4]),
+  );
 }
 
 function appointmentEnd(appointment: ScheduleAppointment) {
@@ -114,18 +117,14 @@ function appointmentName(
 
 function appointmentStatusLabel(
   appointment: ScheduleAppointment,
-  locale: "es" | "en" = "es",
+  t: Dictionary,
 ) {
   if (appointment.status === "ARRIVED") {
-    return locale === "es" ? "En recepción" : "Arrived";
+    return t.schedule.board.arrived;
   }
   return appointment.status === "CONFIRMED"
-    ? locale === "es"
-      ? "Confirmado"
-      : "Confirmed"
-    : locale === "es"
-      ? "Programado"
-      : "Scheduled";
+    ? t.schedule.board.confirmed
+    : t.schedule.board.scheduled;
 }
 
 function initialContext({
@@ -470,9 +469,7 @@ export function ScheduleBoard({
           <div>
             <div className="flex items-center gap-2 text-xs text-muted-foreground">
               <span className="font-semibold uppercase tracking-wider text-accent">
-                {locale === "es"
-                  ? "Coordinación de turnos"
-                  : "Appointment coordination"}
+                {t.schedule.board.eyebrow}
               </span>
               <span className="text-muted-foreground/40">·</span>
               <span>Atelier Dental</span>
@@ -486,16 +483,12 @@ export function ScheduleBoard({
             </h1>
             <p className="mt-2 text-sm text-muted-foreground flex flex-wrap items-center gap-x-2.5 gap-y-1">
               <span className="font-medium text-foreground">
-                {weekRange(days, locale)}
+                {weekRange(days, locale, t)}
               </span>
               <span aria-hidden className="text-muted-foreground/40">
                 ·
               </span>
-              <span>
-                {locale === "es"
-                  ? "Lunes a viernes · Horario de atención clínica"
-                  : "Monday to Friday · Practice operating hours"}
-              </span>
+              <span>{t.schedule.board.hours}</span>
             </p>
           </div>
           <Button
@@ -508,9 +501,7 @@ export function ScheduleBoard({
         </div>
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <nav
-            aria-label={
-              locale === "es" ? "Semana de la agenda" : "Schedule week"
-            }
+            aria-label={t.schedule.board.weekLabel}
             className="inline-flex items-center rounded-full border border-border/80 bg-surface p-1 shadow-xs backdrop-blur-xs"
           >
             <Button
@@ -535,7 +526,7 @@ export function ScheduleBoard({
               <Link
                 href={`/demo/schedule${operatoryFilter === "ALL" ? "" : `?operatory=${operatoryFilter}`}`}
               >
-                {locale === "es" ? "Hoy" : "Today"}
+                {t.schedule.board.today}
               </Link>
             </Button>
             <Button
@@ -552,7 +543,7 @@ export function ScheduleBoard({
           </nav>
           <div className="flex max-w-full flex-wrap items-center gap-2">
             <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              {locale === "es" ? "Filtrar" : "Filter"}
+              {t.schedule.board.filter}
             </span>
             <div
               aria-label={t.schedule.filterStatusAria}
@@ -636,7 +627,7 @@ export function ScheduleBoard({
             <div className="min-w-[62rem]">
               <div className="sticky top-0 z-20 grid grid-cols-[4.5rem_repeat(5,minmax(10.5rem,1fr))] border-b border-border/80 bg-surface/95 backdrop-blur-sm">
                 <div className="sticky left-0 z-30 border-r border-border/80 bg-surface/95 px-3 py-4 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                  {locale === "es" ? "Horario" : "Time"}
+                  {t.schedule.board.time}
                 </div>
                 {days.map((day) => {
                   const dayKey = practiceDateInputValue(day);
@@ -666,12 +657,8 @@ export function ScheduleBoard({
                             <span className="rounded-full bg-secondary/80 px-2 py-0.5 font-mono text-[10px] font-medium text-muted-foreground">
                               {dayApptCount}{" "}
                               {dayApptCount === 1
-                                ? locale === "es"
-                                  ? "turno"
-                                  : "visit"
-                                : locale === "es"
-                                  ? "turnos"
-                                  : "visits"}
+                                ? t.schedule.board.visitSingular
+                                : t.schedule.board.visitPlural}
                             </span>
                           ) : null}
                           {isDemoDay ? (
@@ -769,7 +756,7 @@ export function ScheduleBoard({
                             >
                               <span className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-150 group-hover/slot:opacity-100">
                                 <span className="rounded-full border border-border/80 bg-surface px-2 py-0.5 font-mono text-[10px] font-medium text-foreground/80 shadow-2xs">
-                                  {locale === "es" ? "+ Agendar" : "+ Book"}
+                                  {t.schedule.board.book}
                                 </span>
                               </span>
                             </button>
@@ -831,7 +818,7 @@ export function ScheduleBoard({
                             aria-label={t.schedule.openAppointmentAria(
                               appointmentStatusLabel(
                                 appointment,
-                                locale,
+                                t,
                               ).toLowerCase(),
                               appointmentName(appointment, locale),
                               formatDemoTime(
@@ -905,7 +892,7 @@ export function ScheduleBoard({
                                   )}
                                 />
                                 <span>
-                                  {appointmentStatusLabel(appointment, locale)}
+                                  {appointmentStatusLabel(appointment, t)}
                                 </span>
                               </span>
                             </div>
@@ -957,10 +944,7 @@ export function ScheduleBoard({
             {days.map((day, idx) => {
               const isSelected = idx === mobileDayIndex;
               const isDemoDay = practiceDateInputValue(day) === demoDayKey;
-              const shortNames =
-                locale === "es"
-                  ? ["Lun", "Mar", "Mié", "Jue", "Vie"]
-                  : ["Mon", "Tue", "Wed", "Thu", "Fri"];
+              const shortNames = t.schedule.board.weekdaysShort;
               const shortName = shortNames[idx];
               const dateNum = day.getDate();
               return (
@@ -1025,10 +1009,7 @@ export function ScheduleBoard({
                     return (
                       <button
                         aria-label={t.schedule.openAppointmentAria(
-                          appointmentStatusLabel(
-                            appointment,
-                            locale,
-                          ).toLowerCase(),
+                          appointmentStatusLabel(appointment, t).toLowerCase(),
                           appointmentName(appointment, locale),
                           formatDemoTime(
                             new Date(appointment.startsAt),

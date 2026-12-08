@@ -12,7 +12,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { AppointmentStatusBadge } from "@/components/appointment-status-badge";
 import { formatDemoTime } from "@/lib/demo/format";
-import { useI18n } from "@/lib/i18n";
+import { getDictionary, useI18n, type Dictionary } from "@/lib/i18n";
 import { getLocalizedClinicalAlert } from "@/lib/i18n/demo-content";
 import { getLocalizedTreatment } from "@/lib/i18n/treatment-labels";
 
@@ -32,7 +32,7 @@ export function DailyHuddleDialog({
 }: {
   appointments: HuddleAppointment[];
 }) {
-  const { locale } = useI18n();
+  const { locale, t } = useI18n();
   const [open, setOpen] = useState(false);
   const morning = appointments.filter(
     (item) => new Date(item.startsAt).getUTCHours() < 15,
@@ -47,7 +47,11 @@ export function DailyHuddleDialog({
     printWindow.opener = null;
     printWindow.document.open();
     printWindow.document.write(
-      getDailyHuddlePrintDocument({ appointments, locale }),
+      getDailyHuddlePrintDocument({
+        appointments,
+        copy: t.dashboard.huddleDocument,
+        locale,
+      }),
     );
     printWindow.document.close();
 
@@ -66,27 +70,23 @@ export function DailyHuddleDialog({
         variant="outline"
       >
         <Printer aria-hidden className="size-4" />
-        {locale === "es" ? "Informe diario" : "Daily huddle"}
+        {t.dashboard.huddleDialog.trigger}
       </Button>
       <Dialog onOpenChange={setOpen} open={open}>
         <DialogContent className="max-h-[min(90vh,48rem)] max-w-3xl overflow-y-auto p-0">
           <div className="space-y-6 p-6 sm:p-8">
             <DialogHeader>
               <DialogTitle className="text-2xl">
-                {locale === "es"
-                  ? "Reunión clínica diaria"
-                  : "Clinical daily huddle"}
+                {t.dashboard.huddleDialog.title}
               </DialogTitle>
               <DialogDescription>
-                {locale === "es"
-                  ? "Atelier Dental · informe operativo del día"
-                  : "Atelier Dental · daily operational brief"}
+                {t.dashboard.huddleDialog.subtitle}
               </DialogDescription>
             </DialogHeader>
             <div className="grid grid-cols-3 gap-3">
               <div className="rounded-lg border p-3">
                 <p className="text-xs text-muted-foreground">
-                  {locale === "es" ? "Turnos" : "Appointments"}
+                  {t.dashboard.huddleDialog.appointments}
                 </p>
                 <p className="mt-1 text-2xl font-semibold">
                   {appointments.length}
@@ -94,7 +94,7 @@ export function DailyHuddleDialog({
               </div>
               <div className="rounded-lg border p-3">
                 <p className="text-xs text-muted-foreground">
-                  {locale === "es" ? "En recepción" : "Arrived"}
+                  {t.dashboard.huddleDialog.arrived}
                 </p>
                 <p className="mt-1 text-2xl font-semibold">
                   {
@@ -105,16 +105,14 @@ export function DailyHuddleDialog({
               </div>
               <div className="rounded-lg border p-3">
                 <p className="text-xs text-muted-foreground">
-                  {locale === "es" ? "Alertas" : "Alerts"}
+                  {t.dashboard.huddleDialog.alerts}
                 </p>
                 <p className="mt-1 text-2xl font-semibold">{alertCount}</p>
               </div>
             </div>
             {alertCount ? (
               <div className="rounded-lg border border-destructive/30 bg-destructive/5 p-4 text-sm">
-                <strong>
-                  {locale === "es" ? "Alertas clínicas" : "Clinical alerts"}
-                </strong>
+                <strong>{t.dashboard.huddleDialog.clinicalAlerts}</strong>
                 <ul className="mt-2 list-disc pl-5">
                   {appointments
                     .filter((item) => item.clinicalAlert)
@@ -133,24 +131,22 @@ export function DailyHuddleDialog({
             ) : null}
             <HuddleTable
               items={morning}
-              label={locale === "es" ? "Mañana" : "Morning"}
+              label={t.dashboard.huddleDialog.morning}
               locale={locale}
             />
             <HuddleTable
               items={afternoon}
-              label={locale === "es" ? "Tarde" : "Afternoon"}
+              label={t.dashboard.huddleDialog.afternoon}
               locale={locale}
             />
             <div className="flex items-center gap-2 border-t pt-4 text-sm text-muted-foreground">
               <UsersRound aria-hidden className="size-4" />{" "}
-              {locale === "es"
-                ? "Dos sillones operativos · coordinar transición entre gabinetes."
-                : "Two active operatories · coordinate chair handover."}
+              {t.dashboard.huddleDialog.footer}
             </div>
             <div className="flex justify-end gap-2 print:hidden">
               <Button onClick={print}>
                 <Printer aria-hidden className="size-4" />{" "}
-                {locale === "es" ? "Imprimir" : "Print"}
+                {t.dashboard.huddleDialog.print}
               </Button>
             </div>
           </div>
@@ -162,9 +158,11 @@ export function DailyHuddleDialog({
 
 function getDailyHuddlePrintDocument({
   appointments,
+  copy,
   locale,
 }: {
   appointments: HuddleAppointment[];
+  copy: Dictionary["dashboard"]["huddleDocument"];
   locale: "es" | "en";
 }) {
   const morning = appointments.filter(
@@ -172,41 +170,6 @@ function getDailyHuddlePrintDocument({
   );
   const afternoon = appointments.filter((item) => !morning.includes(item));
   const alertAppointments = appointments.filter((item) => item.clinicalAlert);
-  const copy =
-    locale === "es"
-      ? {
-          alerts: "Alertas",
-          appointments: "Turnos",
-          arrived: "En recepción",
-          clinicalAlerts: "Alertas clínicas",
-          footer:
-            "Dos sillones operativos · Coordinar transición entre gabinetes.",
-          morning: "Mañana",
-          operatory: "Sillón",
-          patient: "Paciente",
-          subtitle: "Atelier Dental · informe operativo del día",
-          time: "Horario",
-          title: "Reunión clínica diaria",
-          treatment: "Tratamiento",
-          status: "Estado",
-          noAppointments: "Sin turnos programados.",
-        }
-      : {
-          alerts: "Alerts",
-          appointments: "Appointments",
-          arrived: "Arrived",
-          clinicalAlerts: "Clinical alerts",
-          footer: "Two active operatories · Coordinate chair handover.",
-          morning: "Morning",
-          operatory: "Operatory",
-          patient: "Patient",
-          subtitle: "Atelier Dental · daily operational brief",
-          time: "Time",
-          title: "Clinical daily huddle",
-          treatment: "Treatment",
-          status: "Status",
-          noAppointments: "No appointments scheduled.",
-        };
 
   const table = (items: HuddleAppointment[], label: string) => `
     <section>
@@ -305,7 +268,7 @@ function getDailyHuddlePrintDocument({
               : ""
           }
           ${table(morning, copy.morning)}
-          ${table(afternoon, locale === "es" ? "Tarde" : "Afternoon")}
+          ${table(afternoon, copy.afternoon)}
           <p class="footer">${escapeHtml(copy.footer)}</p>
         </main>
       </body>
@@ -316,24 +279,9 @@ function getLocalizedStatus(
   status: HuddleAppointment["status"],
   locale: "es" | "en",
 ) {
-  const labels = {
-    es: {
-      ARRIVED: "En recepción",
-      CANCELLED: "Cancelado",
-      COMPLETED: "Completado",
-      CONFIRMED: "Confirmado",
-      SCHEDULED: "Programado",
-    },
-    en: {
-      ARRIVED: "Arrived",
-      CANCELLED: "Cancelled",
-      COMPLETED: "Completed",
-      CONFIRMED: "Confirmed",
-      SCHEDULED: "Scheduled",
-    },
-  };
-
-  return labels[locale][status];
+  return getDictionary(locale).common.statuses[
+    status.toLowerCase() as Lowercase<HuddleAppointment["status"]>
+  ];
 }
 
 function escapeHtml(value: string | number) {
@@ -359,6 +307,8 @@ function HuddleTable({
   label: string;
   locale: "es" | "en";
 }) {
+  const { t } = useI18n();
+
   return (
     <section>
       <h3 className="mb-2 text-sm font-semibold uppercase tracking-wide text-muted-foreground">
@@ -368,21 +318,15 @@ function HuddleTable({
         <table className="w-full text-left text-sm">
           <thead className="bg-muted/50 text-xs text-muted-foreground">
             <tr>
+              <th className="px-3 py-2">{t.dashboard.huddleDialog.time}</th>
+              <th className="px-3 py-2">{t.dashboard.huddleDialog.patient}</th>
               <th className="px-3 py-2">
-                {locale === "es" ? "Horario" : "Time"}
+                {t.dashboard.huddleDialog.treatment}
               </th>
               <th className="px-3 py-2">
-                {locale === "es" ? "Paciente" : "Patient"}
+                {t.dashboard.huddleDialog.operatory}
               </th>
-              <th className="px-3 py-2">
-                {locale === "es" ? "Tratamiento" : "Treatment"}
-              </th>
-              <th className="px-3 py-2">
-                {locale === "es" ? "Sillón" : "Operatory"}
-              </th>
-              <th className="px-3 py-2">
-                {locale === "es" ? "Estado" : "Status"}
-              </th>
+              <th className="px-3 py-2">{t.dashboard.huddleDialog.status}</th>
             </tr>
           </thead>
           <tbody className="divide-y">
@@ -402,9 +346,7 @@ function HuddleTable({
                     }
                   </td>
                   <td className="px-3 py-2">
-                    {locale === "es"
-                      ? `Sillón ${item.operatory}`
-                      : `Operatory ${item.operatory}`}
+                    {t.dashboard.huddleDialog.operatoryLabel(item.operatory)}
                   </td>
                   <td className="px-3 py-2">
                     <AppointmentStatusBadge status={item.status} />
@@ -414,9 +356,7 @@ function HuddleTable({
             ) : (
               <tr>
                 <td className="px-3 py-4 text-muted-foreground" colSpan={5}>
-                  {locale === "es"
-                    ? "Sin turnos programados."
-                    : "No appointments scheduled."}
+                  {t.dashboard.huddleDialog.noAppointments}
                 </td>
               </tr>
             )}

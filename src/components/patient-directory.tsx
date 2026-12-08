@@ -10,7 +10,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { formatDemoDate, formatDemoTime } from "@/lib/demo/format";
-import { useI18n, getLocalizedTreatment } from "@/lib/i18n";
+import { useI18n, getLocalizedTreatment, type Dictionary } from "@/lib/i18n";
 import type { PatientDirectoryItem } from "@/lib/patients";
 import { cn } from "@/lib/utils";
 
@@ -38,18 +38,15 @@ function toDirectoryItem(patient: EditablePatient): PatientDirectoryItem {
 
 function appointmentSummary(
   patient: PatientDirectoryItem,
-  locale: "es" | "en" = "es",
+  locale: "es" | "en",
+  t: Dictionary,
 ) {
   if (!patient.nextAppointment) {
-    return locale === "es" ? "Sin turnos próximos" : "No upcoming visits";
+    return t.patients.directory.noUpcoming;
   }
 
   const startsAt = new Date(patient.nextAppointment.startsAt);
   return `${formatDemoDate(startsAt, locale).replace(", 2026", "")} · ${formatDemoTime(startsAt, locale)}`;
-}
-
-function resultLabel(count: number, locale: "es" | "en" = "es") {
-  return `${count} ${locale === "es" ? (count === 1 ? "paciente" : "pacientes") : count === 1 ? "patient" : "patients"}`;
 }
 
 export function PatientDirectory({
@@ -99,12 +96,12 @@ export function PatientDirectory({
     }
 
     const timeout = window.setTimeout(() => {
-      setResultAnnouncement(resultLabel(nextCount, locale));
+      setResultAnnouncement(t.patients.directory.resultCount(nextCount));
       previousResultCount.current = nextCount;
     }, 250);
 
     return () => window.clearTimeout(timeout);
-  }, [filteredPatients.length, locale]);
+  }, [filteredPatients.length, t]);
 
   useEffect(() => {
     const patientId = pendingFocusPatientId.current;
@@ -157,9 +154,7 @@ export function PatientDirectory({
         <div>
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
             <span className="font-semibold uppercase tracking-wider text-accent">
-              {locale === "es"
-                ? "Directorio de pacientes"
-                : "Patient directory"}
+              {t.patients.directory.heading}
             </span>
             <span className="text-muted-foreground/40">·</span>
             <span>Atelier Dental</span>
@@ -172,9 +167,7 @@ export function PatientDirectory({
             {t.patients.heading}
           </h1>
           <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">
-            {locale === "es"
-              ? "Registros de la práctica clínica y directorio de pacientes. Consultá citas programadas, perfiles de salud e historiales de tratamiento."
-              : "Clinical practice records and patient directory. Review scheduled appointments, health profiles, and treatment histories."}
+            {t.patients.directory.description}
           </p>
         </div>
         <div className="flex items-center gap-3">
@@ -193,31 +186,19 @@ export function PatientDirectory({
 
       {/* Artisanal Clinical Ledger Strip */}
       <section
-        aria-label={
-          locale === "es"
-            ? "Resumen del directorio de pacientes"
-            : "Patient directory summary"
-        }
+        aria-label={t.patients.directory.summaryLabel}
         className="mt-6 grid grid-cols-1 divide-y divide-border/60 rounded-[var(--radius-lg)] border border-border/80 bg-card/40 shadow-xs sm:grid-cols-3 sm:divide-x sm:divide-y-0"
       >
         <div className="p-4 sm:p-5">
           <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-            {locale === "es" ? "Padrón activo" : "Active directory"}
+            {t.patients.directory.activeLabel}
           </p>
           <p className="mt-1 font-display text-xl font-semibold tracking-tight text-foreground">
             {patients.length}{" "}
-            {locale === "es"
-              ? patients.length === 1
-                ? "paciente registrado"
-                : "pacientes registrados"
-              : patients.length === 1
-                ? "registered patient"
-                : "registered patients"}
+            {t.patients.directory.registeredCount(patients.length)}
           </p>
           <p className="mt-0.5 text-xs text-muted-foreground">
-            {locale === "es"
-              ? "Historial completo de la práctica clínica"
-              : "Complete clinical practice records"}
+            {t.patients.directory.activeDesc}
           </p>
         </div>
 
@@ -225,37 +206,26 @@ export function PatientDirectory({
           <div className="flex items-center gap-1.5">
             <span className="size-1.5 rounded-full bg-accent" />
             <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-              {locale === "es" ? "Atención programada" : "Scheduled care"}
+              {t.patients.directory.scheduledLabel}
             </p>
           </div>
           <p className="mt-1 font-display text-xl font-semibold tracking-tight text-foreground">
-            {upcomingCount}{" "}
-            {locale === "es"
-              ? upcomingCount === 1
-                ? "turno programado"
-                : "turnos programados"
-              : upcomingCount === 1
-                ? "scheduled visit"
-                : "scheduled visits"}
+            {upcomingCount} {t.patients.directory.scheduledCount(upcomingCount)}
           </p>
           <p className="mt-0.5 text-xs text-muted-foreground">
-            {locale === "es"
-              ? "Agendados en los sillones de la clínica"
-              : "Booked across practice operatories"}
+            {t.patients.directory.scheduledDesc}
           </p>
         </div>
 
         <div className="p-4 sm:p-5">
           <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-            {locale === "es" ? "Continuidad de atención" : "Care continuity"}
+            {t.patients.directory.continuityLabel}
           </p>
           <p className="mt-1 font-display text-xl font-semibold tracking-tight text-foreground">
-            {locale === "es" ? "Fichas clínicas" : "Clinical charts"}
+            {t.patients.directory.chartsLabel}
           </p>
           <p className="mt-0.5 text-xs text-muted-foreground">
-            {locale === "es"
-              ? "Evoluciones históricas y protocolos realizados"
-              : "Historical evolutions and completed protocols"}
+            {t.patients.directory.continuityDesc}
           </p>
         </div>
       </section>
@@ -268,13 +238,13 @@ export function PatientDirectory({
               className="text-xs font-semibold uppercase tracking-wider text-muted-foreground"
               htmlFor="patient-directory-search"
             >
-              {locale === "es" ? "Buscar paciente" : "Search patients"}
+              {t.patients.directory.searchLabel}
             </label>
             <span
               className="text-xs text-muted-foreground"
               id="patient-directory-result-count"
             >
-              {resultLabel(filteredPatients.length, locale)}
+              {t.patients.directory.resultCount(filteredPatients.length)}
             </span>
           </div>
           <div className="relative mt-2">
@@ -293,9 +263,7 @@ export function PatientDirectory({
             <div className="absolute top-1/2 right-3 flex -translate-y-1/2 items-center gap-1.5">
               {query ? (
                 <Button
-                  aria-label={
-                    locale === "es" ? "Limpiar búsqueda" : "Clear search"
-                  }
+                  aria-label={t.patients.directory.clearSearchLabel}
                   className="size-7 rounded-full text-muted-foreground hover:text-foreground"
                   onClick={() => setQuery("")}
                   size="icon"
@@ -318,11 +286,7 @@ export function PatientDirectory({
 
         {/* Status Filter Segmented Controls */}
         <div
-          aria-label={
-            locale === "es"
-              ? "Filtrar directorio por estado de turnos"
-              : "Filter directory by appointment status"
-          }
+          aria-label={t.patients.directory.filterLabel}
           className="inline-flex items-center rounded-full border border-border/80 bg-surface/80 p-1 shadow-xs backdrop-blur-xs self-start lg:self-end"
           role="group"
         >
@@ -393,11 +357,9 @@ export function PatientDirectory({
             return (
               <li className="group" key={patient.id}>
                 <Link
-                  aria-label={
-                    locale === "es"
-                      ? `Ver ficha de ${patientName(patient)}`
-                      : `View record for ${patientName(patient)}`
-                  }
+                  aria-label={t.patients.directory.viewRecordLabel(
+                    patientName(patient),
+                  )}
                   className="dms-pressable block rounded-[var(--radius-lg)] border border-border/70 bg-card/30 p-4 transition-all duration-150 hover:border-foreground/20 hover:bg-card hover:shadow-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:px-6 sm:py-4.5"
                   href={`/demo/patients/${patient.id}`}
                   id={`patient-${patient.id}`}
@@ -432,20 +394,18 @@ export function PatientDirectory({
                       {/* Next scheduled care */}
                       <div className="text-sm">
                         <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                          {locale === "es" ? "Próximo turno" : "Next visit"}
+                          {t.patients.directory.nextVisitLabel}
                         </p>
                         {patient.nextAppointment ? (
                           <div className="mt-0.5 flex items-center gap-1.5">
                             <span className="size-1.5 shrink-0 rounded-full bg-accent" />
                             <p className="truncate text-xs font-medium text-foreground sm:text-sm">
-                              {appointmentSummary(patient, locale)}
+                              {appointmentSummary(patient, locale, t)}
                             </p>
                           </div>
                         ) : (
                           <p className="mt-0.5 truncate text-xs text-muted-foreground/80 sm:text-sm">
-                            {locale === "es"
-                              ? "Sin turnos próximos"
-                              : "No upcoming visits"}
+                            {t.patients.directory.noUpcoming}
                           </p>
                         )}
                       </div>
@@ -453,7 +413,7 @@ export function PatientDirectory({
                       {/* Associated treatment */}
                       <div className="text-sm">
                         <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                          {locale === "es" ? "Tratamiento" : "Treatment"}
+                          {t.patients.directory.treatmentLabel}
                         </p>
                         <p className="mt-0.5 truncate text-xs text-muted-foreground sm:text-sm">
                           {localizedTreatment?.name ??
@@ -495,7 +455,7 @@ export function PatientDirectory({
             }}
             variant="outline"
           >
-            {locale === "es" ? "Restablecer búsqueda" : "Reset search"}
+            {t.patients.directory.resetSearch}
           </Button>
         </section>
       ) : (
@@ -507,14 +467,10 @@ export function PatientDirectory({
             className="text-base font-semibold text-foreground"
             id="no-patients-title"
           >
-            {locale === "es"
-              ? "No hay pacientes activos en el directorio."
-              : "No active patients in directory."}
+            {t.patients.directory.emptyTitle}
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            {locale === "es"
-              ? "Agregá un paciente para iniciar el registro clínico."
-              : "Add a patient to start the clinical record."}
+            {t.patients.directory.emptyDesc}
           </p>
         </section>
       )}

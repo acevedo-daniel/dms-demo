@@ -28,7 +28,7 @@ export function ArchivePatientButton({
   patientId,
   patientName,
 }: ArchivePatientButtonProps) {
-  const { locale, t } = useI18n();
+  const { t } = useI18n();
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
   const [isOpen, setIsOpen] = useState(false);
@@ -47,28 +47,15 @@ export function ArchivePatientButton({
       };
 
       if (!response.ok) {
-        throw new Error(
-          payload.error?.message ??
-            (locale === "es"
-              ? "No se pudo archivar la ficha del paciente."
-              : "Could not archive patient record."),
-        );
+        throw new Error(payload.error?.message ?? t.patients.archive.error);
       }
 
-      announceWorkspaceFeedback(
-        locale === "es"
-          ? "Ficha de paciente archivada."
-          : "Patient record archived.",
-      );
+      announceWorkspaceFeedback(t.patients.archive.archived);
       router.push("/demo/patients");
       router.refresh();
     } catch (cause) {
       setError(
-        cause instanceof Error
-          ? cause.message
-          : locale === "es"
-            ? "No se pudo archivar la ficha del paciente."
-            : "Could not archive patient record.",
+        cause instanceof Error ? cause.message : t.patients.archive.error,
       );
     } finally {
       setIsPending(false);
@@ -101,15 +88,11 @@ export function ArchivePatientButton({
               <Archive aria-hidden className="size-4 text-foreground/80" />
             </div>
             <span className="text-xs font-medium text-muted-foreground">
-              {locale === "es"
-                ? "Archivar ficha de paciente"
-                : "Archive patient record"}
+              {t.patients.archive.heading}
             </span>
           </div>
           <AlertDialogTitle>
-            {locale === "es"
-              ? `¿Archivar a ${patientName}?`
-              : `Archive ${patientName}?`}
+            {t.patients.archive.confirmTitle(patientName)}
           </AlertDialogTitle>
           <AlertDialogDescription>
             {t.patients.record.archiveConfirmDesc}
@@ -118,13 +101,9 @@ export function ArchivePatientButton({
         <div className="rounded-[var(--radius-lg)] border border-border/70 bg-secondary/40 p-4 text-xs leading-relaxed text-muted-foreground">
           <p>
             <strong className="font-semibold text-foreground">
-              {locale === "es"
-                ? "Preservación del historial clínico:"
-                : "Clinical history preservation:"}
+              {t.patients.archive.historyLabel}
             </strong>{" "}
-            {locale === "es"
-              ? `${patientName} dejará de mostrarse en el padrón activo del directorio, pero todos sus turnos, protocolos realizados y notas permanecerán guardados como historial médico de la clínica.`
-              : `${patientName} will no longer appear in active directory filters, but all visits, protocols, and notes will remain securely stored as clinical history.`}
+            {t.patients.archive.historyNotice(patientName)}
           </p>
         </div>
         {error ? (
@@ -134,7 +113,7 @@ export function ArchivePatientButton({
         ) : null}
         <AlertDialogFooter>
           <AlertDialogCancel autoFocus>
-            {locale === "es" ? "Mantener paciente activo" : "Keep active"}
+            {t.patients.archive.keepActive}
           </AlertDialogCancel>
           <Button
             className="dms-pressable rounded-full border border-destructive/20 bg-destructive px-4 text-xs font-semibold text-destructive-foreground shadow-xs transition-all hover:bg-destructive/90 active:scale-[0.98]"

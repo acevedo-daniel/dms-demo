@@ -77,7 +77,7 @@ export function PatientRecordActivity({ items }: PatientRecordActivityProps) {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-            {locale === "es" ? "Cronología operativa" : "Operational timeline"}
+            {t.patients.activity.heading}
           </p>
           <h2
             className="mt-1 text-2xl font-semibold tracking-tight text-foreground"
@@ -89,11 +89,7 @@ export function PatientRecordActivity({ items }: PatientRecordActivityProps) {
 
         {/* Filter Pills with explicit aria-label for E2E testing */}
         <div
-          aria-label={
-            locale === "es"
-              ? "Filtrar actividad del paciente"
-              : "Filter patient activity"
-          }
+          aria-label={t.patients.activity.filterLabel}
           className="inline-flex items-center rounded-full border border-border/80 bg-surface/80 p-1 shadow-xs backdrop-blur-xs"
           role="group"
         >
@@ -153,12 +149,8 @@ export function PatientRecordActivity({ items }: PatientRecordActivityProps) {
                     <div>
                       <span className="text-sm font-semibold tracking-tight text-foreground">
                         {item.kind === "appointment"
-                          ? locale === "es"
-                            ? "Turno clínico"
-                            : "Clinical visit"
-                          : locale === "es"
-                            ? "Nota clínica de evolución"
-                            : "Clinical progress note"}
+                          ? t.patients.activity.visitLabel
+                          : t.patients.activity.noteLabel}
                       </span>
                       <time
                         className="ml-2 text-xs text-muted-foreground"
@@ -192,7 +184,7 @@ export function PatientRecordActivity({ items }: PatientRecordActivityProps) {
                   <div className="mt-3 flex items-center justify-between border-t border-border/60 pt-2.5">
                     <div className="flex items-center gap-2 text-xs">
                       <span className="text-muted-foreground">
-                        {locale === "es" ? "Protocolo:" : "Protocol:"}
+                        {t.patients.activity.protocolLabel}
                       </span>
                       <span className="font-medium text-foreground">
                         {localizedTreatment?.name ?? item.treatmentName}
@@ -202,11 +194,7 @@ export function PatientRecordActivity({ items }: PatientRecordActivityProps) {
                       className="inline-flex items-center gap-1 text-xs font-medium text-foreground/80 underline-offset-4 hover:underline hover:text-foreground"
                       href={`/demo/treatments?treatment=${item.treatmentId}`}
                     >
-                      <span>
-                        {locale === "es"
-                          ? "Detalles del protocolo"
-                          : "Protocol details"}
-                      </span>
+                      <span>{t.patients.activity.protocolDetails}</span>
                       <ArrowRight aria-hidden className="size-3" />
                     </Link>
                   </div>
@@ -217,11 +205,7 @@ export function PatientRecordActivity({ items }: PatientRecordActivityProps) {
                     </p>
                     <div className="mt-2.5 flex items-center gap-2 border-t border-border/40 pt-2 text-[10px] text-muted-foreground">
                       <span className="size-1 rounded-full bg-foreground/40" />
-                      <span>
-                        {locale === "es"
-                          ? "Registro clínico de la sesión · Atelier Dental"
-                          : "Session clinical record · Atelier Dental"}
-                      </span>
+                      <span>{t.patients.activity.sessionRecord}</span>
                     </div>
                   </div>
                 )}
@@ -238,9 +222,7 @@ export function PatientRecordActivity({ items }: PatientRecordActivityProps) {
             className="text-base font-semibold text-foreground"
             id="no-activity-title"
           >
-            {locale === "es"
-              ? `No hay registros de ${filter === "all" ? "actividad" : filter === "appointments" ? "turnos" : "notas"}.`
-              : `No recorded ${filter === "all" ? "activity" : filter === "appointments" ? "appointments" : "notes"}.`}
+            {t.patients.activity.emptyTitle(filter)}
           </h3>
           <p className="mt-1 text-sm text-muted-foreground">
             {t.patients.record.emptyActivity}

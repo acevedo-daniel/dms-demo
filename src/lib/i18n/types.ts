@@ -92,6 +92,27 @@ export interface Dictionary {
       treatments: string;
       notes: string;
     };
+    items: {
+      todayLabel: string;
+      todayMeta: string;
+      scheduleLabel: string;
+      scheduleMeta: string;
+      patientsLabel: string;
+      patientsMeta: string;
+      registrationMeta: string;
+      evolutionMeta: string;
+    };
+    dialog: {
+      searchLabel: string;
+      description: string;
+      inputLabel: string;
+      inputPlaceholder: string;
+      noResults: string;
+      navigateHint: string;
+      selectHint: string;
+      closeHint: string;
+      openLabel: (shortcut: string) => string;
+    };
   };
   controls: {
     userRole: string;
@@ -111,6 +132,22 @@ export interface Dictionary {
     switchDark: string;
     switchLight: string;
     toggleLanguage: string;
+    demoMenu: {
+      resetPractice: string;
+      sessionReset: string;
+      label: string;
+      openLabel: string;
+    };
+    studio: {
+      languageGroup: string;
+      spanish: string;
+      english: string;
+      switchToDark: string;
+      switchToLight: string;
+      activateDark: string;
+      activateLight: string;
+      languageActivated: string;
+    };
   };
   landing: {
     metaTitle: string;
@@ -462,6 +499,43 @@ export interface Dictionary {
     notes: {
       authorName: string;
     };
+    huddleDialog: {
+      trigger: string;
+      title: string;
+      subtitle: string;
+      appointments: string;
+      arrived: string;
+      alerts: string;
+      clinicalAlerts: string;
+      morning: string;
+      afternoon: string;
+      footer: string;
+      print: string;
+      time: string;
+      patient: string;
+      treatment: string;
+      operatory: string;
+      status: string;
+      noAppointments: string;
+      operatoryLabel: (operatory: number) => string;
+    };
+    huddleDocument: {
+      alerts: string;
+      appointments: string;
+      arrived: string;
+      clinicalAlerts: string;
+      footer: string;
+      morning: string;
+      afternoon: string;
+      operatory: string;
+      patient: string;
+      subtitle: string;
+      time: string;
+      title: string;
+      treatment: string;
+      status: string;
+      noAppointments: string;
+    };
   };
   schedule: {
     metaTitle: string;
@@ -538,6 +612,68 @@ export interface Dictionary {
       title: string;
       description: string;
       retry: string;
+    };
+    appointmentForm: {
+      confirm: string;
+      markArrived: string;
+      complete: string;
+      viewRecord: string;
+      required: string;
+      patientHint: string;
+      operatory1: string;
+      operatory2: string;
+      treatmentHint: string;
+      weekdaysOnly: string;
+      backToSchedule: string;
+      durationHint: string;
+      close: string;
+    };
+    arriveButton: {
+      error: string;
+      updating: string;
+      arrived: string;
+      markLabel: (patientName: string) => string;
+      arrivedNotice: (patientName: string) => string;
+    };
+    confirmButton: {
+      error: string;
+      confirmed: string;
+      confirming: string;
+      confirm: string;
+      confirmLabel: (patientName: string) => string;
+    };
+    board: {
+      arrived: string;
+      confirmed: string;
+      scheduled: string;
+      eyebrow: string;
+      hours: string;
+      weekLabel: string;
+      today: string;
+      filter: string;
+      time: string;
+      visitSingular: string;
+      visitPlural: string;
+      book: string;
+      weekRange: (start: string, end: string) => string;
+      weekdaysShort: string[];
+    };
+    contextPanel: {
+      detailsLabel: string;
+      patientRequired: string;
+      treatmentRequired: string;
+      dateRequired: string;
+      timeRequired: string;
+      dateTimeInvalid: string;
+      durationInvalid: string;
+      saveError: string;
+      updateError: string;
+      newAppointment: string;
+      draftAppointment: string;
+      unsavedChanges: string;
+      discardTitle: string;
+      discardDesc: string;
+      discardChanges: string;
     };
   };
   patients: {
@@ -650,6 +786,79 @@ export interface Dictionary {
       feedbackUpdated: string;
     };
     loadingLabel: string;
+    archive: {
+      error: string;
+      archived: string;
+      heading: string;
+      historyLabel: string;
+      keepActive: string;
+      historyNotice: (patientName: string) => string;
+      confirmTitle: (patientName: string) => string;
+    };
+    directory: {
+      noUpcoming: string;
+      heading: string;
+      description: string;
+      summaryLabel: string;
+      activeLabel: string;
+      activeDesc: string;
+      scheduledLabel: string;
+      scheduledDesc: string;
+      continuityLabel: string;
+      chartsLabel: string;
+      continuityDesc: string;
+      searchLabel: string;
+      clearSearchLabel: string;
+      filterLabel: string;
+      nextVisitLabel: string;
+      treatmentLabel: string;
+      resetSearch: string;
+      emptyTitle: string;
+      emptyDesc: string;
+      viewRecordLabel: (patientName: string) => string;
+      resultCount: (count: number) => string;
+      registeredCount: (count: number) => string;
+      scheduledCount: (count: number) => string;
+    };
+    formPanel: {
+      identifierRequired: string;
+      firstNameRequired: string;
+      lastNameRequired: string;
+      emailInvalid: string;
+      requiredFields: string;
+      saveError: string;
+      eyebrow: string;
+      identitySection: string;
+      identifierLabel: string;
+      required: string;
+      identifierHint: string;
+      identifierPlaceholder: string;
+      firstNameLabel: string;
+      firstNamePlaceholder: string;
+      lastNameLabel: string;
+      lastNamePlaceholder: string;
+      contactSection: string;
+      invalidFormat: string;
+      optional: string;
+      emailPlaceholder: string;
+      close: string;
+      adding: string;
+      unsavedChanges: string;
+      discardTitle: string;
+      discardDesc: string;
+      continueEditing: string;
+      discardChanges: string;
+    };
+    activity: {
+      heading: string;
+      filterLabel: string;
+      visitLabel: string;
+      noteLabel: string;
+      protocolLabel: string;
+      protocolDetails: string;
+      sessionRecord: string;
+      emptyTitle: (filter: "all" | "appointments" | "notes") => string;
+    };
   };
   treatments: {
     metaTitle: string;
@@ -690,6 +899,20 @@ export interface Dictionary {
       schedulingDesc: string;
       specialtiesCount: (count: number) => string;
     };
+    catalog: {
+      emptyReferences: string;
+      loadError: string;
+      filterLabel: string;
+      clearSearchLabel: string;
+      categoryFilterLabel: string;
+      resetFilters: string;
+      selectedContext: string;
+      slotLabel: string;
+      minutes: string;
+      slotOperatories: string;
+      openInSchedule: string;
+      protocolCount: (count: number) => string;
+    };
   };
   notes: {
     metaTitle: string;
@@ -724,6 +947,47 @@ export interface Dictionary {
       description: string;
       retry: string;
     };
+    composerPanel: {
+      patientRequired: string;
+      bodyRequired: string;
+      requiredFields: string;
+      saveError: string;
+      updated: string;
+      eyebrow: string;
+      editTitle: string;
+      required: string;
+      associationRequired: string;
+      optionalContext: string;
+      noTreatment: string;
+      observationLabel: string;
+      close: string;
+      unsavedChanges: string;
+      discardTitle: string;
+      discardDesc: string;
+      continueEditing: string;
+      discardChanges: string;
+    };
+    index: {
+      noteFound: string;
+      notesFound: string;
+      patientFallback: string;
+      noteSingular: string;
+      notePlural: string;
+      patientSingular: string;
+      patientPlural: string;
+      protocolSingular: string;
+      protocolPlural: string;
+      searchLabel: string;
+      clearSearchLabel: string;
+      recordedBy: string;
+      verifiedRecord: string;
+      edit: string;
+      emptyTitle: string;
+      emptyDesc: string;
+      clearSearch: string;
+      editNoteLabel: (patientName: string) => string;
+      viewRecordLabel: (patientName: string) => string;
+    };
   };
   notFound: {
     metaTitle: string;
@@ -732,5 +996,26 @@ export interface Dictionary {
     description: string;
     openDemo: string;
     backToDms: string;
+  };
+  datetimePicker: {
+    previousMonth: string;
+    nextMonth: string;
+    weekendClosed: string;
+    quickPick: string;
+    today: string;
+    tomorrow: string;
+    nextMonday: string;
+    slotsLabel: string;
+    morningShift: string;
+    afternoonShift: string;
+  };
+  workspaceFeedback: {
+    dismissLabel: string;
+  };
+  workspaceShell: {
+    patientRecord: string;
+    headerLabel: string;
+    create: string;
+    preferences: string;
   };
 }

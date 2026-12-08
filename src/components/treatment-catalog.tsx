@@ -118,14 +118,10 @@ export function TreatmentCatalog({
     return (
       <section className="mt-8 rounded-[var(--radius-lg)] border border-border/80 bg-card/40 py-12 text-center shadow-xs">
         <p className="font-semibold text-foreground">
-          {locale === "es"
-            ? "No hay referencias de tratamientos disponibles."
-            : "No treatment references available."}
+          {t.treatments.catalog.emptyReferences}
         </p>
         <p className="mt-1 text-sm text-muted-foreground">
-          {locale === "es"
-            ? "No se pudieron cargar los datos del catálogo."
-            : "Could not load catalog data."}
+          {t.treatments.catalog.loadError}
         </p>
       </section>
     );
@@ -141,18 +137,12 @@ export function TreatmentCatalog({
               className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground"
               htmlFor="treatment-catalog-search"
             >
-              {locale === "es" ? "Filtrar catálogo" : "Filter catalog"}
+              {t.treatments.catalog.filterLabel}
             </label>
             {searchQuery ? (
               <span className="text-xs font-medium text-muted-foreground">
                 {totalFilteredTreatments}{" "}
-                {locale === "es"
-                  ? totalFilteredTreatments === 1
-                    ? "protocolo"
-                    : "protocolos"
-                  : totalFilteredTreatments === 1
-                    ? "protocol"
-                    : "protocols"}
+                {t.treatments.catalog.protocolCount(totalFilteredTreatments)}
               </span>
             ) : null}
           </div>
@@ -170,9 +160,7 @@ export function TreatmentCatalog({
             />
             {searchQuery ? (
               <Button
-                aria-label={
-                  locale === "es" ? "Limpiar búsqueda" : "Clear search"
-                }
+                aria-label={t.treatments.catalog.clearSearchLabel}
                 className="absolute top-1/2 right-2 size-7 -translate-y-1/2 rounded-full text-muted-foreground hover:text-foreground"
                 onClick={() => setSearchQuery("")}
                 size="icon"
@@ -187,11 +175,7 @@ export function TreatmentCatalog({
 
         {/* Category Pills */}
         <nav
-          aria-label={
-            locale === "es"
-              ? "Filtrar tratamientos por categoría"
-              : "Filter treatments by category"
-          }
+          aria-label={t.treatments.catalog.categoryFilterLabel}
           className="inline-flex min-w-0 max-w-full items-center self-start overflow-x-auto rounded-full border border-border/80 bg-surface/80 p-1 shadow-xs backdrop-blur-xs lg:self-end"
         >
           <button
@@ -239,7 +223,6 @@ export function TreatmentCatalog({
               expandedId={expandedId}
               group={group}
               key={group.category}
-              locale={locale}
               onExpandedChange={setExpandedId}
               scheduleLabel={t.treatments.scheduleAction}
               selectedTreatmentId={selectedTreatmentId}
@@ -268,7 +251,7 @@ export function TreatmentCatalog({
             }}
             variant="outline"
           >
-            {locale === "es" ? "Restablecer filtros" : "Reset filters"}
+            {t.treatments.catalog.resetFilters}
           </Button>
         </section>
       )}
@@ -279,18 +262,17 @@ export function TreatmentCatalog({
 function TreatmentCatalogGroup({
   expandedId,
   group,
-  locale,
   onExpandedChange,
   scheduleLabel,
   selectedTreatmentId,
 }: {
   expandedId: string | null;
   group: TreatmentGroup;
-  locale: "es" | "en";
   onExpandedChange: (id: string | null) => void;
   scheduleLabel: string;
   selectedTreatmentId?: string;
 }) {
+  const { t } = useI18n();
   const headingId = `treatment-category-${group.category.toLowerCase().replaceAll(/[^a-z0-9]+/g, "-")}`;
 
   return (
@@ -334,9 +316,7 @@ function TreatmentCatalogGroup({
                     </span>
                     {selected ? (
                       <span className="rounded border border-border bg-foreground text-background px-2 py-0.5 text-[10px] font-medium">
-                        {locale === "es"
-                          ? "Contexto seleccionado"
-                          : "Selected context"}
+                        {t.treatments.catalog.selectedContext}
                       </span>
                     ) : null}
                   </div>
@@ -399,24 +379,18 @@ function TreatmentCatalogGroup({
                 >
                   <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                     <p className="text-muted-foreground">
-                      {locale === "es"
-                        ? "Asignación de referencia en consultorio: "
-                        : "Standard clinical slot: "}
+                      {t.treatments.catalog.slotLabel}
                       <span className="font-mono font-medium text-foreground">
                         {treatment.defaultDurationMinutes}{" "}
-                        {locale === "es" ? "minutos" : "minutes"}
+                        {t.treatments.catalog.minutes}
                       </span>{" "}
-                      {locale === "es"
-                        ? "en Sillón 1 o 2."
-                        : "in Operatory 1 or 2."}
+                      {t.treatments.catalog.slotOperatories}
                     </p>
                     <Link
                       className="inline-flex shrink-0 items-center font-medium text-foreground underline-offset-4 hover:underline"
                       href={`/demo/schedule?create=1&treatment=${treatment.id}`}
                     >
-                      {locale === "es"
-                        ? "Abrir en la agenda →"
-                        : "Open in schedule →"}
+                      {t.treatments.catalog.openInSchedule}
                     </Link>
                   </div>
                 </div>

@@ -109,7 +109,7 @@ export function WorkspaceShell({
   commandData,
   userName,
 }: WorkspaceShellProps) {
-  const { t, locale } = useI18n();
+  const { t } = useI18n();
   const [isNavigationOpen, setIsNavigationOpen] = useState(false);
   const pathname = usePathname();
 
@@ -130,12 +130,12 @@ export function WorkspaceShell({
 
   const pageTitle = useMemo(() => {
     if (pathname.startsWith("/demo/patients/")) {
-      return locale === "es" ? "Ficha del paciente" : "Patient record";
+      return t.workspaceShell.patientRecord;
     }
     return (
       navigationItems.find((item) => item.href === pathname)?.label ?? "DMS"
     );
-  }, [pathname, locale, navigationItems]);
+  }, [pathname, t, navigationItems]);
 
   const hasCompactCreateAction =
     pathname === "/demo/dashboard" || pathname === "/demo/schedule";
@@ -143,11 +143,7 @@ export function WorkspaceShell({
   return (
     <div className="min-h-screen bg-background">
       <header
-        aria-label={
-          locale === "es"
-            ? "Encabezado del espacio DMS"
-            : "DMS workspace header"
-        }
+        aria-label={t.workspaceShell.headerLabel}
         className="sticky top-0 z-20 border-b border-border bg-surface/90 backdrop-blur-md"
       >
         <div className="mx-auto flex h-[var(--header-height)] w-full max-w-[var(--content-max)] items-center justify-between px-4 sm:px-6 lg:px-8">
@@ -195,7 +191,7 @@ export function WorkspaceShell({
                   href="/demo/schedule?create=1"
                 >
                   <CalendarPlus aria-hidden className="size-4" />
-                  {locale === "es" ? "Crear" : "Create"}
+                  {t.workspaceShell.create}
                 </Link>
               </Button>
             ) : null}
@@ -220,7 +216,7 @@ export function WorkspaceShell({
           <div className="mt-auto space-y-3 border-t border-border pt-4">
             <div className="flex items-center justify-between px-1">
               <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                {locale === "es" ? "Preferencias" : "Preferences"}
+                {t.workspaceShell.preferences}
               </span>
               <StudioControls />
             </div>
