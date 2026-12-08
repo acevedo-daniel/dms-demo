@@ -61,17 +61,47 @@ pnpm test:e2e
 pnpm build
 ```
 
-## CI pipeline
+## End-to-end verification
 
-Every pull request and push to `main` triggers `.github/workflows/ci.yml`. The automated pipeline:
+### Public product surfaces (`tests/e2e/public-product-surfaces.spec.ts`)
 
-1. Provisions the runtime using Node.js 24 and pnpm 12.3.4.
-2. Validates code formatting with Prettier and runs ESLint.
-3. Checks TypeScript types without emitting build output.
-4. Executes unit tests with Vitest.
-5. Starts an isolated PostgreSQL container service and runs integration tests.
-6. Installs Chromium and executes Playwright E2E, accessibility, responsive, and localization suites.
-7. Compiles the production build to ensure bundle correctness.
+Proves that the public landing page renders finished workspace proof and engineering signals, `/demo/access` frames the no-account entry point, transient `/api/demo/access` failures show a recoverable error, and authenticated sessions redirect to `/demo/dashboard`.
+
+### Demo workspace (`tests/e2e/demo-workspace.spec.ts`)
+
+Proves server-provisioned demo sessions, Today dashboard orientation and Daily Huddle printing, creating, editing, and archiving patients and appointments, adding clinical notes, treatment context pre-filling, error and discard confirmations, sign-out protection, and full workspace reset.
+
+### Accessibility (`tests/e2e/accessibility.spec.ts`)
+
+Proves automated WCAG 2.1 AA compliance via `@axe-core/playwright` on `/demo/access` and core workspace views, keyboard focus trapping and restoration in patient and discard dialogs, visible focus indicators under `prefers-reduced-motion: reduce`, focus transfer when dismissing the quick-start guide, and mobile navigation sheet behavior.
+
+### Responsive matrix (`tests/e2e/responsive-matrix.spec.ts`)
+
+Proves zero horizontal overflow across mobile, tablet, and desktop viewports (`375px` to `1920px`) on all public and workspace routes, responsive daily-vs-weekly schedule and card-based patient directory layouts, and modal vs. side-panel appointment inspector behavior.
+
+### Localization (`tests/e2e/i18n-toggle.spec.ts`)
+
+Proves Spanish defaults (including `<html lang="es">` and localized SEO metadata), live switching between Spanish and English, and cookie-backed locale persistence across page reloads and workspace navigation.
+
+## Reliability
+
+- **Single-worker execution:** Playwright runs sequentially (`workers: 1` in `playwright.config.ts`) against an isolated `.next-e2e` dev server on port `3100` (`reuseExistingServer: false`) backed by the test PostgreSQL database, with `forbidOnly` enabled in CI.
+- **Retries and traces:** E2E tests run with `0` retries locally and `2` retries in CI, capturing Playwright traces with `trace: "on-first-retry"`. Unit and integration suites do not retry.
+- **Flaky test reporting:** In CI, Playwright writes `playwright-report/results.json`; the `E2E` job emits a `::warning` annotation and step-summary entry for any test with `status == "flaky"`, and uploads `playwright-report/` and `test-results/` for 7 days.
+
+## CI and quality gates
+
+GitHub Actions (`.github/workflows/ci.yml`) runs on pull requests targeting `main` and via `workflow_dispatch` using Node.js 24 and pnpm 12:
+
+| Job        | Purpose                                                                                                                            |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Quality    | Guards against unfilled template placeholders and runs `pnpm format:check`, `pnpm lint`, and `pnpm typecheck`.                     |
+| Tests      | Starts a `postgres:18-alpine` service container and runs `pnpm test` and `pnpm test:integration`.                                  |
+| E2E        | Starts a `postgres:18-alpine` service container, installs Chromium, runs `pnpm test:e2e`, reports flaky tests, and uploads output. |
+| Production | Runs `pnpm build` to verify the Next.js production bundle.                                                                         |
+| CI Gate    | Aggregates `Quality`, `Tests`, `E2E`, and `Production` (`if: always()`) and passes only when every upstream job succeeds.          |
+
+The `main` branch ruleset requires only `CI Gate` to pass on an up-to-date branch before merging. Run `pnpm db:test:up && pnpm verify` to reproduce every `CI Gate` check locally.
 
 ## Related documentation
 

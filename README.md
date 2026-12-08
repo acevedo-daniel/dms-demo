@@ -97,19 +97,11 @@ Open [http://localhost:3000](http://localhost:3000) and select **Explore demo**.
 ## Quality
 
 ```bash
-pnpm format:check
-pnpm lint
-pnpm typecheck
-pnpm test
 pnpm db:test:up
-pnpm test:integration
-pnpm exec playwright install --with-deps chromium
-pnpm test:e2e
-pnpm db:test:down
-pnpm build
+pnpm verify
 ```
 
-The GitHub Actions CI pipeline runs these exact checks on Node.js 24 against an isolated PostgreSQL service container.
+Pull requests targeting `main` must pass the `CI Gate` check before merging.
 
 ## Documentation
 
