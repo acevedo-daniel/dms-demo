@@ -680,6 +680,12 @@ export interface Dictionary {
     metaTitle: string;
     metaDescription: string;
     heading: string;
+    directoryLoadError: {
+      eyebrow: string;
+      title: string;
+      description: string;
+      retry: string;
+    };
     addPatient: string;
     searchPlaceholder: string;
     filterAll: string;

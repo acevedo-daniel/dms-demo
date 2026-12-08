@@ -129,11 +129,12 @@ export const esDictionary: Dictionary = {
     resetting: "Restableciendo...",
     keepData: "Conservar datos actuales",
     resetSuccess: "Datos de prueba restablecidos.",
-    resetError: "No se pudieron restablecer los datos de prueba. Reintentá.",
+    resetError:
+      "No se pudieron restablecer los datos de prueba. Inténtalo de nuevo.",
     signOut: "Cerrar sesión",
     signingOut: "Cerrando sesión...",
     signOutError:
-      "No se pudo cerrar la sesión en el espacio de trabajo. Reintentá.",
+      "No se pudo cerrar la sesión en el espacio de trabajo. Inténtalo de nuevo.",
     darkMode: "Modo oscuro",
     lightMode: "Modo claro",
     switchDark: "Activar modo oscuro",
@@ -494,7 +495,8 @@ export const esDictionary: Dictionary = {
       upNextDetail: "Higiene dental · Sillón 1",
     },
     button: {
-      openError: "No se pudo abrir el espacio de demostración. Reintentá.",
+      openError:
+        "No se pudo abrir el espacio de demostración. Inténtalo de nuevo.",
       opening: "Abriendo espacio…",
       open: "Abrir espacio de demostración",
     },
@@ -571,7 +573,7 @@ export const esDictionary: Dictionary = {
     loadError: {
       title: "No se pudieron cargar los datos del espacio.",
       description:
-        "Los datos de muestra no están disponibles temporalmente. Reintente para recargar la agenda del día.",
+        "Los datos de muestra no están disponibles temporalmente. Inténtalo de nuevo para recargar la agenda del día.",
       retry: "Reintentar",
     },
     header: {
@@ -717,7 +719,7 @@ export const esDictionary: Dictionary = {
     loadError: {
       title: "No se pudo cargar la agenda.",
       description:
-        "Los datos de muestra no están disponibles temporalmente. Reintente.",
+        "Los datos de muestra no están disponibles temporalmente. Inténtalo de nuevo.",
       retry: "Reintentar",
     },
     appointmentForm: {
@@ -732,7 +734,7 @@ export const esDictionary: Dictionary = {
       treatmentHint: "Protocolo clínico",
       weekdaysOnly: "Solo días hábiles",
       backToSchedule: "Volver a la agenda",
-      durationHint: "Seleccioná entre 15 y 180 minutos en bloques de 15 min.",
+      durationHint: "Selecciona entre 15 y 180 minutos en bloques de 15 min.",
       close: "Cerrar",
     },
     arriveButton: {
@@ -769,11 +771,11 @@ export const esDictionary: Dictionary = {
     },
     contextPanel: {
       detailsLabel: "Detalles del turno",
-      patientRequired: "Seleccione un paciente del directorio.",
-      treatmentRequired: "Seleccione un tratamiento clínico.",
-      dateRequired: "Seleccione una fecha para el turno.",
-      timeRequired: "Seleccione un horario para el turno.",
-      dateTimeInvalid: "Ingrese una fecha y horario válidos para el turno.",
+      patientRequired: "Selecciona un paciente del directorio.",
+      treatmentRequired: "Selecciona un tratamiento clínico.",
+      dateRequired: "Selecciona una fecha para el turno.",
+      timeRequired: "Selecciona un horario para el turno.",
+      dateTimeInvalid: "Ingresa una fecha y horario válidos para el turno.",
       durationInvalid:
         "La duración debe ser entre 15 y 180 minutos en intervalos de 15 minutos.",
       saveError: "No se pudo guardar el turno.",
@@ -791,6 +793,13 @@ export const esDictionary: Dictionary = {
     metaDescription:
       "Directorio de pacientes de Atelier Dental con historial clínico, preferencias y antecedentes.",
     heading: "Pacientes",
+    directoryLoadError: {
+      eyebrow: "Directorio de pacientes",
+      title: "No se pudo cargar el directorio de pacientes.",
+      description:
+        "Los datos del directorio no están disponibles en este momento. Inténtalo de nuevo.",
+      retry: "Reintentar",
+    },
     addPatient: "Nuevo paciente",
     searchPlaceholder: "Buscar por nombre, documento o teléfono...",
     filterAll: "Todos los pacientes",
@@ -854,7 +863,7 @@ export const esDictionary: Dictionary = {
       loadError: {
         title: "No se pudo cargar la ficha del paciente.",
         description:
-          "Los datos no están disponibles en este momento. Reintentá o volvé al directorio de pacientes.",
+          "Los datos no están disponibles en este momento. Inténtalo de nuevo o vuelve al directorio de pacientes.",
         backToPatients: "Volver a pacientes",
       },
       breadcrumbPatients: "Pacientes",
@@ -921,7 +930,7 @@ export const esDictionary: Dictionary = {
       noUpcoming: "Sin turnos próximos",
       heading: "Directorio de pacientes",
       description:
-        "Registros de la práctica clínica y directorio de pacientes. Consultá citas programadas, perfiles de salud e historiales de tratamiento.",
+        "Registros de la práctica clínica y directorio de pacientes. Consulta turnos programados, perfiles de salud e historiales de tratamiento.",
       summaryLabel: "Resumen del directorio de pacientes",
       activeLabel: "Padrón activo",
       activeDesc: "Historial completo de la práctica clínica",
@@ -937,7 +946,7 @@ export const esDictionary: Dictionary = {
       treatmentLabel: "Tratamiento",
       resetSearch: "Restablecer búsqueda",
       emptyTitle: "No hay pacientes activos en el directorio.",
-      emptyDesc: "Agregá un paciente para iniciar el registro clínico.",
+      emptyDesc: "Agrega un paciente para iniciar el registro clínico.",
       viewRecordLabel: (patientName: string) => `Ver ficha de ${patientName}`,
       resultCount: (count: number) =>
         `${count} ${count === 1 ? "paciente" : "pacientes"}`,
@@ -951,8 +960,8 @@ export const esDictionary: Dictionary = {
       firstNameRequired: "El nombre es obligatorio.",
       lastNameRequired: "El apellido es obligatorio.",
       emailInvalid:
-        "Ingresá un correo electrónico válido (ej. nombre@dominio.com).",
-      requiredFields: "Por favor completá todos los campos obligatorios.",
+        "Ingresa un correo electrónico válido (ej. nombre@dominio.com).",
+      requiredFields: "Completa todos los campos obligatorios.",
       saveError: "No se pudo guardar la ficha del paciente.",
       eyebrow: "Ficha de paciente",
       identitySection: "Identidad clínica",
@@ -1013,7 +1022,7 @@ export const esDictionary: Dictionary = {
       eyebrow: "Catálogo de tratamientos",
       title: "No se pudo cargar el catálogo de tratamientos.",
       description:
-        "Los datos del catálogo no están disponibles en este momento. Por favor reintentá.",
+        "Los datos del catálogo no están disponibles en este momento. Inténtalo de nuevo.",
       retry: "Reintentar",
     },
     header: {
@@ -1085,13 +1094,13 @@ export const esDictionary: Dictionary = {
       eyebrow: "Notas clínicas",
       title: "No se pudieron cargar las notas.",
       description:
-        "Los datos de notas clínicas no están disponibles en este momento. Por favor reintentá.",
+        "Los datos de notas clínicas no están disponibles en este momento. Inténtalo de nuevo.",
       retry: "Reintentar",
     },
     composerPanel: {
-      patientRequired: "Seleccioná un paciente antes de guardar la nota.",
+      patientRequired: "Selecciona un paciente antes de guardar la nota.",
       bodyRequired: "El contenido de la nota es obligatorio.",
-      requiredFields: "Por favor completá los campos obligatorios.",
+      requiredFields: "Completa los campos obligatorios.",
       saveError: "No se pudo guardar la nota del paciente.",
       updated: "Nota de paciente actualizada.",
       eyebrow: "Editor de notas",
@@ -1125,7 +1134,7 @@ export const esDictionary: Dictionary = {
       edit: "Editar",
       emptyTitle: "Ninguna nota coincide con esta búsqueda.",
       emptyDesc:
-        "Probá buscando por otro paciente, protocolo o contenido de la nota.",
+        "Prueba a buscar por otro paciente, protocolo o contenido de la nota.",
       clearSearch: "Limpiar búsqueda",
       editNoteLabel: (patientName: string) => `Editar nota de ${patientName}`,
       viewRecordLabel: (patientName: string) => `Ver ficha de ${patientName}`,
@@ -1137,7 +1146,7 @@ export const esDictionary: Dictionary = {
       "La ruta solicitada no está disponible en el espacio de trabajo de DMS.",
     heading: "Esta página no está disponible.",
     description:
-      "No encontramos la ruta solicitada. Volvé al inicio de DMS o abrí el espacio de demostración para continuar.",
+      "No encontramos la ruta solicitada. Vuelve al inicio de DMS o abre el espacio de demostración para continuar.",
     openDemo: "Abrir espacio de demostración",
     backToDms: "Volver a DMS",
   },

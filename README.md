@@ -109,6 +109,7 @@ Pull requests targeting `main` must pass the `CI Gate` check before merging.
 - [Architecture](docs/ARCHITECTURE.md): system topology, component boundaries, and invariants.
 - [Development](docs/DEVELOPMENT.md): local environment, database workflow, and command reference.
 - [Testing](docs/TESTING.md): test layers, fixture isolation, and CI verification pipeline.
+- [Design](design/PROJECT-DESIGN.md): visual direction, design tokens, and voice.
 - [Security policy](.github/SECURITY.md): private vulnerability reporting and demo-data safety guidelines.
 
 ## License

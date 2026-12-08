@@ -533,7 +533,7 @@ test("keeps the workspace available when sign out fails", async ({ page }) => {
   await expect(page).toHaveURL(/\/demo\/dashboard$/);
   await expect(
     page.getByText(
-      "No se pudo cerrar la sesión en el espacio de trabajo. Reintentá.",
+      "No se pudo cerrar la sesión en el espacio de trabajo. Inténtalo de nuevo.",
       {
         exact: true,
       },
