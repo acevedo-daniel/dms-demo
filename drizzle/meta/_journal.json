@@ -29,6 +29,13 @@
       "when": 1787654883168,
       "tag": "0003_clinical_workspace_features",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796708111906,
+      "tag": "0004_remove_better_auth_account_issuer",
+      "breakpoints": true
     }
   ]
 }

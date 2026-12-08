@@ -87,7 +87,6 @@ export const authAccounts = pgTable(
   "account",
   {
     id: text("id").primaryKey(),
-    issuer: text("issuer").notNull(),
     accountId: text("account_id").notNull(),
     providerId: text("provider_id").notNull(),
     userId: text("user_id")
@@ -122,7 +121,7 @@ export const authAccounts = pgTable(
   (table) => [
     index("account_user_id_index").on(table.userId),
     uniqueIndex("account_provider_account_unique").on(
-      table.issuer,
+      table.providerId,
       table.accountId,
     ),
   ],
