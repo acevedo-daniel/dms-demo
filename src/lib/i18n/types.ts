@@ -169,6 +169,144 @@ export interface Dictionary {
     }[];
     footerRights: string;
     footerFictional: string;
+    header: {
+      sectionsNavLabel: string;
+      spaceLabel: string;
+      environmentLabel: string;
+    };
+    hero: {
+      operatoryLabel: string;
+      weekRange: string;
+      accessNote: string;
+      scheduleLabel: string;
+      scheduleMeta: string;
+      screenshotAlt: string;
+      screenshotCaption: string;
+      workspaceLabel: string;
+      continuityLabel: string;
+      appointmentSample: string;
+      handoverNoteLabel: string;
+      handoverNoteTime: string;
+      handoverNoteBody: string;
+    };
+    metrics: {
+      blocksLabel: string;
+      blocksDesc: string;
+      conflictsLabel: string;
+      conflictsDesc: string;
+      contextLabel: string;
+      contextDesc: string;
+      rhythmValue: string;
+      rhythmLabel: string;
+      rhythmDesc: string;
+    };
+    workflow: {
+      scheduleStep: string;
+      scheduleOperatory: string;
+      scheduleDate: string;
+      scheduleAppointment: string;
+      scheduleDuration: string;
+      scheduleCoordination: string;
+      scheduleResolution: string;
+      patientsStep: string;
+      patientsRecord: string;
+      patientsAllergy: string;
+      patientsPreference: string;
+      patientsTimeline: string;
+      patientsHistory: string;
+      protocolsStep: string;
+      protocolsName: string;
+      protocolsCategory: string;
+      protocolsPreload: string;
+      protocolsStandard: string;
+      handoverStep: string;
+      handoverPatient: string;
+      handoverTime: string;
+      handoverBody: string;
+      handoverAuthor: string;
+      handoverVerified: string;
+    };
+    journey: {
+      title: string;
+      summary: string;
+      receptionTitle: string;
+      receptionDesc: string;
+      operatoryTitle: string;
+      operatoryDesc: string;
+      protocolTitle: string;
+      protocolDesc: string;
+      handoverTitle: string;
+      handoverDesc: string;
+    };
+    engineering: {
+      serverComponents: string;
+      designTokens: string;
+      typescriptLabel: string;
+      schemaValidation: string;
+      responsiveCoverage: string;
+    };
+    manifesto: {
+      quote: string;
+      authorName: string;
+      authorRole: string;
+      standard: string;
+      ergonomicsLabel: string;
+      ergonomicsTitle: string;
+      ergonomicsDesc: string;
+      rhythmLabel: string;
+      rhythmTitle: string;
+      rhythmDesc: string;
+      reliabilityLabel: string;
+      reliabilityTitle: string;
+      reliabilityDesc: string;
+    };
+    demo: {
+      scheduleItem: string;
+      patientsItem: string;
+      treatmentsItem: string;
+      notesItem: string;
+      sessionSummary: string;
+      passTitle: string;
+      passVerified: string;
+      passRoleLabel: string;
+      passRoleValue: string;
+      passIdentityLabel: string;
+      passIdentityValue: string;
+      passDateLabel: string;
+      passDateValue: string;
+      passPrivacyLabel: string;
+      passPrivacyValue: string;
+      passFootnote: string;
+    };
+    footer: {
+      description: string;
+      privacyNote: string;
+      viewsHeading: string;
+      viewsSchedule: string;
+      viewsToday: string;
+      viewsPatients: string;
+      viewsTreatments: string;
+      viewsNotes: string;
+      standardsHeading: string;
+      standardsServerRendered: string;
+      standardsNoOverlap: string;
+      standardsFeedback: string;
+      standardsIsolatedSessions: string;
+      standardsAccessibility: string;
+      evaluationHeading: string;
+      evaluationNoSignUp: string;
+      evaluationReset: string;
+      evaluationNoRealData: string;
+      copyright: string;
+      engineeringLabel: string;
+      systemsDesignLabel: string;
+    };
+    engineeringSignals: {
+      badge: string;
+      description: string;
+      label: string;
+      spec: string;
+    }[];
   };
   access: {
     metaTitle: string;
@@ -188,6 +326,47 @@ export interface Dictionary {
       notes: string;
     };
     footerFictional: string;
+    header: {
+      backToDms: string;
+    };
+    hero: {
+      workspaceLabel: string;
+      weekLabel: string;
+      title: string;
+      description: string;
+      accessSummary: string;
+    };
+    pass: {
+      title: string;
+      roleLabel: string;
+      roleValue: string;
+      dateLabel: string;
+      dateValue: string;
+      viewsLabel: string;
+      viewsValue: string;
+      resetLabel: string;
+      resetValue: string;
+    };
+    highlights: {
+      schedule: string;
+      patients: string;
+      treatments: string;
+    };
+    preview: {
+      todayLabel: string;
+      liveLabel: string;
+      screenshotAlt: string;
+      dateCaption: string;
+      surfaceLabel: string;
+      standardLabel: string;
+      upNext: string;
+      upNextDetail: string;
+    };
+    button: {
+      openError: string;
+      opening: string;
+      open: string;
+    };
   };
   guide: {
     badge: string;
@@ -433,5 +612,13 @@ export interface Dictionary {
     };
     emptyTitle: string;
     emptyDesc: string;
+  };
+  notFound: {
+    metaTitle: string;
+    metaDescription: string;
+    heading: string;
+    description: string;
+    openDemo: string;
+    backToDms: string;
   };
 }

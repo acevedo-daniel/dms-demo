@@ -208,6 +208,186 @@ export const enDictionary: Dictionary = {
     footerRights: "DMS Atelier Dental · All rights reserved.",
     footerFictional:
       "Demonstration workspace with strictly fictional clinic data.",
+    header: {
+      sectionsNavLabel: "Page sections",
+      spaceLabel: "Clinical Space",
+      environmentLabel: "Atelier Environment",
+    },
+    hero: {
+      operatoryLabel: "Clinical operatory",
+      weekRange: "Week of May 11–15, 2026",
+      accessNote: "Instant access · No password required",
+      scheduleLabel: "Weekly schedule",
+      scheduleMeta: "Operatory care · 5-day view",
+      screenshotAlt:
+        "DMS schedule showing Atelier Dental appointments across a five-day work week",
+      screenshotCaption: "Schedule · May 11–15, 2026",
+      workspaceLabel: "Atelier Dental workspace",
+      continuityLabel: "Clinical operational continuity",
+      appointmentSample: "Comprehensive exam · 09:30 · Operatory 1",
+      handoverNoteLabel: "Handover note",
+      handoverNoteTime: "Today · 09:45",
+      handoverNoteBody:
+        "Dr. Jane Smith: Routine prophylaxis follow-up confirmed",
+    },
+    metrics: {
+      blocksLabel: "Precise schedule blocks",
+      blocksDesc: "Aligned with the usual clinical rhythm",
+      conflictsLabel: "Operatory conflicts or overlaps",
+      conflictsDesc: "Double bookings prevented by design",
+      contextLabel: "Clinical context preserved",
+      contextDesc: "History and alerts remain linked",
+      rhythmValue: "Continuous",
+      rhythmLabel: "Clinical workflow rhythm",
+      rhythmDesc: "A smooth handoff between reception and operatories",
+    },
+    workflow: {
+      scheduleStep: "Schedule",
+      scheduleOperatory: "Operatory 1 · Morning",
+      scheduleDate: "Tuesday, May 12",
+      scheduleAppointment: "Sofia Rossi · Comprehensive exam",
+      scheduleDuration: "Operatory 1 · 45 min baseline duration",
+      scheduleCoordination: "Operatory coordination",
+      scheduleResolution: "30-minute grid resolution",
+      patientsStep: "Patients",
+      patientsRecord: "PT-0081 · 3 recorded visits",
+      patientsAllergy: "Penicillin allergy",
+      patientsPreference: "Prefers morning appointments",
+      patientsTimeline: "Direct clinical timeline",
+      patientsHistory: "History preserved",
+      protocolsStep: "Protocols",
+      protocolsName: "Comprehensive exam and cleaning",
+      protocolsCategory: "Preventive care · Clinical protocol",
+      protocolsPreload: "Automatically preloads appointment duration",
+      protocolsStandard: "Atelier standard protocols",
+      handoverStep: "Handover",
+      handoverPatient: "Sofia Rossi · Operatory handover",
+      handoverTime: "Today · 09:45",
+      handoverBody:
+        "The patient prefers morning appointments. A six-month prophylaxis follow-up was scheduled for November. The restoration chart was verified.",
+      handoverAuthor: "Recorded by Dr. Jane Smith",
+      handoverVerified: "Verified session entry",
+    },
+    journey: {
+      title: "Coordinated clinical journey · A typical morning at Atelier",
+      summary: "4 operational steps · No fragmented records",
+      receptionTitle: "Reception and identification",
+      receptionDesc:
+        "The patient arrives at reception. Her identity is confirmed and the penicillin allergy alert is immediately visible.",
+      operatoryTitle: "Operatory assignment",
+      operatoryDesc:
+        "Operatory 1 is assigned at 09:30. A 45-minute block is reserved in the weekly schedule without overlap risk.",
+      protocolTitle: "Protocol guidance",
+      protocolDesc:
+        "The comprehensive exam protocol preloads the procedure's usual timing and parameters.",
+      handoverTitle: "Handover and next appointment",
+      handoverDesc:
+        "The clinical note is recorded at the operatory. The six-month follow-up is scheduled before the patient leaves reception.",
+    },
+    engineering: {
+      serverComponents: "Server Components by design",
+      designTokens: "Runtime-light design tokens",
+      typescriptLabel: "Strict TypeScript",
+      schemaValidation: "End-to-end schema validation",
+      responsiveCoverage: "Cross-device responsive coverage",
+    },
+    manifesto: {
+      quote:
+        "“In a fast-moving practice, clarity is not an aesthetic luxury: it is a patient-safety principle. DMS removes visual noise and unnecessary elements so the clinical team can focus on what matters: people.”",
+      authorName: "Dr. Jane Smith",
+      authorRole: "Director of Clinical Operations · Atelier Dental",
+      standard:
+        "Atelier Dental operating standard · Purpose-built clinical architecture",
+      ergonomicsLabel: "Calm ergonomics",
+      ergonomicsTitle: "Calm interfaces",
+      ergonomicsDesc:
+        "Operatories demand concentration and calm. No pop-ups, promotional elements, or unnecessary menus.",
+      rhythmLabel: "Time rhythm",
+      rhythmTitle: "Structured cadence",
+      rhythmDesc:
+        "Built around realistic 30-minute intervals that account for sterilization, operatory setup, and patient consultation.",
+      reliabilityLabel: "Rigorous reliability",
+      reliabilityTitle: "Transactional synchronization",
+      reliabilityDesc:
+        "Immediate persistence backed by relational integrity, keeping reception and clinicians continuously in sync.",
+    },
+    demo: {
+      scheduleItem:
+        "Five-day schedule with multiple operatories and live appointments",
+      patientsItem:
+        "Sixteen patient records with medical alerts and visit history",
+      treatmentsItem: "Clinical treatment catalog with reference durations",
+      notesItem: "Chronological handover notes with professional authorship",
+      sessionSummary:
+        "Instant pre-configured session · Safe sample environment · Resettable data",
+      passTitle: "Clinical access pass",
+      passVerified: "Verified session",
+      passRoleLabel: "Clinical role",
+      passRoleValue: "Director of Clinical Operations",
+      passIdentityLabel: "Session identity",
+      passIdentityValue: "Dr. Jane Smith · Medical Director",
+      passDateLabel: "Workspace date",
+      passDateValue: "Tuesday, May 12, 2026",
+      passPrivacyLabel: "Privacy boundary",
+      passPrivacyValue: "Isolated clinical environment",
+      passFootnote:
+        "Direct access without passwords · Isolated practice environment",
+    },
+    footer: {
+      description:
+        "A focused clinical operations workspace built for the practice's weekly rhythm. Daily appointments, patient records, treatments, and handover notes in one calm environment.",
+      privacyNote: "Synthetic clinical environment with privacy by design",
+      viewsHeading: "Workspace views",
+      viewsSchedule: "Schedule · 5-day weekly view",
+      viewsToday: "Today · Daily schedule",
+      viewsPatients: "Patients · Directory and history",
+      viewsTreatments: "Treatments · Clinical catalog",
+      viewsNotes: "Notes · Handover and progress",
+      standardsHeading: "Systems and standards",
+      standardsServerRendered: "Fast server-rendered interface",
+      standardsNoOverlap: "Schedule without overlap risk",
+      standardsFeedback: "Immediate feedback on every action",
+      standardsIsolatedSessions: "Isolated demo sessions",
+      standardsAccessibility: "Full WCAG AA accessibility",
+      evaluationHeading: "Evaluation",
+      evaluationNoSignUp: "No sign-up or forms",
+      evaluationReset: "One-click data reset",
+      evaluationNoRealData: "No real patient data",
+      copyright:
+        "© 2026 Atelier Dental. Designed for continuity in clinical practice.",
+      engineeringLabel: "Purpose-built engineering",
+      systemsDesignLabel: "Clinical systems design",
+    },
+    engineeringSignals: [
+      {
+        badge: "Clinical synchronization",
+        description:
+          "A weekly clinical rhythm arranged in 30-minute blocks. Prevents operatory overlaps and schedule drift with clear visibility.",
+        label: "Synchronized schedule",
+        spec: "16 patients · 8 treatments · 5-day cycle",
+      },
+      {
+        badge: "Clinical record strength",
+        description:
+          "Immediate consistency between reception and operatories. Every appointment, status change, and clinical note is safely preserved.",
+        label: "Relational integrity",
+        spec: "Unified record · Immediate synchronization",
+      },
+      {
+        badge: "High-contrast ergonomics",
+        description:
+          "Designed for the pace of clinical practice. Fluid navigation, high-contrast typography, and complete keyboard control.",
+        label: "Accessible by design",
+        spec: "Clinical legibility · Fast keyboard control",
+      },
+      {
+        badge: "Confidential clinical demo",
+        description:
+          "A complete operational walkthrough with privacy bounded by design. Sample data is isolated and never represents real people.",
+        label: "Protected workspace",
+        spec: "Fictional Atelier cohort · No real personal data",
+      },
+    ],
   },
   access: {
     metaTitle: "Demo access",
@@ -231,6 +411,51 @@ export const enDictionary: Dictionary = {
     },
     footerFictional:
       "All patient records, appointments, and clinic staff are fictional.",
+    header: {
+      backToDms: "Back to DMS",
+    },
+    hero: {
+      workspaceLabel: "Clinic Workspace",
+      weekLabel: "Week 20",
+      title: "Open DMS Demo Workspace",
+      description:
+        "No account, password, or personal details required. Step directly into a full day at Atelier Dental with complete freedom to explore.",
+      accessSummary:
+        "Instant access · Fully resettable · Zero sign-up required",
+    },
+    pass: {
+      title: "Demo Session Pass",
+      roleLabel: "Clinical Role",
+      roleValue: "Dr. Jane Smith · Lead Dentist",
+      dateLabel: "Clinic Date",
+      dateValue: "Tuesday, May 12, 2026",
+      viewsLabel: "Included Views",
+      viewsValue: "Today, Schedule, Patients, Treatments, and Notes.",
+      resetLabel: "Reset Safety",
+      resetValue:
+        "Sample data can be restored to its initial state with a single click.",
+    },
+    highlights: {
+      schedule: "5-Day Weekly Schedule",
+      patients: "16 Patient Records",
+      treatments: "8 Treatment Protocols",
+    },
+    preview: {
+      todayLabel: "Today schedule",
+      liveLabel: "Live Clinical Space",
+      screenshotAlt:
+        "DMS Today View showing next appointment, daily schedule, follow-ups, and recent notes",
+      dateCaption: "Today · Tuesday, May 12, 2026",
+      surfaceLabel: "Atelier Dental · Operating Surface",
+      standardLabel: "Clinical Standard",
+      upNext: "Up Next: Alex Quinn",
+      upNextDetail: "Dental Hygiene · Operatory 1",
+    },
+    button: {
+      openError: "Could not open demo workspace. Try again.",
+      opening: "Opening workspace…",
+      open: "Open demo workspace",
+    },
   },
   guide: {
     badge: "Clinic guide",
@@ -495,5 +720,14 @@ export const enDictionary: Dictionary = {
     },
     emptyTitle: "No clinical notes.",
     emptyDesc: "No records found matching the search query or selected filter.",
+  },
+  notFound: {
+    metaTitle: "Page Not Found",
+    metaDescription: "The requested route was not found in the DMS workspace.",
+    heading: "This page is not available.",
+    description:
+      "The requested route was not found. Return to DMS home or open the demo workspace to continue.",
+    openDemo: "Open demo workspace",
+    backToDms: "Back to DMS",
   },
 };
