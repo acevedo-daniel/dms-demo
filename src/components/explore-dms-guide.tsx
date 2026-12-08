@@ -56,14 +56,9 @@ export function ExploreDmsGuide() {
     >
       <div className="flex items-start justify-between gap-4">
         <div>
-          <div className="inline-flex items-center gap-2">
-            <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              {t.guide.badge}
-            </span>
-            <span className="rounded-full border border-border/70 bg-secondary/60 px-2.5 py-0.5 font-mono text-xs font-medium text-muted-foreground">
-              {t.guide.stepsCount}
-            </span>
-          </div>
+          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            {t.guide.badge}
+          </p>
           <h2
             className="mt-2 text-lg font-semibold tracking-tight sm:text-xl text-foreground"
             id="explore-title"
@@ -76,7 +71,6 @@ export function ExploreDmsGuide() {
         </div>
         <Button
           aria-label={t.guide.dismissAria}
-          className="size-8 rounded-full border border-border/70 hover:bg-secondary/70 hover:text-foreground"
           onClick={dismissGuide}
           size="icon"
           variant="ghost"
@@ -104,7 +98,7 @@ export function ExploreDmsGuide() {
                 <p className="mt-3.5 text-sm font-semibold tracking-tight text-foreground">
                   {item.label}
                 </p>
-                <p className="mt-1.5 text-xs leading-5 text-muted-foreground">
+                <p className="mt-1.5 text-sm text-muted-foreground">
                   {item.description}
                 </p>
               </div>

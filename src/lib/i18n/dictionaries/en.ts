@@ -485,7 +485,6 @@ export const enDictionary: Dictionary = {
   },
   guide: {
     badge: "Clinic guide",
-    stepsCount: "4 steps",
     title: "Explore DMS",
     description: "A guided walkthrough of daily clinic operations.",
     dismissAria: "Hide quickstart guide",
@@ -513,7 +512,7 @@ export const enDictionary: Dictionary = {
     huddleChair1: "Operatory 1 · Morning & Afternoon",
     huddleChair2: "Operatory 2 · Morning & Afternoon",
     nextAppointment: {
-      badge: "In progress",
+      badge: "Up next",
       heading: "Up next",
       noneTitle: "No immediate appointments",
       noneDesc: "No appointments scheduled in operatories for the next hour.",
@@ -524,7 +523,7 @@ export const enDictionary: Dictionary = {
       arrived: "In reception",
     },
     todayAgenda: {
-      badge: "Today's schedule",
+      badge: "Clinic day",
       heading: "Today's schedule",
       count: (count: number) =>
         `${count} ${count === 1 ? "appointment" : "appointments"}`,
@@ -560,23 +559,23 @@ export const enDictionary: Dictionary = {
     header: {
       eyebrow: "Daily operational view",
       practiceTimeLabel: "Practice time",
-      sessionLabel: "Active clinical session",
       newAppointment: "New appointment",
     },
     summary: {
       todayLabel: "Today's Schedule",
-      clinicalHours: "09:00 – 16:30 clinical day",
+      clinicalHours: "09:00 – 18:00 clinical day",
       frontDeskLabel: "Front Desk Tracking",
       toConfirm: "to confirm",
       awaitingConfirmation: "Awaiting patient confirmation",
       allConfirmed: "All appointments confirmed",
       operatoryLabel: "Operatory Allocation",
-      operatoriesActive: "Chairs 1 & 2 operational",
-      operatoryFlow: "Continuous flow across operatories",
-      visitCount: (count: number) => (count === 1 ? "Visit" : "Visits"),
+      operatoriesActive: "Operatories 1 and 2",
+      operatoryLoad: (first: number, second: number) =>
+        `${first} in Operatory 1 · ${second} in Operatory 2`,
+      visitCount: (count: number) =>
+        count === 1 ? "appointment" : "appointments",
     },
     upNext: {
-      immediateCare: "· Immediate care",
       operatoryAssigned: (operatory: number) =>
         `Operatory ${operatory} · Assigned`,
     },
@@ -593,7 +592,7 @@ export const enDictionary: Dictionary = {
       clinicalAlerts: "Clinical alerts",
       morning: "Morning",
       afternoon: "Afternoon",
-      footer: "Two active operatories · coordinate chair handover.",
+      footer: "Two active operatories · coordinate the handover between them.",
       print: "Print",
       time: "Time",
       patient: "Patient",
@@ -608,7 +607,7 @@ export const enDictionary: Dictionary = {
       appointments: "Appointments",
       arrived: "Arrived",
       clinicalAlerts: "Clinical alerts",
-      footer: "Two active operatories · Coordinate chair handover.",
+      footer: "Two active operatories · Coordinate the handover between them.",
       morning: "Morning",
       afternoon: "Afternoon",
       operatory: "Operatory",
@@ -654,7 +653,7 @@ export const enDictionary: Dictionary = {
       `Draft appointment at ${time} for ${minutes} minutes`,
     draftLabel: "Draft appointment",
     draftStatus: (minutes: number) => `Draft appointment · ${minutes} min`,
-    nowIndicator: "Now 08:30",
+    nowIndicator: (time: string) => `Now ${time}`,
     todayBadge: "Today",
     contextTitleEdit: "Appointment details",
     contextTitleCreate: "Create appointment",
@@ -706,10 +705,8 @@ export const enDictionary: Dictionary = {
       complete: "Complete",
       viewRecord: "View record",
       required: "Required",
-      patientHint: "Directory file",
       operatory1: "Operatory 1",
       operatory2: "Operatory 2",
-      treatmentHint: "Clinical protocol",
       weekdaysOnly: "Weekdays only",
       backToSchedule: "Back to schedule",
       durationHint: "Select between 15 and 180 minutes in 15-minute intervals.",
@@ -718,7 +715,7 @@ export const enDictionary: Dictionary = {
     arriveButton: {
       error: "Could not update appointment.",
       updating: "Updating…",
-      arrived: "Arrived",
+      mark: "Mark arrival",
       markLabel: (patientName: string) => `Mark arrival for ${patientName}`,
       arrivedNotice: (patientName: string) =>
         `${patientName} marked arrived in reception.`,
@@ -741,10 +738,9 @@ export const enDictionary: Dictionary = {
       today: "Today",
       filter: "Filter",
       time: "Time",
-      visitSingular: "visit",
-      visitPlural: "visits",
+      visitSingular: "appointment",
+      visitPlural: "appointments",
       book: "+ Book",
-      weekRange: (start: string, end: string) => `${start} to ${end}`,
       weekdaysShort: ["Mon", "Tue", "Wed", "Thu", "Fri"],
     },
     contextPanel: {

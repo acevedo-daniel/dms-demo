@@ -13,6 +13,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
+import { AppointmentStatusBadge } from "@/components/appointment-status-badge";
 import { Button } from "@/components/ui/button";
 import {
   StudioDatePicker,
@@ -113,6 +114,11 @@ export function AppointmentForm({
       <div className="space-y-5 overflow-y-auto px-6 py-6">
         {isEditing && appointment && canManageStatus ? (
           <div className="flex flex-wrap items-center gap-2 border-b border-border/80 pb-5">
+            <AppointmentStatusBadge
+              className="mr-1"
+              locale={locale}
+              status={appointment.status}
+            />
             {appointment.status === "SCHEDULED" ? (
               <Button
                 className="h-8 gap-1.5 text-xs font-semibold"
@@ -135,7 +141,7 @@ export function AppointmentForm({
                 type="button"
                 variant="outline"
               >
-                <Check aria-hidden className="size-3.5 text-cyan-600" />
+                <Check aria-hidden className="size-3.5 text-info" />
                 {t.schedule.appointmentForm.markArrived}
               </Button>
             ) : null}
@@ -172,11 +178,7 @@ export function AppointmentForm({
                 <AlertCircle aria-hidden className="size-3 shrink-0" />
                 {t.schedule.appointmentForm.required}
               </span>
-            ) : (
-              <span className="text-xs text-muted-foreground">
-                {t.schedule.appointmentForm.patientHint}
-              </span>
-            )}
+            ) : null}
           </div>
           <Select
             aria-describedby={
@@ -241,11 +243,7 @@ export function AppointmentForm({
                 <AlertCircle aria-hidden className="size-3 shrink-0" />
                 {t.schedule.appointmentForm.required}
               </span>
-            ) : (
-              <span className="text-xs text-muted-foreground">
-                {t.schedule.appointmentForm.treatmentHint}
-              </span>
-            )}
+            ) : null}
           </div>
           <Select
             aria-describedby={
@@ -382,11 +380,7 @@ export function AppointmentForm({
                 <AlertCircle aria-hidden className="size-3 shrink-0" />
                 15–180 min
               </span>
-            ) : (
-              <span className="text-xs font-medium text-muted-foreground tabular-nums">
-                {values.durationMinutes} min
-              </span>
-            )}
+            ) : null}
           </div>
           <Input
             aria-describedby={

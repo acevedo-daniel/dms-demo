@@ -55,7 +55,7 @@ export function ArriveAppointmentButton({
       <UserCheck aria-hidden className="size-3.5 text-info" />
       {pending
         ? t.schedule.arriveButton.updating
-        : t.schedule.arriveButton.arrived}
+        : t.schedule.arriveButton.mark}
     </Button>
   );
 }

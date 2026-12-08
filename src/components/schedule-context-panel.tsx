@@ -152,7 +152,7 @@ function ScheduleContextFrame({
       open={open}
     >
       <DialogContent
-        className="top-0 right-0 left-auto h-dvh w-full max-w-none translate-x-0 translate-y-0 rounded-none border-y-0 border-r-0 border-l border-border/80 bg-card/95 p-0 shadow-dialog backdrop-blur-md md:w-[32rem] md:max-w-none"
+        className="top-0 right-0 left-auto flex h-dvh w-full max-w-none translate-x-0 translate-y-0 flex-col gap-0 rounded-none border-y-0 border-r-0 border-l border-border/80 bg-card p-0 shadow-dialog md:w-[32rem] md:max-w-none"
         onEscapeKeyDown={(event) => {
           if (isDirty) {
             event.preventDefault();

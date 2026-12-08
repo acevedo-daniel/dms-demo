@@ -491,7 +491,6 @@ export const esDictionary: Dictionary = {
   },
   guide: {
     badge: "Guía de la clínica",
-    stepsCount: "4 pasos",
     title: "Explorar DMS",
     description:
       "Un recorrido guiado por las operaciones cotidianas de la clínica.",
@@ -520,7 +519,7 @@ export const esDictionary: Dictionary = {
     huddleChair1: "Sillón 1 · Mañana y Tarde",
     huddleChair2: "Sillón 2 · Mañana y Tarde",
     nextAppointment: {
-      badge: "En curso",
+      badge: "Próximo turno",
       heading: "Próximo turno",
       noneTitle: "Sin turnos inmediatos",
       noneDesc:
@@ -567,23 +566,22 @@ export const esDictionary: Dictionary = {
     header: {
       eyebrow: "Vista operativa diaria",
       practiceTimeLabel: "Hora de clínica",
-      sessionLabel: "Sesión clínica activa",
       newAppointment: "Nuevo turno",
     },
     summary: {
       todayLabel: "Agenda del día",
-      clinicalHours: "09:00 – 16:30 jornada clínica",
+      clinicalHours: "09:00 – 18:00 jornada clínica",
       frontDeskLabel: "Seguimiento de recepción",
       toConfirm: "por confirmar",
       awaitingConfirmation: "A la espera de confirmación",
       allConfirmed: "Todos los turnos confirmados",
       operatoryLabel: "Distribución de sillones",
-      operatoriesActive: "Sillones 1 y 2 operativos",
-      operatoryFlow: "Flujo continuo entre gabinetes",
-      visitCount: (count: number) => (count === 1 ? "Consulta" : "Consultas"),
+      operatoriesActive: "Sillones 1 y 2",
+      operatoryLoad: (first: number, second: number) =>
+        `${first} en el Sillón 1 · ${second} en el Sillón 2`,
+      visitCount: (count: number) => (count === 1 ? "turno" : "turnos"),
     },
     upNext: {
-      immediateCare: "· Atención inmediata",
       operatoryAssigned: (operatory: number) =>
         `Sillón ${operatory} · Asignado`,
     },
@@ -600,7 +598,7 @@ export const esDictionary: Dictionary = {
       clinicalAlerts: "Alertas clínicas",
       morning: "Mañana",
       afternoon: "Tarde",
-      footer: "Dos sillones operativos · coordinar transición entre gabinetes.",
+      footer: "Dos sillones operativos · coordinar el cambio entre sillones.",
       print: "Imprimir",
       time: "Horario",
       patient: "Paciente",
@@ -615,7 +613,7 @@ export const esDictionary: Dictionary = {
       appointments: "Turnos",
       arrived: "En recepción",
       clinicalAlerts: "Alertas clínicas",
-      footer: "Dos sillones operativos · Coordinar transición entre gabinetes.",
+      footer: "Dos sillones operativos · Coordinar el cambio entre sillones.",
       morning: "Mañana",
       afternoon: "Tarde",
       operatory: "Sillón",
@@ -662,7 +660,7 @@ export const esDictionary: Dictionary = {
       `Turno en borrador a las ${time} por ${minutes} minutos`,
     draftLabel: "Turno en borrador",
     draftStatus: (minutes: number) => `Turno en borrador · ${minutes} min`,
-    nowIndicator: "Ahora 08:30",
+    nowIndicator: (time: string) => `Ahora ${time}`,
     todayBadge: "Hoy",
     contextTitleEdit: "Detalles del turno",
     contextTitleCreate: "Crear turno",
@@ -716,10 +714,8 @@ export const esDictionary: Dictionary = {
       complete: "Completar",
       viewRecord: "Ver ficha",
       required: "Obligatorio",
-      patientHint: "Ficha del directorio",
       operatory1: "Sillón 1",
       operatory2: "Sillón 2",
-      treatmentHint: "Protocolo clínico",
       weekdaysOnly: "Solo días hábiles",
       backToSchedule: "Volver a la agenda",
       durationHint: "Selecciona entre 15 y 180 minutos en bloques de 15 min.",
@@ -728,7 +724,7 @@ export const esDictionary: Dictionary = {
     arriveButton: {
       error: "No se pudo actualizar el turno.",
       updating: "Actualizando…",
-      arrived: "En recepción",
+      mark: "Registrar llegada",
       markLabel: (patientName: string) => `Registrar llegada de ${patientName}`,
       arrivedNotice: (patientName: string) =>
         `${patientName} registrado en recepción.`,
@@ -754,7 +750,6 @@ export const esDictionary: Dictionary = {
       visitSingular: "turno",
       visitPlural: "turnos",
       book: "+ Agendar",
-      weekRange: (start: string, end: string) => `${start} al ${end}`,
       weekdaysShort: ["Lun", "Mar", "Mié", "Jue", "Vie"],
     },
     contextPanel: {

@@ -400,7 +400,6 @@ export interface Dictionary {
   };
   guide: {
     badge: string;
-    stepsCount: string;
     title: string;
     description: string;
     dismissAria: string;
@@ -470,7 +469,6 @@ export interface Dictionary {
     header: {
       eyebrow: string;
       practiceTimeLabel: string;
-      sessionLabel: string;
       newAppointment: string;
     };
     summary: {
@@ -482,11 +480,10 @@ export interface Dictionary {
       allConfirmed: string;
       operatoryLabel: string;
       operatoriesActive: string;
-      operatoryFlow: string;
+      operatoryLoad: (first: number, second: number) => string;
       visitCount: (count: number) => string;
     };
     upNext: {
-      immediateCare: string;
       operatoryAssigned: (operatory: number) => string;
     };
     notes: {
@@ -563,7 +560,7 @@ export interface Dictionary {
     draftAria: (time: string, minutes: number) => string;
     draftLabel: string;
     draftStatus: (minutes: number) => string;
-    nowIndicator: string;
+    nowIndicator: (time: string) => string;
     todayBadge: string;
     contextTitleEdit: string;
     contextTitleCreate: string;
@@ -612,10 +609,8 @@ export interface Dictionary {
       complete: string;
       viewRecord: string;
       required: string;
-      patientHint: string;
       operatory1: string;
       operatory2: string;
-      treatmentHint: string;
       weekdaysOnly: string;
       backToSchedule: string;
       durationHint: string;
@@ -624,7 +619,7 @@ export interface Dictionary {
     arriveButton: {
       error: string;
       updating: string;
-      arrived: string;
+      mark: string;
       markLabel: (patientName: string) => string;
       arrivedNotice: (patientName: string) => string;
     };
@@ -648,7 +643,6 @@ export interface Dictionary {
       visitSingular: string;
       visitPlural: string;
       book: string;
-      weekRange: (start: string, end: string) => string;
       weekdaysShort: string[];
     };
     contextPanel: {
