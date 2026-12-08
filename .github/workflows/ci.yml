@@ -2,21 +2,71 @@ name: CI
 
 on:
   pull_request:
-  push:
     branches:
       - main
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
 
-concurrency:
-  group: ci-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+env:
+  BETTER_AUTH_SECRET: dms-e2e-test-secret-with-at-least-32-characters
+  BETTER_AUTH_URL: http://localhost:3100
+  DATABASE_URL: postgresql://dms_test:dms_test@localhost:5432/dms_test
+  DEMO_AUTH_EMAIL: demo-admin@dms.invalid
+  DEMO_AUTH_PASSWORD: dms-e2e-test-password
+  NEXT_PUBLIC_APP_URL: http://localhost:3100
+  PLAYWRIGHT_BASE_URL: http://localhost:3100
+  TEST_DATABASE_URL: postgresql://dms_test:dms_test@localhost:5432/dms_test
 
 jobs:
   quality:
+    name: Quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Check unfilled template placeholders
+        run: |
+          status=0
+          git grep -nE '<(FILL|OPTIONAL)[:>]|^(# )?TEMPLATE |^status: template$' -- . ':!.agents/' ':!.claude/' ':!*.template.*' || status=$?
+          if [ "$status" -ne 1 ]; then echo "::error::Unfilled template placeholders or template headers found"; exit 1; fi
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies (locked)
+        run: pnpm install --frozen-lockfile
+
+      - name: Verify code formatting
+        run: pnpm format:check
+
+      - name: Run linter
+        run: pnpm lint
+
+      - name: Run static type check
+        run: pnpm typecheck
+
+  tests:
+    name: Tests
     runs-on: ubuntu-latest
     timeout-minutes: 15
+
     services:
       postgres:
         image: postgres:18-alpine
@@ -31,35 +81,138 @@ jobs:
           --health-retries 10
         ports:
           - 5432:5432
-    env:
-      BETTER_AUTH_SECRET: dms-e2e-test-secret-with-at-least-32-characters
-      BETTER_AUTH_URL: http://localhost:3100
-      DATABASE_URL: postgresql://dms_test:dms_test@localhost:5432/dms_test
-      DEMO_AUTH_EMAIL: demo-admin@dms.invalid
-      DEMO_AUTH_PASSWORD: dms-e2e-test-password
-      NEXT_PUBLIC_APP_URL: http://localhost:3100
-      PLAYWRIGHT_BASE_URL: http://localhost:3100
-      TEST_DATABASE_URL: postgresql://dms_test:dms_test@localhost:5432/dms_test
 
     steps:
-      - uses: actions/checkout@v6
-
-      - uses: pnpm/action-setup@v4
+      - name: Check out repository
+        uses: actions/checkout@v7
         with:
-          version: 12.3.4
+          persist-credentials: false
 
-      - uses: actions/setup-node@v7
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version-file: .nvmrc
           cache: pnpm
 
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm format:check
-      - run: pnpm lint
-      - run: pnpm typecheck
-      - run: pnpm test
-      - run: pnpm db:migrate:integration
-      - run: pnpm test:integration
-      - run: pnpm exec playwright install --with-deps chromium
-      - run: pnpm test:e2e
-      - run: pnpm build
+      - name: Install dependencies (locked)
+        run: pnpm install --frozen-lockfile
+
+      - name: Run unit tests
+        run: pnpm test
+
+      - name: Run integration tests
+        run: pnpm test:integration
+
+  e2e:
+    name: E2E
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_DB: dms_test
+          POSTGRES_USER: dms_test
+          POSTGRES_PASSWORD: dms_test
+        options: >-
+          --health-cmd "pg_isready -U dms_test -d dms_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+        ports:
+          - 5432:5432
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies (locked)
+        run: pnpm install --frozen-lockfile
+
+      - name: Install browser binaries
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Run E2E test suite
+        run: pnpm test:e2e
+
+      - name: Report flaky E2E tests
+        if: ${{ !cancelled() }}
+        run: |
+          report=playwright-report/results.json
+          [ -f "$report" ] || exit 0
+          jq -r '.. | objects | select(has("specs")) | .specs[] | select(any(.tests[]; .status == "flaky")) | "\(.file):\(.line) \(.title)"' "$report" \
+            | sort -u | while read -r entry; do
+                echo "::warning title=Flaky E2E test::$entry"
+                echo "- $entry" >> "$GITHUB_STEP_SUMMARY"
+              done
+
+      - name: Upload test artifacts
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: e2e-artifacts
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
+
+  production:
+    name: Production
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies (locked)
+        run: pnpm install --frozen-lockfile
+
+      - name: Verify production build
+        run: pnpm build
+
+  ci-gate:
+    name: CI Gate
+    if: always()
+    needs:
+      - quality
+      - tests
+      - e2e
+      - production
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Verify required upstream jobs
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          for result in $RESULTS; do
+            if [ "$result" != "success" ]; then echo "::error::A required job finished with: $result"; exit 1; fi
+          done
