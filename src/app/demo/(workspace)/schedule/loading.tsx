@@ -15,7 +15,7 @@ export default async function ScheduleLoading() {
         <div className="mt-3 h-4 w-56 rounded bg-secondary/60" />
       </div>
 
-      <div className="mt-8 hidden overflow-hidden rounded-[var(--radius-lg)] border border-border/80 bg-card/30 md:block">
+      <div className="mt-8 hidden overflow-hidden rounded-lg border border-border/80 bg-card/30 md:block">
         <div className="grid grid-cols-[4.5rem_repeat(5,1fr)] border-b border-border/80 p-4">
           <div className="h-4 w-8 rounded bg-secondary/80" />
           {[0, 1, 2, 3, 4].map((i) => (
@@ -31,10 +31,10 @@ export default async function ScheduleLoading() {
           {[0, 1, 2, 3, 4].map((col) => (
             <div className="space-y-4 p-2" key={col}>
               {col % 2 === 0 ? (
-                <div className="h-16 rounded-[var(--radius-md)] bg-secondary/50" />
+                <div className="h-16 rounded-md bg-secondary/50" />
               ) : null}
               {col === 1 ? (
-                <div className="mt-20 h-24 rounded-[var(--radius-md)] bg-secondary/50" />
+                <div className="mt-20 h-24 rounded-md bg-secondary/50" />
               ) : null}
             </div>
           ))}
@@ -42,12 +42,9 @@ export default async function ScheduleLoading() {
       </div>
 
       <div className="mt-8 space-y-2 border-y border-border/80 py-4 md:hidden">
-        <div className="h-12 rounded-[var(--radius-lg)] bg-secondary/60" />
+        <div className="h-12 rounded-lg bg-secondary/60" />
         {[0, 1, 2, 3].map((item) => (
-          <div
-            className="h-16 rounded-[var(--radius-md)] bg-secondary/40"
-            key={item}
-          />
+          <div className="h-16 rounded-md bg-secondary/40" key={item} />
         ))}
       </div>
     </main>

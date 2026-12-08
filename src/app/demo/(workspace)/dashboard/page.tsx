@@ -77,7 +77,7 @@ export default async function DashboardPage() {
       <main className="mx-auto flex min-h-[calc(100vh-4rem)] w-full max-w-7xl items-center px-4 py-8 sm:px-6 lg:px-8">
         <section
           aria-labelledby="dashboard-error-title"
-          className="max-w-lg rounded-[var(--radius-xl)] border border-border/80 bg-card/60 p-8 sm:p-10 shadow-xs backdrop-blur-xs"
+          className="max-w-lg rounded-xl border border-border/80 bg-card/60 p-8 sm:p-10 shadow-xs backdrop-blur-xs"
         >
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
             <span className="font-medium text-foreground">{t.nav.today}</span>
@@ -85,7 +85,7 @@ export default async function DashboardPage() {
             <span>Atelier Dental</span>
           </div>
           <h1
-            className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-foreground"
+            className="mt-3 text-3xl font-semibold tracking-title text-foreground"
             id="dashboard-error-title"
           >
             {t.dashboard.loadError.title}
@@ -127,7 +127,7 @@ export default async function DashboardPage() {
             <span className="text-muted-foreground/40">·</span>
             <span className="font-medium text-foreground">Atelier Dental</span>
           </div>
-          <h1 className="mt-3 text-3xl font-semibold tracking-[-0.035em] sm:text-4xl text-foreground">
+          <h1 className="mt-3 text-3xl font-semibold tracking-title sm:text-4xl text-foreground">
             {t.nav.today}
           </h1>
           <p className="mt-2 text-sm text-muted-foreground flex flex-wrap items-center gap-x-2.5 gap-y-1">
@@ -172,9 +172,9 @@ export default async function DashboardPage() {
       </header>
 
       {/* Clinical Daily Practice Ledger Strip */}
-      <div className="mt-6 grid grid-cols-1 divide-y divide-border/60 rounded-[var(--radius-lg)] border border-border/80 bg-card/40 shadow-xs sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+      <div className="mt-6 grid grid-cols-1 divide-y divide-border/60 rounded-lg border border-border/80 bg-card/40 shadow-xs sm:grid-cols-3 sm:divide-x sm:divide-y-0">
         <div className="p-4 sm:p-5">
-          <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
             {t.dashboard.summary.todayLabel}
           </p>
           <p className="mt-1 font-display text-xl font-semibold tracking-tight text-foreground">
@@ -193,7 +193,7 @@ export default async function DashboardPage() {
             ) : (
               <span className="size-1.5 rounded-full bg-muted-foreground/60" />
             )}
-            <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               {t.dashboard.summary.frontDeskLabel}
             </p>
           </div>
@@ -208,7 +208,7 @@ export default async function DashboardPage() {
         </div>
 
         <div className="p-4 sm:p-5">
-          <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
             {t.dashboard.summary.operatoryLabel}
           </p>
           <p className="mt-1 font-display text-xl font-semibold tracking-tight text-foreground">
@@ -223,10 +223,10 @@ export default async function DashboardPage() {
       {/* Up Next Patient Focus Module */}
       <section aria-labelledby="up-next-title" className="pt-8">
         {dashboard.upNext ? (
-          <div className="relative overflow-hidden rounded-[var(--radius-xl)] border border-border/80 bg-card/40 p-6 sm:p-7 shadow-xs ring-1 ring-black/[0.03] sm:flex sm:items-center sm:justify-between sm:gap-6">
+          <div className="relative overflow-hidden rounded-xl border border-border/80 bg-card/40 p-6 sm:p-7 shadow-xs ring-1 ring-foreground/5 sm:flex sm:items-center sm:justify-between sm:gap-6">
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                   {t.dashboard.nextAppointment.badge}
                 </span>
                 <span className="inline-flex size-1.5 rounded-full bg-accent" />
@@ -242,7 +242,7 @@ export default async function DashboardPage() {
                   {formatDemoTime(dashboard.upNext.startsAt, locale)}
                 </time>
                 <div className="flex items-center gap-2.5">
-                  <span className="flex size-7 items-center justify-center rounded-full border border-border bg-secondary text-[11px] font-semibold text-foreground/80">
+                  <span className="flex size-7 items-center justify-center rounded-full border border-border bg-secondary text-xs font-semibold text-foreground/80">
                     {getPatientInitials(dashboard.upNext.patientName)}
                   </span>
                   <h2
@@ -313,7 +313,7 @@ export default async function DashboardPage() {
             </div>
           </div>
         ) : (
-          <div className="rounded-[var(--radius-xl)] border border-border/80 bg-card/40 p-8 text-center sm:text-left shadow-xs">
+          <div className="rounded-xl border border-border/80 bg-card/40 p-8 text-center sm:text-left shadow-xs">
             <h2
               className="text-base font-semibold text-foreground"
               id="up-next-title"
@@ -360,7 +360,7 @@ export default async function DashboardPage() {
                 );
                 return (
                   <li
-                    className="-mx-3 grid gap-3 rounded-[var(--radius-lg)] px-3 py-4 transition-all duration-150 hover:bg-secondary/40 sm:grid-cols-[5.5rem_minmax(0,1fr)_auto] sm:items-center"
+                    className="-mx-3 grid gap-3 rounded-lg px-3 py-4 transition-all duration-150 hover:bg-secondary/40 sm:grid-cols-[5.5rem_minmax(0,1fr)_auto] sm:items-center"
                     key={appointment.id}
                   >
                     <time
@@ -371,7 +371,7 @@ export default async function DashboardPage() {
                     </time>
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <span className="flex size-6 shrink-0 items-center justify-center rounded-full border border-border/80 bg-secondary/80 text-[10px] font-semibold text-foreground/80">
+                        <span className="flex size-6 shrink-0 items-center justify-center rounded-full border border-border/80 bg-secondary/80 text-xs font-semibold text-foreground/80">
                           {getPatientInitials(appointment.patientName)}
                         </span>
                         <Link
@@ -421,7 +421,7 @@ export default async function DashboardPage() {
               })}
             </ol>
           ) : (
-            <div className="mt-6 rounded-[var(--radius-lg)] border border-border/70 bg-card/30 py-12 text-center">
+            <div className="mt-6 rounded-lg border border-border/70 bg-card/30 py-12 text-center">
               <Clock3
                 aria-hidden
                 className="mx-auto size-5 text-muted-foreground"
@@ -446,7 +446,7 @@ export default async function DashboardPage() {
         {dashboard.needsAttention.length ? (
           <section
             aria-labelledby="attention-title"
-            className="rounded-[var(--radius-xl)] border border-border/80 bg-card/40 p-5 sm:p-6 xl:self-start shadow-xs"
+            className="rounded-xl border border-border/80 bg-card/40 p-5 sm:p-6 xl:self-start shadow-xs"
           >
             <div className="flex items-center justify-between gap-2 border-b border-border/60 pb-3">
               <div>
@@ -478,7 +478,7 @@ export default async function DashboardPage() {
                 );
                 return (
                   <li
-                    className="-mx-2 rounded-[var(--radius-md)] p-3 transition-colors hover:bg-secondary/40"
+                    className="-mx-2 rounded-md p-3 transition-colors hover:bg-secondary/40"
                     key={appointment.id}
                   >
                     <div className="flex items-baseline justify-between gap-2">
@@ -565,7 +565,7 @@ export default async function DashboardPage() {
                 : null;
               return (
                 <div
-                  className="group flex flex-col justify-between rounded-[var(--radius-xl)] border border-border/80 bg-card/40 p-5 shadow-xs transition-all hover:border-foreground/20 hover:bg-card hover:shadow-sm"
+                  className="group flex flex-col justify-between rounded-xl border border-border/80 bg-card/40 p-5 shadow-xs transition-all hover:border-foreground/20 hover:bg-card hover:shadow-sm"
                   key={note.id}
                 >
                   <div>
@@ -583,7 +583,7 @@ export default async function DashboardPage() {
                       </div>
                       {noteTreatment ? (
                         <Link
-                          className="inline-flex max-w-[120px] items-center rounded-full border border-border/70 bg-secondary/60 px-2 py-0.5 text-[10px] font-medium text-foreground/80 truncate transition-colors hover:border-foreground/30 hover:text-foreground"
+                          className="inline-flex max-w-40 items-center rounded-full border border-border/70 bg-secondary/60 px-2 py-0.5 text-xs font-medium text-foreground/80 truncate transition-colors hover:border-foreground/30 hover:text-foreground"
                           href={`/demo/treatments?treatment=${note.treatmentId}`}
                         >
                           <span className="truncate">{noteTreatment.name}</span>
@@ -594,7 +594,7 @@ export default async function DashboardPage() {
                       {getLocalizedPatientNote(note.id, note.body, locale)}
                     </p>
                   </div>
-                  <div className="mt-5 flex items-center justify-between border-t border-border/50 pt-3 text-[11px] text-muted-foreground">
+                  <div className="mt-5 flex items-center justify-between border-t border-border/50 pt-3 text-xs text-muted-foreground">
                     <span className="flex items-center gap-1">
                       <Clock
                         aria-hidden
@@ -611,7 +611,7 @@ export default async function DashboardPage() {
             })}
           </div>
         ) : (
-          <div className="mt-6 rounded-[var(--radius-lg)] border border-border/70 bg-card/30 py-12 text-center">
+          <div className="mt-6 rounded-lg border border-border/70 bg-card/30 py-12 text-center">
             <FileText
               aria-hidden
               className="mx-auto size-5 text-muted-foreground"

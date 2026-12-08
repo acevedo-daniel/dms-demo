@@ -48,13 +48,6 @@
   --font-mono:
     var(--font-geist-mono), "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
 
-  /* Geometry */
-  --radius-sm: 0.5rem;
-  --radius-md: 0.875rem;
-  --radius-lg: 1.25rem;
-  --radius-xl: 1.75rem;
-  --radius-pill: 9999px;
-
   /* Controls */
   --control-sm: 2.25rem;
   --control-md: 2.75rem;
@@ -79,6 +72,7 @@
   --shadow-hover: 0 4px 12px -2px rgb(23 23 21 / 0.08);
   --shadow-raised: 0 12px 30px rgb(23 23 21 / 0.08);
   --shadow-dialog: 0 20px 56px rgb(23 23 21 / 0.14);
+  --shadow-showcase: 0 32px 80px -16px rgb(23 23 21 / 0.14);
 
   /* Focus */
   --focus-ring-width: 0.1875rem;
@@ -159,6 +153,7 @@
   --shadow-hover: 0 4px 14px -2px rgb(0 0 0 / 0.5);
   --shadow-raised: 0 12px 32px rgb(0 0 0 / 0.6);
   --shadow-dialog: 0 20px 56px rgb(0 0 0 / 0.7);
+  --shadow-showcase: 0 32px 80px -16px rgb(0 0 0 / 0.6);
 
   --focus-ring-color: rgb(69 148 135 / 0.28);
 
@@ -174,6 +169,19 @@
   --muted-foreground: var(--foreground-secondary);
   --input: var(--border-strong);
   --ring: var(--accent);
+}
+
+@theme {
+  /* Geometry */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.75rem;
+
+  /* Display typography */
+  --tracking-display: -0.045em;
+  --tracking-title: -0.035em;
+  --leading-display: 1.05;
 }
 
 @theme inline {
@@ -220,6 +228,7 @@
   --shadow-hover: var(--shadow-hover);
   --shadow-raised: var(--shadow-raised);
   --shadow-dialog: var(--shadow-dialog);
+  --shadow-showcase: var(--shadow-showcase);
 
   /* Semantic aliases consumed by Tailwind primitives */
   --color-background: var(--background);

@@ -209,9 +209,9 @@ export function StudioDatePicker({
           aria-describedby={ariaDescribedBy}
           aria-invalid={ariaInvalid}
           className={cn(
-            "dms-field flex h-[var(--control-md)] w-full rounded-[var(--radius-sm)] border border-border bg-card px-3 pr-10 font-mono text-sm tracking-wide text-foreground shadow-xs outline-none transition-all placeholder:text-muted-foreground focus:border-accent focus:ring-1 focus:ring-accent disabled:cursor-not-allowed disabled:opacity-50",
+            "dms-field flex h-[var(--control-md)] w-full rounded-sm border border-border bg-card px-3 pr-10 font-mono text-sm tracking-wide text-foreground shadow-xs outline-none transition-all placeholder:text-muted-foreground focus:border-accent focus:ring-1 focus:ring-accent disabled:cursor-not-allowed disabled:opacity-50",
             ariaInvalid &&
-              "border-destructive/80 ring-2 ring-destructive/15 bg-destructive/[0.02] focus:border-destructive focus:ring-destructive/25",
+              "border-destructive/80 ring-2 ring-destructive/15 bg-destructive/5 focus:border-destructive focus:ring-destructive/25",
             className,
           )}
           disabled={disabled}
@@ -237,7 +237,7 @@ export function StudioDatePicker({
 
       {isOpen && (
         <div
-          className="absolute top-full left-0 z-50 mt-1.5 w-72 rounded-[var(--radius-lg)] border border-border/90 bg-popover/98 p-3.5 shadow-raised backdrop-blur-md animate-in fade-in-0 zoom-in-95 duration-150"
+          className="absolute top-full left-0 z-50 mt-1.5 w-72 rounded-lg border border-border/90 bg-popover/98 p-3.5 shadow-raised backdrop-blur-md animate-in fade-in-0 zoom-in-95 duration-150"
           role="dialog"
         >
           {/* Calendar Header */}
@@ -270,7 +270,7 @@ export function StudioDatePicker({
             {weekdayShort.map((day, idx) => (
               <span
                 className={cn(
-                  "py-1 text-[11px] font-medium",
+                  "py-1 text-xs font-medium",
                   idx >= 5
                     ? "text-muted-foreground/40"
                     : "text-muted-foreground",
@@ -420,9 +420,9 @@ export function StudioTimePicker({
           aria-describedby={ariaDescribedBy}
           aria-invalid={ariaInvalid}
           className={cn(
-            "dms-field flex h-[var(--control-md)] w-full rounded-[var(--radius-sm)] border border-border bg-card px-3 pr-10 font-mono text-sm tracking-wide text-foreground shadow-xs outline-none transition-all placeholder:text-muted-foreground focus:border-accent focus:ring-1 focus:ring-accent disabled:cursor-not-allowed disabled:opacity-50",
+            "dms-field flex h-[var(--control-md)] w-full rounded-sm border border-border bg-card px-3 pr-10 font-mono text-sm tracking-wide text-foreground shadow-xs outline-none transition-all placeholder:text-muted-foreground focus:border-accent focus:ring-1 focus:ring-accent disabled:cursor-not-allowed disabled:opacity-50",
             ariaInvalid &&
-              "border-destructive/80 ring-2 ring-destructive/15 bg-destructive/[0.02] focus:border-destructive focus:ring-destructive/25",
+              "border-destructive/80 ring-2 ring-destructive/15 bg-destructive/5 focus:border-destructive focus:ring-destructive/25",
             className,
           )}
           disabled={disabled}
@@ -448,7 +448,7 @@ export function StudioTimePicker({
 
       {isOpen && (
         <div
-          className="absolute top-full right-0 z-50 mt-1.5 w-72 rounded-[var(--radius-lg)] border border-border/90 bg-popover/98 p-3.5 shadow-raised backdrop-blur-md animate-in fade-in-0 zoom-in-95 duration-150 sm:left-0 sm:right-auto"
+          className="absolute top-full right-0 z-50 mt-1.5 w-72 rounded-lg border border-border/90 bg-popover/98 p-3.5 shadow-raised backdrop-blur-md animate-in fade-in-0 zoom-in-95 duration-150 sm:left-0 sm:right-auto"
           role="dialog"
         >
           <div className="flex items-center justify-between pb-2 border-b border-border/60">
@@ -469,7 +469,7 @@ export function StudioTimePicker({
               {MORNING_SLOTS.map((slot) => (
                 <button
                   className={cn(
-                    "dms-pressable rounded-[var(--radius-sm)] border py-1.5 font-mono text-xs tabular-nums transition-all",
+                    "dms-pressable rounded-sm border py-1.5 font-mono text-xs tabular-nums transition-all",
                     value === slot
                       ? "border-primary bg-primary font-semibold text-primary-foreground shadow-xs"
                       : "border-border/70 bg-secondary/40 text-foreground hover:border-primary/40 hover:bg-primary/10",
@@ -493,7 +493,7 @@ export function StudioTimePicker({
               {AFTERNOON_SLOTS.map((slot) => (
                 <button
                   className={cn(
-                    "dms-pressable rounded-[var(--radius-sm)] border py-1.5 font-mono text-xs tabular-nums transition-all",
+                    "dms-pressable rounded-sm border py-1.5 font-mono text-xs tabular-nums transition-all",
                     value === slot
                       ? "border-primary bg-primary font-semibold text-primary-foreground shadow-xs"
                       : "border-border/70 bg-secondary/40 text-foreground hover:border-primary/40 hover:bg-primary/10",

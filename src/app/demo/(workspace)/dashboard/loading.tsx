@@ -31,7 +31,7 @@ export default async function DashboardLoading() {
       </div>
 
       <section className="pt-8">
-        <div className="animate-pulse rounded-[var(--radius-lg)] border border-border/70 border-l-4 border-l-primary/30 bg-card/40 p-6 sm:p-7">
+        <div className="animate-pulse rounded-lg border border-border/70 border-l-4 border-l-primary/30 bg-card/40 p-6 sm:p-7">
           <div className="h-3 w-20 rounded bg-secondary/80" />
           <div className="mt-4 flex items-center gap-3">
             <div className="h-7 w-20 rounded bg-secondary/80" />
@@ -55,7 +55,7 @@ export default async function DashboardLoading() {
           </div>
         </section>
 
-        <section className="rounded-[var(--radius-lg)] border border-border/80 bg-card/40 p-5 sm:p-6">
+        <section className="rounded-lg border border-border/80 bg-card/40 p-5 sm:p-6">
           <div className="border-b border-border/60 pb-3">
             <div className="h-3 w-24 rounded bg-secondary/80" />
             <div className="mt-2 h-5 w-28 rounded bg-secondary/80" />
@@ -79,9 +79,9 @@ export default async function DashboardLoading() {
           <div className="h-7 w-20 rounded bg-secondary/70" />
         </div>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <div className="h-32 rounded-[var(--radius-md)] border border-border/60 bg-card/40 p-4" />
-          <div className="h-32 rounded-[var(--radius-md)] border border-border/60 bg-card/40 p-4" />
-          <div className="h-32 rounded-[var(--radius-md)] border border-border/60 bg-card/40 p-4" />
+          <div className="h-32 rounded-md border border-border/60 bg-card/40 p-4" />
+          <div className="h-32 rounded-md border border-border/60 bg-card/40 p-4" />
+          <div className="h-32 rounded-md border border-border/60 bg-card/40 p-4" />
         </div>
       </section>
     </main>

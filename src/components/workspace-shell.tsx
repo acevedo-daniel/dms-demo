@@ -78,7 +78,7 @@ function WorkspaceNavigation({
           "dms-pressable relative inline-flex items-center gap-2 text-sm",
           variant === "desktop"
             ? "h-full px-3 font-medium text-muted-foreground hover:translate-y-0 hover:text-foreground active:scale-100"
-            : "min-h-[var(--touch-target-min)] w-full rounded-[var(--radius-sm)] px-3 font-medium text-muted-foreground hover:bg-secondary hover:text-foreground",
+            : "min-h-[var(--touch-target-min)] w-full rounded-sm px-3 font-medium text-muted-foreground hover:bg-secondary hover:text-foreground",
           active &&
             (variant === "desktop"
               ? "font-semibold text-foreground after:absolute after:right-3 after:bottom-0 after:left-3 after:h-0.5 after:bg-accent"
@@ -158,7 +158,7 @@ export function WorkspaceShell({
               <Menu aria-hidden className="size-5" />
             </Button>
             <Link
-              className="dms-pressable flex shrink-0 items-center gap-2 rounded-[var(--radius-sm)] lg:gap-3"
+              className="dms-pressable flex shrink-0 items-center gap-2 rounded-sm lg:gap-3"
               href="/demo/dashboard"
             >
               <DmsLogo className="size-8 lg:size-9" />

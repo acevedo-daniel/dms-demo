@@ -14,7 +14,7 @@ The visual direction, design tokens, and voice that DMS ships. Each rule below c
 - Density: Standard workspace (D2) with a 15px body; the schedule board is operational (D3).
 - Must feel: calm (warm near-neutral surfaces, one deep teal accent); precise (tabular times, exact durations, hairline borders); trustworthy (every status carries a text label, and medical alerts are stated in words).
 - Must not feel: loud (no saturated fills outside status tones and the primary action); cluttered (one primary action per header); cold or hospital-like (no pure grays, no pure black canvas).
-- Signature move: an editorial page header. An accent eyebrow (`text-xs font-semibold uppercase tracking-wider text-accent`), a `·` separator, and the practice name sit above an `h1` set in the display face at `text-3xl font-semibold tracking-[-0.035em] sm:text-4xl`. A hairline (`border-b border-border/80 pb-8`) closes the header. It opens the dashboard, schedule, patients, treatments, and notes views.
+- Signature move: an editorial page header. An accent eyebrow (`text-xs font-semibold uppercase tracking-wider text-accent`), a `·` separator, and the practice name sit above an `h1` set in the display face at `text-3xl font-semibold tracking-title sm:text-4xl`. A hairline (`border-b border-border/80 pb-8`) closes the header. It opens the dashboard, schedule, patients, treatments, and notes views.
 - Color schemes: Light and dark; follows the system preference until the user picks one with the workspace toggle, stored in `dms-theme`.
 
 ## Voice
@@ -29,13 +29,13 @@ Language selects copy; locale formats dates, numbers, and currency; register set
 
 ## Visual rules
 
-- Typography roles: Plus Jakarta Sans (`--font-display`) sets every `h1`–`h6`, with a base tracking of `-0.022em`. Inter (`--font-sans`) sets the body at 15px with a 1.5 line height and `-0.011em` tracking. Geist Mono (`font-mono`) sets codes, identifiers, and environment chips. Tables, `.tabular-nums`, and `[data-slot="time"]` use tabular figures. The scale is in the type table below.
+- Typography roles: Plus Jakarta Sans (`--font-display`) sets every `h1`–`h6`, with a base tracking of `-0.022em`. Inter (`--font-sans`) sets the body at 15px with a 1.5 line height and `-0.011em` tracking. Geist Mono (`font-mono`) sets codes, identifiers, and environment chips. Tables, `.tabular-nums`, and `[data-slot="time"]` use tabular figures. No text is set below 12px (`text-xs`), and display tracking and leading come from the `tracking-display`, `tracking-title`, and `leading-display` tokens. The scale is in the type table below.
 - Accent usage: `accent` (deep teal) marks eyebrows, the active navigation underline, focus (`--ring` and `--focus-ring-color`), text selection (`accent-soft` / `accent-soft-foreground`), and confirmed status: the status dot `bg-accent` and the schedule block rule `border-l-accent`. Primary actions use `primary` (near-black in light, near-white in dark), not the accent. Status tones stay on statuses: `info` for arrived, `foreground/30` for scheduled, and `destructive` for cancellations and errors.
-- Shape character: controls, inputs, and buttons use `rounded-[var(--radius-sm)]` (0.5rem). Inner panels, inline error alerts, schedule appointment blocks, search fields, command menu items, and select menus use `rounded-[var(--radius-md)]` (0.875rem). Cards, the schedule grid, and dialogs use `rounded-[var(--radius-lg)]` (1.25rem). Page-level modules, alert dialogs, and marketing figures use `rounded-[var(--radius-xl)]` (1.75rem). `rounded-full` is reserved for status badges, chips, segmented controls, avatars, and dots.
-- Depth: static surfaces have a border and `shadow-xs`, or no shadow. Buttons with a raised look use `.dms-raised-action`: `shadow-xs` at rest and `shadow-hover` on hover. Inputs use `.dms-field` (`shadow-xs`). Floating cards and the integrated schedule panel use `shadow-raised`. `Dialog` and the schedule sheet use `shadow-dialog`. The two marketing figures use a literal `shadow-[0_32px_80px_-16px_…]`.
+- Shape character: controls, inputs, buttons, and loading placeholders use `rounded-sm` (`--radius-sm`, 0.5rem). Inner panels, inline error alerts, schedule appointment blocks, search fields, command menu items, and select menus use `rounded-md` (`--radius-md`, 0.875rem). Cards, the schedule grid, and dialogs use `rounded-lg` (`--radius-lg`, 1.25rem). Page-level modules, alert dialogs, and marketing figures use `rounded-xl` (`--radius-xl`, 1.75rem). The radius tokens live in the `@theme` block, so Tailwind's `rounded-sm|md|lg|xl` resolve to them. `rounded-full` is reserved for status badges, chips, segmented controls, avatars, and dots.
+- Depth: static surfaces have a border and `shadow-xs`, or no shadow. Buttons with a raised look use `.dms-raised-action`: `shadow-xs` at rest and `shadow-hover` on hover. Inputs use `.dms-field` (`shadow-xs`). Floating cards and the integrated schedule panel use `shadow-raised`. `Dialog` and the schedule sheet use `shadow-dialog`. The two marketing figures use `shadow-showcase`.
 - Motion character: `--motion-fast` (120ms) for hover and press, `--motion-base` (180ms) for overlays, `--motion-slow` (240ms) for panels. Easing is `--ease-standard` for state changes and `--ease-emphasized` for overlay entry. `.dms-pressable` lifts by `translateY(-1px)` on hover and presses to `scale(0.98)`. Dialogs fade and zoom from `0.98`. Under `prefers-reduced-motion: reduce`, animation and transition durations fall to 0.01ms.
 - Icon family and stroke: `lucide-react` at its default 2px stroke. Buttons render icons at `size-4`, inline metadata at `size-3.5`, and badges at `size-3`. Icons next to a text label are `aria-hidden`.
-- Imagery: only the public pages carry images. Each is a real capture of the demo workspace inside a framed `figure` with a caption strip: `docs/screenshots/schedule.webp` at `aspect-[16/10]` on `/` and `docs/screenshots/today.webp` at `aspect-[4/3]` on `/demo/access`. Both use `rounded-[var(--radius-lg)]`, `object-cover`, and `object-left-top`. The workspace has no imagery: patients appear as initials avatars.
+- Imagery: only the public pages carry images. Each is a real capture of the demo workspace inside a framed `figure` with a caption strip: `docs/screenshots/schedule.webp` at `aspect-[16/10]` on `/` and `docs/screenshots/today.webp` at `aspect-[4/3]` on `/demo/access`. Both use `rounded-lg`, `object-cover`, and `object-left-top`. The workspace has no imagery: patients appear as initials avatars.
 
 ## Token registry
 
@@ -91,13 +91,6 @@ Change this registry and that file in the same commit. When they disagree, this 
   --font-mono:
     var(--font-geist-mono), "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
 
-  /* Geometry */
-  --radius-sm: 0.5rem;
-  --radius-md: 0.875rem;
-  --radius-lg: 1.25rem;
-  --radius-xl: 1.75rem;
-  --radius-pill: 9999px;
-
   /* Controls */
   --control-sm: 2.25rem;
   --control-md: 2.75rem;
@@ -122,6 +115,7 @@ Change this registry and that file in the same commit. When they disagree, this 
   --shadow-hover: 0 4px 12px -2px rgb(23 23 21 / 0.08);
   --shadow-raised: 0 12px 30px rgb(23 23 21 / 0.08);
   --shadow-dialog: 0 20px 56px rgb(23 23 21 / 0.14);
+  --shadow-showcase: 0 32px 80px -16px rgb(23 23 21 / 0.14);
 
   /* Focus */
   --focus-ring-width: 0.1875rem;
@@ -204,6 +198,7 @@ Change this registry and that file in the same commit. When they disagree, this 
   --shadow-hover: 0 4px 14px -2px rgb(0 0 0 / 0.5);
   --shadow-raised: 0 12px 32px rgb(0 0 0 / 0.6);
   --shadow-dialog: 0 20px 56px rgb(0 0 0 / 0.7);
+  --shadow-showcase: 0 32px 80px -16px rgb(0 0 0 / 0.6);
 
   --focus-ring-color: rgb(69 148 135 / 0.28);
 
@@ -222,20 +217,34 @@ Change this registry and that file in the same commit. When they disagree, this 
 }
 ```
 
-| Role                    | Size / line height                                     | Weight | Tracking | Class                                                                                  |
-| ----------------------- | ------------------------------------------------------ | ------ | -------- | -------------------------------------------------------------------------------------- |
-| Hero display (`/`)      | 48px / 1, 60px / 1.05 from `sm`, 72px / 1.05 from `lg` | 600    | -0.055em | `text-5xl font-semibold tracking-[-0.055em] sm:text-6xl sm:leading-[1.05] lg:text-7xl` |
-| Access display          | 36px / 1.11, 48px / 1.05 from `sm`                     | 600    | -0.045em | `text-4xl font-semibold tracking-[-0.045em] sm:text-5xl sm:leading-[1.05]`             |
-| Marketing section title | 30px / 1.2, 36px / 1.11 from `sm`, 48px / 1 from `lg`  | 600    | -0.04em  | `text-3xl font-semibold tracking-[-0.04em] sm:text-4xl lg:text-5xl`                    |
-| Page title              | 30px / 1.2, 36px / 1.11 from `sm`                      | 600    | -0.035em | `text-3xl font-semibold tracking-[-0.035em] sm:text-4xl`                               |
-| Alert dialog title      | 20px / 1.4                                             | 600    | -0.03em  | `text-xl font-semibold tracking-[-0.03em]`                                             |
-| Section title           | 20px / 1.4                                             | 600    | -0.022em | `text-xl font-semibold`                                                                |
-| Card title              | 16px / 1.5                                             | 600    | -0.022em | `text-base font-semibold`                                                              |
-| Body                    | 15px / 1.5                                             | 400    | -0.011em | `body` base style                                                                      |
-| Dense row and control   | 14px / 1.43                                            | 500    | -0.011em | `text-sm font-medium`                                                                  |
-| Label and metadata      | 12px / 1.33                                            | 500    | -0.011em | `text-xs font-medium`                                                                  |
-| Eyebrow                 | 12px / 1.33, uppercase                                 | 600    | 0.05em   | `text-xs font-semibold uppercase tracking-wider`                                       |
-| Micro label             | 11px or 10px                                           | 500    | -0.011em | `text-[11px] font-medium`, `text-[10px] font-medium`                                   |
+```css
+@theme {
+  /* Geometry */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.75rem;
+
+  /* Display typography */
+  --tracking-display: -0.045em;
+  --tracking-title: -0.035em;
+  --leading-display: 1.05;
+}
+```
+
+| Role                    | Size / line height                                     | Weight | Tracking                        | Class                                                                                |
+| ----------------------- | ------------------------------------------------------ | ------ | ------------------------------- | ------------------------------------------------------------------------------------ |
+| Hero display (`/`)      | 48px / 1, 60px / 1.05 from `sm`, 72px / 1.05 from `lg` | 600    | -0.045em (`--tracking-display`) | `text-5xl font-semibold tracking-display sm:text-6xl sm:leading-display lg:text-7xl` |
+| Access display          | 36px / 1.11, 48px / 1.05 from `sm`                     | 600    | -0.045em (`--tracking-display`) | `text-4xl font-semibold tracking-display sm:text-5xl sm:leading-display`             |
+| Marketing section title | 30px / 1.2, 36px / 1.11 from `sm`, 48px / 1 from `lg`  | 600    | -0.035em (`--tracking-title`)   | `text-3xl font-semibold tracking-title sm:text-4xl lg:text-5xl`                      |
+| Page title              | 30px / 1.2, 36px / 1.11 from `sm`                      | 600    | -0.035em (`--tracking-title`)   | `text-3xl font-semibold tracking-title sm:text-4xl`                                  |
+| Alert dialog title      | 20px / 1.4                                             | 600    | -0.035em (`--tracking-title`)   | `text-xl font-semibold tracking-title`                                               |
+| Section title           | 20px / 1.4                                             | 600    | -0.022em                        | `text-xl font-semibold`                                                              |
+| Card title              | 16px / 1.5                                             | 600    | -0.022em                        | `text-base font-semibold`                                                            |
+| Body                    | 15px / 1.5                                             | 400    | -0.011em                        | `body` base style                                                                    |
+| Dense row and control   | 14px / 1.43                                            | 500    | -0.011em                        | `text-sm font-medium`                                                                |
+| Label and metadata      | 12px / 1.33                                            | 500    | -0.011em                        | `text-xs font-medium`                                                                |
+| Eyebrow                 | 12px / 1.33, uppercase                                 | 600    | 0.05em                          | `text-xs font-semibold uppercase tracking-wider`                                     |
 
 | Font role | Family and fallback                                                                                             | Weights                 | Token / class                     |
 | --------- | --------------------------------------------------------------------------------------------------------------- | ----------------------- | --------------------------------- |

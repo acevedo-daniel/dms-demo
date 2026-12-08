@@ -54,7 +54,7 @@ function AlertDialogContent({
       <AlertDialogPrimitive.Content
         data-slot="alert-dialog-content"
         className={cn(
-          "bg-popover/98 text-foreground data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-[0.98] data-[state=open]:zoom-in-[0.98] fixed top-[50%] left-[50%] z-50 grid w-full max-w-[calc(100%-2rem)] translate-x-[-50%] translate-y-[-50%] gap-5 rounded-[var(--radius-xl)] border border-border/90 p-6 sm:p-7 shadow-2xl ring-1 ring-black/[0.04] dark:ring-white/[0.08] backdrop-blur-xl duration-[var(--motion-base)] ease-[var(--ease-emphasized)] sm:max-w-md",
+          "bg-popover/98 text-foreground data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-[0.98] data-[state=open]:zoom-in-[0.98] fixed top-[50%] left-[50%] z-50 grid w-full max-w-[calc(100%-2rem)] translate-x-[-50%] translate-y-[-50%] gap-5 rounded-xl border border-border/90 p-6 sm:p-7 shadow-2xl ring-1 ring-foreground/5 dark:ring-foreground/10 backdrop-blur-xl duration-[var(--motion-base)] ease-[var(--ease-emphasized)] sm:max-w-md",
           className,
         )}
         {...props}
@@ -100,7 +100,7 @@ function AlertDialogTitle({
     <AlertDialogPrimitive.Title
       data-slot="alert-dialog-title"
       className={cn(
-        "text-xl font-semibold tracking-[-0.03em] text-foreground",
+        "text-xl font-semibold tracking-title text-foreground",
         className,
       )}
       {...props}

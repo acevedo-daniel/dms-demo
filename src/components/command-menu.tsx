@@ -232,7 +232,7 @@ export function CommandMenu({
           <Search aria-hidden className="size-3.5 text-muted-foreground" />
           <span>{t.commandMenu.dialog.searchLabel}</span>
         </span>
-        <kbd className="rounded border border-border/80 bg-secondary/80 px-1.5 py-0.5 font-mono text-[10px] font-medium text-foreground/80">
+        <kbd className="rounded border border-border/80 bg-secondary/80 px-1.5 py-0.5 font-mono text-xs font-medium text-foreground/80">
           {shortcutLabel}
         </kbd>
       </button>
@@ -297,26 +297,26 @@ export function CommandMenu({
               ) : null}
             </div>
           </div>
-          <div className="flex items-center justify-between border-t border-border/80 bg-muted/20 px-4 py-2.5 text-[11px] text-muted-foreground">
+          <div className="flex items-center justify-between border-t border-border/80 bg-muted/20 px-4 py-2.5 text-xs text-muted-foreground">
             <div className="flex items-center gap-3">
               <span className="inline-flex items-center gap-1">
-                <kbd className="rounded border border-border/80 bg-secondary/80 px-1 py-0.5 font-mono text-[10px] text-foreground/80">
+                <kbd className="rounded border border-border/80 bg-secondary/80 px-1 py-0.5 font-mono text-xs text-foreground/80">
                   ↑
                 </kbd>
-                <kbd className="rounded border border-border/80 bg-secondary/80 px-1 py-0.5 font-mono text-[10px] text-foreground/80">
+                <kbd className="rounded border border-border/80 bg-secondary/80 px-1 py-0.5 font-mono text-xs text-foreground/80">
                   ↓
                 </kbd>
                 <span>{t.commandMenu.dialog.navigateHint}</span>
               </span>
               <span className="inline-flex items-center gap-1">
-                <kbd className="rounded border border-border/80 bg-secondary/80 px-1.5 py-0.5 font-mono text-[10px] font-medium text-foreground/80">
+                <kbd className="rounded border border-border/80 bg-secondary/80 px-1.5 py-0.5 font-mono text-xs font-medium text-foreground/80">
                   ↵
                 </kbd>
                 <span>{t.commandMenu.dialog.selectHint}</span>
               </span>
             </div>
             <span className="inline-flex items-center gap-1">
-              <kbd className="rounded border border-border/80 bg-secondary/80 px-1.5 py-0.5 font-mono text-[10px] font-medium text-foreground/80">
+              <kbd className="rounded border border-border/80 bg-secondary/80 px-1.5 py-0.5 font-mono text-xs font-medium text-foreground/80">
                 esc
               </kbd>
               <span>{t.commandMenu.dialog.closeHint}</span>
@@ -359,7 +359,7 @@ function CommandLink({
     <Link
       aria-selected={isActive}
       className={cn(
-        "group flex min-h-11 items-center gap-3 rounded-[var(--radius-md)] px-3 py-2 text-sm transition-colors duration-100",
+        "group flex min-h-11 items-center gap-3 rounded-md px-3 py-2 text-sm transition-colors duration-100",
         isActive
           ? "bg-secondary font-medium text-foreground shadow-2xs"
           : "text-muted-foreground hover:bg-secondary/60 hover:text-foreground",
@@ -383,7 +383,7 @@ function CommandLink({
       {meta ? (
         <span
           className={cn(
-            "ml-auto shrink-0 rounded px-1.5 py-0.5 font-mono text-[10px] transition-colors",
+            "ml-auto shrink-0 rounded px-1.5 py-0.5 font-mono text-xs transition-colors",
             isActive
               ? "border border-border/80 bg-background/80 font-medium text-foreground"
               : "bg-secondary/80 text-muted-foreground",

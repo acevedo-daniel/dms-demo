@@ -475,7 +475,7 @@ export function ScheduleBoard({
               <span>Atelier Dental</span>
             </div>
             <h1
-              className="mt-3 text-3xl font-semibold tracking-[-0.035em] sm:text-4xl text-foreground"
+              className="mt-3 text-3xl font-semibold tracking-title sm:text-4xl text-foreground"
               id="schedule-title"
               tabIndex={-1}
             >
@@ -620,7 +620,7 @@ export function ScheduleBoard({
         >
           <div
             aria-label={t.schedule.weekScrollAria}
-            className="overflow-x-auto rounded-[var(--radius-lg)] border border-border/80 bg-surface pb-2 shadow-xs focus-visible:outline-none"
+            className="overflow-x-auto rounded-lg border border-border/80 bg-surface pb-2 shadow-xs focus-visible:outline-none"
             role="region"
             tabIndex={0}
           >
@@ -638,8 +638,7 @@ export function ScheduleBoard({
                     <div
                       className={cn(
                         "border-r border-border/80 px-4 py-3.5 text-sm transition-colors last:border-r-0",
-                        isDemoDay &&
-                          "bg-primary/[0.03] border-b-2 border-b-primary",
+                        isDemoDay && "bg-primary/5 border-b-2 border-b-primary",
                       )}
                       key={day.toISOString()}
                     >
@@ -654,7 +653,7 @@ export function ScheduleBoard({
                         </span>
                         <div className="flex items-center gap-1.5">
                           {dayApptCount > 0 ? (
-                            <span className="rounded-full bg-secondary/80 px-2 py-0.5 font-mono text-[10px] font-medium text-muted-foreground">
+                            <span className="rounded-full bg-secondary/80 px-2 py-0.5 font-mono text-xs font-medium text-muted-foreground">
                               {dayApptCount}{" "}
                               {dayApptCount === 1
                                 ? t.schedule.board.visitSingular
@@ -662,7 +661,7 @@ export function ScheduleBoard({
                             </span>
                           ) : null}
                           {isDemoDay ? (
-                            <span className="rounded-full border border-border/80 bg-foreground/5 px-2 py-0.5 font-mono text-[10px] font-medium tracking-wide text-foreground/80">
+                            <span className="rounded-full border border-border/80 bg-foreground/5 px-2 py-0.5 font-mono text-xs font-medium tracking-wide text-foreground/80">
                               {t.schedule.todayBadge}
                             </span>
                           ) : null}
@@ -712,7 +711,7 @@ export function ScheduleBoard({
                     <div
                       className={cn(
                         "relative border-r border-border/80 last:border-r-0",
-                        isDemoDay && "bg-primary/[0.015]",
+                        isDemoDay && "bg-primary/5",
                       )}
                       key={dayKey}
                     >
@@ -745,7 +744,7 @@ export function ScheduleBoard({
                                 formatDemoTime(new Date(startsAt), locale),
                               )}
                               className={cn(
-                                "group/slot dms-pressable relative block h-12 w-full text-left transition-colors hover:bg-primary/[0.04] focus-visible:relative focus-visible:z-20 focus-visible:outline-none",
+                                "group/slot dms-pressable relative block h-12 w-full text-left transition-colors hover:bg-primary/5 focus-visible:relative focus-visible:z-20 focus-visible:outline-none",
                                 slotBorder,
                               )}
                               key={startsAt}
@@ -755,7 +754,7 @@ export function ScheduleBoard({
                               type="button"
                             >
                               <span className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-150 group-hover/slot:opacity-100">
-                                <span className="rounded-full border border-border/80 bg-surface px-2 py-0.5 font-mono text-[10px] font-medium text-foreground/80 shadow-2xs">
+                                <span className="rounded-full border border-border/80 bg-surface px-2 py-0.5 font-mono text-xs font-medium text-foreground/80 shadow-2xs">
                                   {t.schedule.board.book}
                                 </span>
                               </span>
@@ -768,7 +767,7 @@ export function ScheduleBoard({
                           className="pointer-events-none absolute z-20 h-px w-full bg-foreground/30"
                           style={{ top: `${demoMarkerSlot * 3}rem` }}
                         >
-                          <span className="absolute -top-2.5 left-1.5 rounded-full border border-border bg-foreground px-2 py-0.5 text-[10px] font-medium tracking-wide text-background shadow-xs">
+                          <span className="absolute -top-2.5 left-1.5 rounded-full border border-border bg-foreground px-2 py-0.5 text-xs font-medium tracking-wide text-background shadow-xs">
                             {t.schedule.nowIndicator}
                           </span>
                         </div>
@@ -782,7 +781,7 @@ export function ScheduleBoard({
                             formatDemoTime(new Date(draft.startsAt), locale),
                             draft.durationMinutes,
                           )}
-                          className="pointer-events-none absolute right-1.5 left-1.5 z-10 overflow-hidden rounded-[var(--radius-md)] border-2 border-dashed border-accent/60 bg-accent-soft/40 px-2.5 py-2 text-left shadow-xs transition-[height] duration-[var(--motion-base)] ease-[var(--ease-emphasized)] backdrop-blur-xs"
+                          className="pointer-events-none absolute right-1.5 left-1.5 z-10 overflow-hidden rounded-md border-2 border-dashed border-accent/60 bg-accent-soft/40 px-2.5 py-2 text-left shadow-xs transition-[height] duration-[var(--motion-base)] ease-[var(--ease-emphasized)] backdrop-blur-xs"
                           role="status"
                           style={{
                             height: `${(draft.durationMinutes / 30) * 3}rem`,
@@ -793,7 +792,7 @@ export function ScheduleBoard({
                             <span className="block truncate text-xs font-semibold text-foreground/90">
                               {t.schedule.draftLabel}
                             </span>
-                            <span className="rounded border border-border/70 bg-secondary/80 px-1.5 py-0.5 font-mono text-[10px] font-medium text-muted-foreground shrink-0">
+                            <span className="rounded border border-border/70 bg-secondary/80 px-1.5 py-0.5 font-mono text-xs font-medium text-muted-foreground shrink-0">
                               {draft.durationMinutes} min
                             </span>
                           </div>
@@ -828,7 +827,7 @@ export function ScheduleBoard({
                             )}
                             aria-pressed={isSelected}
                             className={cn(
-                              "dms-pressable dms-raised-action group absolute right-1.5 left-1.5 z-10 overflow-hidden rounded-[var(--radius-md)] border text-left transition-all duration-150 focus-visible:outline-none shadow-xs hover:shadow-sm",
+                              "dms-pressable dms-raised-action group absolute right-1.5 left-1.5 z-10 overflow-hidden rounded-md border text-left transition-all duration-150 focus-visible:outline-none shadow-xs hover:shadow-sm",
                               isArrived
                                 ? "border-border/90 border-l-[3.5px] border-l-info bg-card dark:bg-surface-raised/70 dark:hover:bg-surface-raised text-foreground hover:border-foreground/30"
                                 : isConfirmed
@@ -848,54 +847,52 @@ export function ScheduleBoard({
                             }}
                             type="button"
                           >
-                            <div className="flex items-center justify-between gap-1">
-                              <span className="text-xs font-semibold tabular-nums tracking-tight">
+                            <div className="flex items-center justify-between gap-1.5">
+                              <span className="shrink-0 text-xs font-semibold tabular-nums tracking-tight">
                                 {formatDemoTime(
                                   new Date(appointment.startsAt),
                                   locale,
                                 )}
                               </span>
-                              <span className="rounded border border-border/60 bg-secondary/60 px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground tabular-nums">
-                                {appointment.durationMinutes}m
+                              <span className="flex min-w-0 items-center gap-1.5">
+                                <span
+                                  className={cn(
+                                    "flex min-w-0 items-center gap-1 text-xs font-medium",
+                                    isArrived
+                                      ? "text-info font-semibold"
+                                      : isConfirmed
+                                        ? "text-accent font-semibold"
+                                        : "text-muted-foreground",
+                                  )}
+                                >
+                                  <span
+                                    aria-hidden="true"
+                                    className={cn(
+                                      "size-1 shrink-0 rounded-full",
+                                      isArrived
+                                        ? "bg-info"
+                                        : isConfirmed
+                                          ? "bg-accent"
+                                          : "bg-muted-foreground/60",
+                                    )}
+                                  />
+                                  <span className="truncate">
+                                    {appointmentStatusLabel(appointment, t)}
+                                  </span>
+                                </span>
+                                <span className="shrink-0 rounded border border-border/60 bg-secondary/60 px-1.5 py-0.5 font-mono text-xs text-muted-foreground tabular-nums">
+                                  {appointment.durationMinutes}m
+                                </span>
                               </span>
                             </div>
                             <span className="mt-0.5 block truncate text-xs font-semibold leading-tight text-foreground">
                               {appointment.patientName}
                             </span>
-                            <div className="mt-0.5 flex items-center justify-between gap-1">
-                              {!isCompact ? (
-                                <span className="block truncate text-[11px] text-muted-foreground leading-tight">
-                                  {treatment.name}
-                                </span>
-                              ) : (
-                                <span />
-                              )}
-                              <span
-                                className={cn(
-                                  "flex items-center gap-1 text-[10px] font-medium tracking-wide shrink-0",
-                                  isArrived
-                                    ? "text-info font-semibold"
-                                    : isConfirmed
-                                      ? "text-accent font-semibold"
-                                      : "text-muted-foreground",
-                                )}
-                              >
-                                <span
-                                  aria-hidden="true"
-                                  className={cn(
-                                    "size-1 rounded-full",
-                                    isArrived
-                                      ? "bg-info"
-                                      : isConfirmed
-                                        ? "bg-accent"
-                                        : "bg-muted-foreground/60",
-                                  )}
-                                />
-                                <span>
-                                  {appointmentStatusLabel(appointment, t)}
-                                </span>
+                            {!isCompact ? (
+                              <span className="mt-0.5 block truncate text-xs text-muted-foreground leading-tight">
+                                {treatment.name}
                               </span>
-                            </div>
+                            ) : null}
                           </button>
                         );
                       })}
@@ -910,7 +907,7 @@ export function ScheduleBoard({
       </div>
 
       <section aria-label={t.schedule.dayAgendaAria} className="mt-8 md:hidden">
-        <div className="rounded-[var(--radius-lg)] border border-border/80 bg-card p-3 shadow-xs">
+        <div className="rounded-lg border border-border/80 bg-card p-3 shadow-xs">
           <div className="flex items-center justify-between gap-2 border-b border-border/60 pb-3">
             <Button
               aria-label={t.schedule.prevDayAria}
@@ -952,7 +949,7 @@ export function ScheduleBoard({
                   key={day.toISOString()}
                   onClick={() => setMobileDayIndex(idx)}
                   className={cn(
-                    "flex flex-col items-center py-2 rounded-[var(--radius-md)] border text-xs transition-all",
+                    "flex flex-col items-center py-2 rounded-md border text-xs transition-all",
                     isSelected
                       ? "border-primary bg-primary text-primary-foreground font-semibold shadow-xs"
                       : "border-transparent bg-secondary/40 text-muted-foreground hover:bg-secondary hover:text-foreground",
@@ -962,7 +959,7 @@ export function ScheduleBoard({
                   )}
                   type="button"
                 >
-                  <span className="text-[11px] font-medium uppercase tracking-wider">
+                  <span className="text-xs font-medium uppercase tracking-wider">
                     {shortName}
                   </span>
                   <span className="text-sm font-semibold mt-0.5">
@@ -992,7 +989,7 @@ export function ScheduleBoard({
                 {isDraft ? (
                   <div
                     aria-live="polite"
-                    className="flex-1 rounded-[var(--radius-md)] border-2 border-dashed border-accent/60 bg-accent-soft/40 px-3 py-2 text-sm text-foreground/90"
+                    className="flex-1 rounded-md border-2 border-dashed border-accent/60 bg-accent-soft/40 px-3 py-2 text-sm text-foreground/90"
                     role="status"
                   >
                     {t.schedule.draftStatus(draft.durationMinutes)}
@@ -1018,7 +1015,7 @@ export function ScheduleBoard({
                         )}
                         aria-pressed={appointment.id === selectedAppointmentId}
                         className={cn(
-                          "dms-pressable dms-raised-action min-w-0 flex-1 rounded-[var(--radius-md)] border px-3 py-2 text-left focus-visible:outline-none shadow-xs",
+                          "dms-pressable dms-raised-action min-w-0 flex-1 rounded-md border px-3 py-2 text-left focus-visible:outline-none shadow-xs",
                           appointment.status === "ARRIVED"
                             ? "border-border/90 border-l-4 border-l-info bg-card dark:bg-surface-raised/70"
                             : appointment.status === "CONFIRMED"

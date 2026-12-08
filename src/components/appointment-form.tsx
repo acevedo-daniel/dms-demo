@@ -442,7 +442,7 @@ export function AppointmentForm({
 
         {generalError ? (
           <div
-            className="flex items-center gap-2 rounded-[var(--radius-md)] border border-destructive/30 bg-destructive/10 p-3.5 text-xs font-medium text-destructive"
+            className="flex items-center gap-2 rounded-md border border-destructive/30 bg-destructive/10 p-3.5 text-xs font-medium text-destructive"
             role="alert"
           >
             <AlertCircle aria-hidden className="size-4 shrink-0" />

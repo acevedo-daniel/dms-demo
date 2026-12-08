@@ -13,7 +13,7 @@ export default function WorkspaceError({ retry }: WorkspaceErrorProps) {
     <main className="mx-auto flex min-h-[calc(100vh-4rem)] w-full max-w-7xl items-center px-4 py-8 sm:px-6 lg:px-8">
       <section
         aria-labelledby="workspace-error-title"
-        className="max-w-lg rounded-[var(--radius-xl)] border border-border/80 bg-surface/80 p-8 sm:p-10 shadow-xs backdrop-blur-xs ring-1 ring-black/[0.03]"
+        className="max-w-lg rounded-xl border border-border/80 bg-surface/80 p-8 sm:p-10 shadow-xs backdrop-blur-xs ring-1 ring-foreground/5"
       >
         <div className="flex size-11 items-center justify-center rounded-full bg-destructive/10 text-destructive">
           <AlertCircle aria-hidden className="size-5" />

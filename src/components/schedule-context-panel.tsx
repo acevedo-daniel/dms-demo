@@ -127,7 +127,7 @@ function ScheduleContextFrame({
     return (
       <aside
         aria-label={t.schedule.contextPanel.detailsLabel}
-        className="sticky top-[calc(var(--header-height)+1rem)] flex max-h-[calc(100vh-var(--header-height)-2rem)] min-h-0 flex-col overflow-hidden rounded-[var(--radius-lg)] border border-border/80 bg-card shadow-raised"
+        className="sticky top-[calc(var(--header-height)+1rem)] flex max-h-[calc(100vh-var(--header-height)-2rem)] min-h-0 flex-col overflow-hidden rounded-lg border border-border/80 bg-card shadow-raised"
         onKeyDownCapture={(event) => {
           if (event.key === "Escape" && isDirty) {
             event.preventDefault();

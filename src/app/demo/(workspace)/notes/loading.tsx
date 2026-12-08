@@ -20,7 +20,7 @@ export default async function NotesLoading() {
             <div className="h-7 w-28 rounded-full bg-secondary/70" />
             <div className="h-7 w-24 rounded-full bg-secondary/70" />
           </div>
-          <div className="h-10 w-28 rounded-md bg-secondary" />
+          <div className="h-10 w-28 rounded-sm bg-secondary" />
         </div>
       </div>
 
@@ -29,7 +29,7 @@ export default async function NotesLoading() {
           <div className="h-4 w-24 rounded bg-secondary/70" />
           <div className="h-3.5 w-16 rounded bg-secondary/50" />
         </div>
-        <div className="h-11 w-full rounded-[var(--radius-md)] bg-secondary/60" />
+        <div className="h-11 w-full rounded-md bg-secondary/60" />
       </div>
 
       <div className="mt-8 space-y-8 animate-pulse">
@@ -42,7 +42,7 @@ export default async function NotesLoading() {
         <div className="space-y-3">
           {[0, 1, 2].map((item) => (
             <div
-              className="rounded-[var(--radius-lg)] border border-border/60 bg-card/30 p-5"
+              className="rounded-lg border border-border/60 bg-card/30 p-5"
               key={item}
             >
               <div className="flex items-center justify-between">
@@ -58,7 +58,7 @@ export default async function NotesLoading() {
                 </div>
                 <div className="h-8 w-14 rounded bg-secondary/60" />
               </div>
-              <div className="mt-3.5 h-16 rounded-[var(--radius-md)] bg-secondary/40" />
+              <div className="mt-3.5 h-16 rounded-md bg-secondary/40" />
             </div>
           ))}
         </div>

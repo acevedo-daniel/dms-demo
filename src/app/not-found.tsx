@@ -24,7 +24,7 @@ export default async function NotFound() {
     <main className="flex min-h-screen items-center bg-background px-4 py-10 sm:px-6">
       <section
         aria-labelledby="not-found-title"
-        className="mx-auto w-full max-w-xl rounded-[var(--radius-xl)] border border-border/80 bg-surface/80 p-8 sm:p-12 shadow-xs backdrop-blur-xs ring-1 ring-black/[0.03]"
+        className="mx-auto w-full max-w-xl rounded-xl border border-border/80 bg-surface/80 p-8 sm:p-12 shadow-xs backdrop-blur-xs ring-1 ring-foreground/5"
       >
         <div className="flex size-11 items-center justify-center rounded-full border border-border bg-secondary/70 text-foreground/80">
           <SearchX aria-hidden className="size-5" />
@@ -33,7 +33,7 @@ export default async function NotFound() {
           Atelier Dental
         </p>
         <h1
-          className="mt-2 text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl"
+          className="mt-2 text-3xl font-semibold tracking-title text-foreground sm:text-4xl"
           id="not-found-title"
         >
           {t.notFound.heading}

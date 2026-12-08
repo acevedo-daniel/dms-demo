@@ -44,7 +44,7 @@ export default async function PatientsPage({
             {copy.eyebrow}
           </p>
           <h1
-            className="mt-3 text-3xl font-semibold tracking-[-0.03em]"
+            className="mt-3 text-3xl font-semibold tracking-title"
             id="patient-directory-error-title"
           >
             {copy.title}
