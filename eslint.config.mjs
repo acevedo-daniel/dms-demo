@@ -5,6 +5,21 @@ import nextTypeScript from "eslint-config-next/typescript";
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTypeScript,
+  {
+    files: ["src/**/*.{ts,tsx}"],
+    ignores: ["src/lib/i18n/**"],
+    rules: {
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector:
+            "ConditionalExpression > BinaryExpression.test[right.value=/^(es|en)$/]",
+          message:
+            "Read user-facing copy from the i18n dictionaries and locale tags from the @/lib/i18n helpers instead of branching on the locale.",
+        },
+      ],
+    },
+  },
   globalIgnores([
     ".next/**",
     ".next-e2e/**",
