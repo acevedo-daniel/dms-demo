@@ -12,7 +12,8 @@ import {
 import { Button } from "@/components/ui/button";
 import { AppointmentStatusBadge } from "@/components/appointment-status-badge";
 import { formatDemoTime } from "@/lib/demo/format";
-import { getDictionary, useI18n, type Dictionary } from "@/lib/i18n";
+import { useI18n } from "@/components/i18n-provider";
+import { getDictionary, type Dictionary } from "@/lib/i18n";
 import { getLocalizedClinicalAlert } from "@/lib/i18n/demo-content";
 import { getLocalizedTreatment } from "@/lib/i18n/treatment-labels";
 

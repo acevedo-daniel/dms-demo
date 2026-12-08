@@ -26,7 +26,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { announceWorkspaceFeedback } from "@/components/workspace-feedback";
-import { useI18n } from "@/lib/i18n";
+import { useI18n } from "@/components/i18n-provider";
 
 export type EditablePatient = {
   email: string | null;

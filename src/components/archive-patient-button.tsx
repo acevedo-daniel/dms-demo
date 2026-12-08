@@ -15,7 +15,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { announceWorkspaceFeedback } from "@/components/workspace-feedback";
-import { useI18n } from "@/lib/i18n";
+import { useI18n } from "@/components/i18n-provider";
 
 type ArchivePatientButtonProps = {
   isBlocked: boolean;

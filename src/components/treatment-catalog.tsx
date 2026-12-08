@@ -6,7 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { useI18n } from "@/lib/i18n";
+import { useI18n } from "@/components/i18n-provider";
 import { getLocalizedTreatment } from "@/lib/i18n/treatment-labels";
 import type { TreatmentCatalogItem } from "@/lib/treatments";
 import { cn } from "@/lib/utils";

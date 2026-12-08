@@ -4,7 +4,7 @@ import { FilePenLine } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { NoteComposerPanel } from "@/components/note-composer-panel";
 import { Button } from "@/components/ui/button";
-import { useI18n } from "@/lib/i18n";
+import { useI18n } from "@/components/i18n-provider";
 import type { NoteComposerPatient, NoteComposerTreatment } from "@/lib/notes";
 
 type PatientNoteActionProps = {

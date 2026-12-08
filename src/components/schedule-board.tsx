@@ -13,8 +13,8 @@ import { Button } from "@/components/ui/button";
 import { announceWorkspaceFeedback } from "@/components/workspace-feedback";
 import { cn } from "@/lib/utils";
 import { formatDemoDate, formatDemoTime } from "@/lib/demo/format";
+import { useI18n } from "@/components/i18n-provider";
 import {
-  useI18n,
   getLocalizedTreatment,
   getScheduleIntlLocale,
   type Dictionary,

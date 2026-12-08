@@ -26,7 +26,7 @@ import { Label } from "@/components/ui/label";
 import { NativeSelect as Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { announceWorkspaceFeedback } from "@/components/workspace-feedback";
-import { useI18n } from "@/lib/i18n";
+import { useI18n } from "@/components/i18n-provider";
 import type {
   NoteComposerPatient,
   NoteComposerTreatment,

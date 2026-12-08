@@ -10,7 +10,8 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { formatDemoDate, formatDemoTime } from "@/lib/demo/format";
-import { useI18n, getLocalizedTreatment, type Dictionary } from "@/lib/i18n";
+import { useI18n } from "@/components/i18n-provider";
+import { getLocalizedTreatment, type Dictionary } from "@/lib/i18n";
 import type { PatientDirectoryItem } from "@/lib/patients";
 import { cn } from "@/lib/utils";
 

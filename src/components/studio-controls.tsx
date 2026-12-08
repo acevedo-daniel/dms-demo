@@ -2,7 +2,8 @@
 
 import { useSyncExternalStore, useState } from "react";
 import { Globe, Moon, Sun } from "lucide-react";
-import { getDictionary, useI18n } from "@/lib/i18n";
+import { useI18n } from "@/components/i18n-provider";
+import { getDictionary } from "@/lib/i18n";
 
 interface StudioControlsProps {
   className?: string;

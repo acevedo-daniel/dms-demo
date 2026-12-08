@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowUpRight, X } from "lucide-react";
 import { useState, useMemo } from "react";
 import { Button } from "@/components/ui/button";
-import { useI18n } from "@/lib/i18n";
+import { useI18n } from "@/components/i18n-provider";
 
 const alexQuinnId = "30000000-0000-4000-8000-000000000001";
 

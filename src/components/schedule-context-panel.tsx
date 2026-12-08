@@ -28,7 +28,7 @@ import {
   practiceTimeInputValue,
   toPracticeDateTime,
 } from "@/lib/demo/schedule";
-import { useI18n } from "@/lib/i18n";
+import { useI18n } from "@/components/i18n-provider";
 import { getLocalizedAppointmentNote } from "@/lib/i18n/demo-content";
 import type {
   ScheduleAppointment,

@@ -5,7 +5,7 @@ import { ArrowRight, Clock } from "lucide-react";
 import { useMemo, useState } from "react";
 import { AppointmentStatusBadge } from "@/components/appointment-status-badge";
 import { formatDemoDate, formatDemoTime } from "@/lib/demo/format";
-import { useI18n } from "@/lib/i18n";
+import { useI18n } from "@/components/i18n-provider";
 import { getLocalizedTreatment } from "@/lib/i18n/treatment-labels";
 import { getLocalizedPatientNote } from "@/lib/i18n/demo-content";
 import { cn } from "@/lib/utils";

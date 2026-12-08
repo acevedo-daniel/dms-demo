@@ -2,7 +2,8 @@
 
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
-import { getDictionary, useLocale, type Locale } from "@/lib/i18n";
+import { useLocale } from "@/components/i18n-provider";
+import { getDictionary, type Locale } from "@/lib/i18n";
 
 type AppointmentStatus =
   "SCHEDULED" | "CONFIRMED" | "ARRIVED" | "COMPLETED" | "CANCELLED";

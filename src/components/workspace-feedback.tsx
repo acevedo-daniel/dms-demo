@@ -2,7 +2,7 @@
 
 import { CheckCircle2, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { useI18n } from "@/lib/i18n";
+import { useI18n } from "@/components/i18n-provider";
 
 const workspaceFeedbackEvent = "dms:workspace-feedback";
 

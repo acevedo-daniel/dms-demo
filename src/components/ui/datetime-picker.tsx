@@ -8,7 +8,8 @@ import {
   Clock as ClockIcon,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { getIntlLocale, useI18n } from "@/lib/i18n";
+import { useI18n } from "@/components/i18n-provider";
+import { getIntlLocale } from "@/lib/i18n";
 
 // Practice time slots for Atelier Dental (30-minute intervals from 09:00 to 17:30)
 const MORNING_SLOTS = [

@@ -28,7 +28,8 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
-import { useI18n, getLocalizedTreatment } from "@/lib/i18n";
+import { useI18n } from "@/components/i18n-provider";
+import { getLocalizedTreatment } from "@/lib/i18n";
 
 type CommandPatient = {
   id: string;

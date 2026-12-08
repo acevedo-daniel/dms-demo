@@ -20,7 +20,7 @@ import { StudioControls } from "@/components/studio-controls";
 import { Button } from "@/components/ui/button";
 import { WorkspaceFeedback } from "@/components/workspace-feedback";
 import { cn } from "@/lib/utils";
-import { useI18n } from "@/lib/i18n";
+import { useI18n } from "@/components/i18n-provider";
 
 type WorkspaceShellProps = {
   commandData: {

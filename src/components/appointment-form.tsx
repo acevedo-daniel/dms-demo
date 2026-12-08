@@ -24,7 +24,8 @@ import { Label } from "@/components/ui/label";
 import { NativeSelect as Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
-import { useI18n, getLocalizedTreatment } from "@/lib/i18n";
+import { useI18n } from "@/components/i18n-provider";
+import { getLocalizedTreatment } from "@/lib/i18n";
 import type {
   ScheduleAppointment,
   SchedulePatient,
