@@ -1,12 +1,12 @@
 import type { Locale } from "./types";
 
-export interface LocalizedTreatmentInfo {
+interface LocalizedTreatmentInfo {
   name: string;
   category: string;
   description: string;
 }
 
-export const treatmentDictionary: Record<
+const treatmentDictionary: Record<
   string,
   Record<Locale, LocalizedTreatmentInfo>
 > = {

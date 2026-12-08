@@ -1,7 +1,7 @@
-export const practiceTimeZone = "America/Argentina/Buenos_Aires";
+const practiceTimeZone = "America/Argentina/Buenos_Aires";
 export const scheduleStartHour = 9;
-export const scheduleEndHour = 18;
-export const scheduleSlotMinutes = 30;
+const scheduleEndHour = 18;
+const scheduleSlotMinutes = 30;
 export const scheduleSlotsPerDay =
   ((scheduleEndHour - scheduleStartHour) * 60) / scheduleSlotMinutes;
 

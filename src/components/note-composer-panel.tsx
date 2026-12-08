@@ -48,8 +48,6 @@ export type NoteComposerPanelProps = {
   trigger: ReactNode;
 };
 
-export type NoteComposerProps = NoteComposerPanelProps;
-
 type NoteFormState = {
   body: string;
   patientId: string;
@@ -498,5 +496,3 @@ export function NoteComposerPanel({
     </>
   );
 }
-
-export const NoteComposer = NoteComposerPanel;

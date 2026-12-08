@@ -108,7 +108,7 @@ function getServerError(payload: unknown, fallback: string) {
   return fallback;
 }
 
-export function ScheduleContextFrame({
+function ScheduleContextFrame({
   children,
   isDirty,
   onRequestClose,

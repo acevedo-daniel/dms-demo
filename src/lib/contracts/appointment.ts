@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const appointmentStatusSchema = z.enum([
+const appointmentStatusSchema = z.enum([
   "SCHEDULED",
   "CONFIRMED",
   "ARRIVED",
@@ -43,4 +43,3 @@ export const updateAppointmentSchema = z
   );
 
 export type CreateAppointmentInput = z.infer<typeof createAppointmentSchema>;
-export type UpdateAppointmentInput = z.infer<typeof updateAppointmentSchema>;

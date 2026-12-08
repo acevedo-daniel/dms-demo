@@ -2,7 +2,7 @@ const expectedDatabaseName = "dms_test";
 const localTestDatabaseUrl =
   "postgresql://dms_test:dms_test@localhost:5434/dms_test";
 
-export const defaultTestDemoCredentials = {
+const defaultTestDemoCredentials = {
   email: "demo-admin@dms.invalid",
   password: "dms-e2e-test-password",
 };

@@ -2,8 +2,6 @@ import { cookies } from "next/headers";
 import { getDictionary } from "./dictionaries";
 import { LOCALE_COOKIE_NAME, type Dictionary, type Locale } from "./types";
 
-export { LOCALE_COOKIE_NAME };
-
 export async function getServerLocale(): Promise<Locale> {
   try {
     const cookieStore = await cookies();

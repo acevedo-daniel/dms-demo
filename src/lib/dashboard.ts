@@ -4,7 +4,6 @@ import { and, asc, desc, eq, gte, inArray, lt, sql } from "drizzle-orm";
 import { getDatabase } from "@/db/client";
 import { appointments, patientNotes, patients, treatments } from "@/db/schema";
 import { DEMO_PRACTICE_ID, getDemoClock } from "@/lib/demo/constants";
-export { formatDemoDate, formatDemoTime } from "@/lib/demo/format";
 
 const practiceTimeZone = "America/Argentina/Buenos_Aires";
 import { activeAppointmentStatuses } from "@/lib/domain/schedule";
