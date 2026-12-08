@@ -753,7 +753,6 @@ export interface Dictionary {
       viewTreatment: string;
       scheduledCareLabel: string;
       noUpcomingTitle: string;
-      noUpcomingDesc: string;
       bookAppointment: string;
       archivedNotice: (date: string) => string;
       visitCount: (count: number) => string;
@@ -783,26 +782,17 @@ export interface Dictionary {
       error: string;
       archived: string;
       heading: string;
-      historyLabel: string;
       keepActive: string;
-      historyNotice: (patientName: string) => string;
       confirmTitle: (patientName: string) => string;
     };
     directory: {
       noUpcoming: string;
       heading: string;
       description: string;
-      summaryLabel: string;
-      activeLabel: string;
-      activeDesc: string;
-      scheduledLabel: string;
-      scheduledDesc: string;
-      continuityLabel: string;
-      chartsLabel: string;
-      continuityDesc: string;
       searchLabel: string;
       clearSearchLabel: string;
       filterLabel: string;
+      patientLabel: string;
       nextVisitLabel: string;
       treatmentLabel: string;
       resetSearch: string;
@@ -810,8 +800,6 @@ export interface Dictionary {
       emptyDesc: string;
       viewRecordLabel: (patientName: string) => string;
       resultCount: (count: number) => string;
-      registeredCount: (count: number) => string;
-      scheduledCount: (count: number) => string;
     };
     formPanel: {
       identifierRequired: string;
@@ -847,9 +835,8 @@ export interface Dictionary {
       filterLabel: string;
       visitLabel: string;
       noteLabel: string;
-      protocolLabel: string;
-      protocolDetails: string;
-      sessionRecord: string;
+      treatmentLabel: string;
+      viewTreatment: string;
       emptyTitle: (filter: "all" | "appointments" | "notes") => string;
     };
   };

@@ -130,33 +130,33 @@ export function PatientRecordActivity({ items }: PatientRecordActivityProps) {
 
             return (
               <li
-                className="group rounded-lg border border-border/80 bg-card/40 p-4 shadow-xs transition-all duration-150 hover:border-foreground/20 hover:bg-card hover:shadow-xs sm:p-5"
+                className="rounded-lg border border-border/80 bg-card/40 p-4 shadow-xs sm:p-5"
                 key={`${item.kind}-${item.id}`}
               >
-                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                  <div className="flex items-center gap-2.5">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div className="flex items-start gap-2.5">
                     <span
                       aria-hidden="true"
                       className={cn(
-                        "size-2 rounded-full",
+                        "mt-1.5 size-2 shrink-0 rounded-full",
                         item.kind === "appointment"
                           ? "bg-foreground/50"
                           : "bg-warning",
                       )}
                     />
                     <div>
-                      <span className="text-sm font-semibold tracking-tight text-foreground">
+                      <p className="text-sm font-semibold text-foreground">
                         {item.kind === "appointment"
                           ? t.patients.activity.visitLabel
                           : t.patients.activity.noteLabel}
-                      </span>
+                      </p>
                       <time
-                        className="ml-2 text-xs text-muted-foreground"
+                        className="mt-0.5 flex items-center gap-1 text-xs text-muted-foreground"
                         dateTime={date.toISOString()}
                       >
                         <Clock
                           aria-hidden
-                          className="mr-1 inline size-3 text-foreground-tertiary"
+                          className="size-3 shrink-0 text-foreground-tertiary"
                         />
                         {formatDemoDate(date, locale)} ·{" "}
                         {formatDemoTime(date, locale)}
@@ -165,47 +165,39 @@ export function PatientRecordActivity({ items }: PatientRecordActivityProps) {
                   </div>
 
                   {item.kind === "appointment" ? (
-                    <div className="flex items-center gap-2 self-start sm:self-auto">
-                      <AppointmentStatusBadge status={item.status} />
-                    </div>
+                    <AppointmentStatusBadge status={item.status} />
                   ) : localizedTreatment && item.treatmentId ? (
                     <Link
-                      className="inline-flex items-center gap-1 rounded border border-border/70 bg-secondary/50 px-2 py-0.5 text-xs font-medium text-foreground/80 transition-colors hover:border-foreground/30 hover:text-foreground"
+                      className="rounded-sm border border-border bg-secondary px-2 py-0.5 text-xs font-medium text-foreground transition-colors hover:border-input"
                       href={`/demo/treatments?treatment=${item.treatmentId}`}
                     >
-                      <span>{localizedTreatment.name}</span>
+                      {localizedTreatment.name}
                     </Link>
                   ) : null}
                 </div>
 
                 {item.kind === "appointment" ? (
-                  <div className="mt-3 flex items-center justify-between border-t border-border/60 pt-2.5">
-                    <div className="flex items-center gap-2 text-xs">
+                  <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 pl-4.5 text-sm">
+                    <p>
                       <span className="text-muted-foreground">
-                        {t.patients.activity.protocolLabel}
-                      </span>
+                        {t.patients.activity.treatmentLabel}
+                      </span>{" "}
                       <span className="font-medium text-foreground">
                         {localizedTreatment?.name ?? item.treatmentName}
                       </span>
-                    </div>
+                    </p>
                     <Link
-                      className="inline-flex items-center gap-1 text-xs font-medium text-foreground/80 underline-offset-4 hover:underline hover:text-foreground"
+                      className="inline-flex items-center gap-1 font-medium text-foreground underline-offset-4 hover:underline"
                       href={`/demo/treatments?treatment=${item.treatmentId}`}
                     >
-                      <span>{t.patients.activity.protocolDetails}</span>
-                      <ArrowRight aria-hidden className="size-3" />
+                      {t.patients.activity.viewTreatment}
+                      <ArrowRight aria-hidden className="size-3.5" />
                     </Link>
                   </div>
                 ) : (
-                  <div className="mt-3 rounded-md border border-border/60 bg-secondary/20 p-3.5 text-sm leading-relaxed text-foreground/90">
-                    <p className="whitespace-pre-wrap font-sans text-xs sm:text-sm">
-                      {getLocalizedPatientNote(item.id, item.body, locale)}
-                    </p>
-                    <div className="mt-2.5 flex items-center gap-2 border-t border-border/40 pt-2 text-xs text-muted-foreground">
-                      <span className="size-1 rounded-full bg-foreground/40" />
-                      <span>{t.patients.activity.sessionRecord}</span>
-                    </div>
-                  </div>
+                  <p className="mt-3 whitespace-pre-wrap pl-4.5 text-sm leading-relaxed text-foreground">
+                    {getLocalizedPatientNote(item.id, item.body, locale)}
+                  </p>
                 )}
               </li>
             );

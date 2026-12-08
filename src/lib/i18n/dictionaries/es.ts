@@ -784,7 +784,7 @@ export const esDictionary: Dictionary = {
       retry: "Reintentar",
     },
     addPatient: "Nuevo paciente",
-    searchPlaceholder: "Buscar por nombre, documento o teléfono...",
+    searchPlaceholder: "Buscar por nombre o identificador",
     filterAll: "Todos los pacientes",
     filterScheduled: "Con turno programado",
     filterNoUpcoming: "Sin turno futuro",
@@ -797,7 +797,7 @@ export const esDictionary: Dictionary = {
     },
     emptySearch: "Ningún paciente coincide con esta búsqueda.",
     emptyFilter: "No hay pacientes en esta categoría.",
-    emptyDesc: "Modifica los filtros o añade un nuevo paciente al directorio.",
+    emptyDesc: "Intenta con otro nombre o identificador.",
     record: {
       backToDirectory: "Volver al directorio",
       vitalsTitle: "Antecedentes y preferencias",
@@ -817,7 +817,7 @@ export const esDictionary: Dictionary = {
         "Cancela o completa los turnos activos antes de archivar a este paciente.",
       archiveConfirmTitle: "¿Archivar esta ficha de paciente?",
       archiveConfirmDesc:
-        "La ficha pasará a modo solo lectura y se ocultará de los filtros activos del directorio.",
+        "La ficha pasará a solo lectura y dejará de aparecer en el directorio. Sus turnos y notas se conservan como historial clínico.",
       archiveConfirmAction: "Archivar paciente",
       archiving: "Archivando...",
       patientArchivedStatus:
@@ -869,8 +869,6 @@ export const esDictionary: Dictionary = {
       viewTreatment: "Ver tratamiento",
       scheduledCareLabel: "Atención programada",
       noUpcomingTitle: "Sin turnos próximos agendados.",
-      noUpcomingDesc:
-        "Las próximas consultas programadas se reflejarán aquí y se mantienen diferenciadas de la cronología histórica.",
       bookAppointment: "Agendar turno",
       archivedNotice: (date: string) =>
         `Ficha archivada el ${date}. Este registro es de solo lectura y se conserva como referencia histórica.`,
@@ -879,9 +877,8 @@ export const esDictionary: Dictionary = {
     form: {
       titleNew: "Nuevo paciente",
       titleEdit: "Editar paciente",
-      descNew:
-        "Completa los datos de contacto y antecedentes para abrir la ficha.",
-      descEdit: "Actualiza la información de contacto o antecedentes médicos.",
+      descNew: "Completa la identificación y el contacto para abrir la ficha.",
+      descEdit: "Actualiza la identificación o el contacto del paciente.",
       fullName: "Nombre completo",
       phone: "Teléfono de contacto",
       email: "Correo electrónico",
@@ -903,28 +900,18 @@ export const esDictionary: Dictionary = {
       error: "No se pudo archivar la ficha del paciente.",
       archived: "Ficha de paciente archivada.",
       heading: "Archivar ficha de paciente",
-      historyLabel: "Preservación del historial clínico:",
       keepActive: "Mantener paciente activo",
-      historyNotice: (patientName: string) =>
-        `${patientName} dejará de mostrarse en el padrón activo del directorio, pero todos sus turnos, protocolos realizados y notas permanecerán guardados como historial médico de la clínica.`,
       confirmTitle: (patientName: string) => `¿Archivar a ${patientName}?`,
     },
     directory: {
-      noUpcoming: "Sin turnos próximos",
+      noUpcoming: "Sin turno futuro",
       heading: "Directorio de pacientes",
       description:
         "Registros de la práctica clínica y directorio de pacientes. Consulta turnos programados, perfiles de salud e historiales de tratamiento.",
-      summaryLabel: "Resumen del directorio de pacientes",
-      activeLabel: "Padrón activo",
-      activeDesc: "Historial completo de la práctica clínica",
-      scheduledLabel: "Atención programada",
-      scheduledDesc: "Agendados en los sillones de la clínica",
-      continuityLabel: "Continuidad de atención",
-      chartsLabel: "Fichas clínicas",
-      continuityDesc: "Evoluciones históricas y protocolos realizados",
       searchLabel: "Buscar paciente",
       clearSearchLabel: "Limpiar búsqueda",
       filterLabel: "Filtrar directorio por estado de turnos",
+      patientLabel: "Paciente",
       nextVisitLabel: "Próximo turno",
       treatmentLabel: "Tratamiento",
       resetSearch: "Restablecer búsqueda",
@@ -933,13 +920,9 @@ export const esDictionary: Dictionary = {
       viewRecordLabel: (patientName: string) => `Ver ficha de ${patientName}`,
       resultCount: (count: number) =>
         `${count} ${count === 1 ? "paciente" : "pacientes"}`,
-      registeredCount: (count: number) =>
-        count === 1 ? "paciente registrado" : "pacientes registrados",
-      scheduledCount: (count: number) =>
-        count === 1 ? "turno programado" : "turnos programados",
     },
     formPanel: {
-      identifierRequired: "El identificador es obligatorio (ej. PAT-010).",
+      identifierRequired: "El identificador es obligatorio (ej. AT-1017).",
       firstNameRequired: "El nombre es obligatorio.",
       lastNameRequired: "El apellido es obligatorio.",
       emailInvalid:
@@ -951,7 +934,7 @@ export const esDictionary: Dictionary = {
       identifierLabel: "Identificador",
       required: "Obligatorio",
       identifierHint: "N° de ficha único",
-      identifierPlaceholder: "ej. PAT-010",
+      identifierPlaceholder: "ej. AT-1017",
       firstNameLabel: "Nombre",
       firstNamePlaceholder: "ej. Elena",
       lastNameLabel: "Apellido",
@@ -969,13 +952,12 @@ export const esDictionary: Dictionary = {
       discardChanges: "Descartar cambios",
     },
     activity: {
-      heading: "Cronología operativa",
+      heading: "Turnos y notas",
       filterLabel: "Filtrar actividad del paciente",
-      visitLabel: "Turno clínico",
-      noteLabel: "Nota clínica de evolución",
-      protocolLabel: "Protocolo:",
-      protocolDetails: "Detalles del protocolo",
-      sessionRecord: "Registro clínico de la sesión · Atelier Dental",
+      visitLabel: "Turno",
+      noteLabel: "Nota clínica",
+      treatmentLabel: "Tratamiento:",
+      viewTreatment: "Ver tratamiento",
       emptyTitle: (filter: "all" | "appointments" | "notes") =>
         `No hay registros de ${filter === "all" ? "actividad" : filter === "appointments" ? "turnos" : "notas"}.`,
     },

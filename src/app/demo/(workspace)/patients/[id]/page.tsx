@@ -204,16 +204,12 @@ export default async function PatientPage({ params }: PatientPageProps) {
 
   return (
     <main className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      {/* Return Link Capsule */}
-      <div>
-        <Link
-          className="dms-pressable inline-flex h-8 items-center gap-1.5 rounded-full border border-border/70 bg-secondary/50 px-3 text-xs font-medium text-muted-foreground transition-all hover:border-foreground/20 hover:bg-secondary hover:text-foreground"
-          href="/demo/patients"
-        >
-          <ArrowLeft aria-hidden className="size-3.5" />
-          <span>{t.patients.record.breadcrumbPatients}</span>
+      <Button asChild size="sm" variant="outline">
+        <Link href="/demo/patients">
+          <ArrowLeft aria-hidden className="size-4" />
+          {t.patients.record.breadcrumbPatients}
         </Link>
-      </div>
+      </Button>
 
       {/* Clinical Header */}
       <header className="mt-4 border-b border-border/70 pb-8">
@@ -229,19 +225,19 @@ export default async function PatientPage({ params }: PatientPageProps) {
               <span>Atelier Dental</span>
             </div>
 
-            <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center">
+            <div className="mt-4 flex items-center gap-4">
               <div
                 aria-hidden
-                className="flex size-14 shrink-0 items-center justify-center rounded-full border border-border bg-secondary/60 text-base font-semibold text-foreground/80"
+                className="flex size-12 shrink-0 items-center justify-center rounded-full border border-border bg-secondary text-base font-semibold text-foreground sm:size-14"
               >
                 {patientInitials(patient)}
               </div>
               <div>
-                <div className="flex flex-wrap items-center gap-2.5">
+                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
                   <h1 className="text-3xl font-semibold tracking-title text-foreground sm:text-4xl">
                     {name}
                   </h1>
-                  <span className="rounded border border-border/70 bg-secondary/60 px-2 py-0.5 font-mono text-xs font-medium text-muted-foreground">
+                  <span className="rounded-sm border border-border bg-secondary px-2 py-0.5 font-mono text-xs font-medium text-muted-foreground">
                     {patient.identifier}
                   </span>
                   {patient.archivedAt ? (
@@ -263,37 +259,45 @@ export default async function PatientPage({ params }: PatientPageProps) {
           </div>
 
           {!patient.archivedAt ? (
-            <div className="flex flex-wrap items-center gap-2.5 xl:justify-end">
-              <Button asChild className="h-10 px-4 font-semibold shadow-xs">
-                <Link href={scheduleAppointmentHref}>
-                  <CalendarPlus aria-hidden className="size-4" />
-                  {t.patients.record.scheduleAppointment}
-                </Link>
-              </Button>
-              <PatientFormPanel
-                patient={editablePatient}
-                trigger={
-                  <Button
-                    className="h-10 font-semibold shadow-xs"
-                    variant="outline"
-                  >
-                    <Pencil aria-hidden className="size-4" />
-                    {t.patients.record.edit}
-                  </Button>
-                }
-              />
-              {noteOptions ? (
-                <PatientNoteAction
-                  patientId={patient.id}
-                  patients={noteOptions.patients}
-                  treatments={noteOptions.treatments}
+            <div className="flex flex-col gap-3 xl:items-end">
+              <div className="flex flex-wrap items-center gap-2.5 xl:justify-end">
+                <Button asChild className="h-10 px-4 font-semibold shadow-xs">
+                  <Link href={scheduleAppointmentHref}>
+                    <CalendarPlus aria-hidden className="size-4" />
+                    {t.patients.record.scheduleAppointment}
+                  </Link>
+                </Button>
+                <PatientFormPanel
+                  patient={editablePatient}
+                  trigger={
+                    <Button
+                      className="h-10 font-semibold shadow-xs"
+                      variant="outline"
+                    >
+                      <Pencil aria-hidden className="size-4" />
+                      {t.patients.record.edit}
+                    </Button>
+                  }
                 />
+                {noteOptions ? (
+                  <PatientNoteAction
+                    patientId={patient.id}
+                    patients={noteOptions.patients}
+                    treatments={noteOptions.treatments}
+                  />
+                ) : null}
+                {patient.nextAppointment ? null : (
+                  <ArchivePatientButton
+                    patientId={patient.id}
+                    patientName={name}
+                  />
+                )}
+              </div>
+              {patient.nextAppointment ? (
+                <p className="max-w-md text-xs text-muted-foreground xl:text-right">
+                  {t.patients.record.archiveWarningActiveAppts}
+                </p>
               ) : null}
-              <ArchivePatientButton
-                isBlocked={Boolean(patient.nextAppointment)}
-                patientId={patient.id}
-                patientName={name}
-              />
             </div>
           ) : null}
         </div>
@@ -371,7 +375,7 @@ export default async function PatientPage({ params }: PatientPageProps) {
           className="border-b border-border/70 py-8"
         >
           <div className="grid gap-6 md:grid-cols-2">
-            <div className="rounded-lg border border-border/80 bg-card/40 p-5 shadow-xs transition-all hover:border-foreground/20 hover:bg-card">
+            <div className="rounded-lg border border-border/80 bg-card/40 p-5 shadow-xs">
               <div className="flex items-center justify-between">
                 <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                   {t.patients.record.nextAppointmentLabel}
@@ -415,12 +419,12 @@ export default async function PatientPage({ params }: PatientPageProps) {
             </div>
 
             {localizedRelevantTreatment ? (
-              <div className="rounded-lg border border-border/80 bg-card/40 p-5 shadow-xs transition-all hover:border-foreground/20 hover:bg-card">
+              <div className="rounded-lg border border-border/80 bg-card/40 p-5 shadow-xs">
                 <div className="flex items-center justify-between">
                   <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                     {t.patients.record.linkedTreatmentLabel}
                   </p>
-                  <span className="rounded border border-border/70 bg-secondary/60 px-2 py-0.5 font-mono text-xs font-medium tabular-nums text-muted-foreground">
+                  <span className="rounded-sm border border-border bg-secondary px-2 py-0.5 font-mono text-xs font-medium tabular-nums text-muted-foreground">
                     {localizedRelevantTreatment.defaultDurationMinutes} min
                   </span>
                 </div>
@@ -471,9 +475,6 @@ export default async function PatientPage({ params }: PatientPageProps) {
               >
                 {t.patients.record.noUpcomingTitle}
               </h2>
-              <p className="mt-0.5 text-sm text-muted-foreground">
-                {t.patients.record.noUpcomingDesc}
-              </p>
             </div>
             {!patient.archivedAt ? (
               <Button
