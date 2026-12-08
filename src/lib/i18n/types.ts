@@ -180,16 +180,15 @@ export interface Dictionary {
       scheduleDesc: string;
       integrityTitle: string;
       integrityDesc: string;
-      accessibleTitle: string;
-      accessibleDesc: string;
-      protectedTitle: string;
-      protectedDesc: string;
+      catalogTitle: string;
+      catalogDesc: string;
+      notesTitle: string;
+      notesDesc: string;
     };
     architectureLabel: string;
     architectureDescription: string;
     professionalStandards: string;
     manifestoLabel: string;
-    philosophyLabel: string;
     manifestoTitle: string;
     manifestoDescription: string;
     demoLabel: string;
@@ -209,8 +208,6 @@ export interface Dictionary {
     footerFictional: string;
     header: {
       sectionsNavLabel: string;
-      spaceLabel: string;
-      environmentLabel: string;
     };
     hero: {
       operatoryLabel: string;
@@ -221,22 +218,20 @@ export interface Dictionary {
       screenshotAlt: string;
       screenshotCaption: string;
       workspaceLabel: string;
-      continuityLabel: string;
       appointmentSample: string;
       handoverNoteLabel: string;
       handoverNoteTime: string;
       handoverNoteBody: string;
     };
     metrics: {
-      blocksLabel: string;
-      blocksDesc: string;
-      conflictsLabel: string;
-      conflictsDesc: string;
-      contextLabel: string;
-      contextDesc: string;
-      rhythmValue: string;
-      rhythmLabel: string;
-      rhythmDesc: string;
+      daysLabel: string;
+      daysDesc: string;
+      operatoriesLabel: string;
+      operatoriesDesc: string;
+      patientsLabel: string;
+      patientsDesc: string;
+      treatmentsLabel: string;
+      treatmentsDesc: string;
     };
     workflow: {
       scheduleStep: string;
@@ -257,6 +252,7 @@ export interface Dictionary {
       protocolsCategory: string;
       protocolsPreload: string;
       protocolsStandard: string;
+      protocolsCount: string;
       handoverStep: string;
       handoverPatient: string;
       handoverTime: string;
@@ -284,10 +280,7 @@ export interface Dictionary {
       responsiveCoverage: string;
     };
     manifesto: {
-      quote: string;
-      authorName: string;
-      authorRole: string;
-      standard: string;
+      statement: string;
       ergonomicsLabel: string;
       ergonomicsTitle: string;
       ergonomicsDesc: string;
@@ -340,7 +333,6 @@ export interface Dictionary {
       systemsDesignLabel: string;
     };
     engineeringSignals: {
-      badge: string;
       description: string;
       label: string;
       spec: string;

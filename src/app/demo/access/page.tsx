@@ -14,6 +14,7 @@ import todayScreenshot from "../../../../docs/screenshots/today.webp";
 import { DemoAccessButton } from "@/components/demo-access-button";
 import { DmsLogo } from "@/components/dms-logo";
 import { StudioControls } from "@/components/studio-controls";
+import { Button } from "@/components/ui/button";
 import { authorizeDemoRequest } from "@/lib/auth/authorization";
 import { getServerTranslations } from "@/lib/i18n/server";
 
@@ -57,7 +58,7 @@ export default async function DemoAccessPage() {
                 <span className="block text-sm font-semibold tracking-tight text-foreground leading-none">
                   DMS
                 </span>
-                <span className="mt-1 block text-xs font-medium uppercase tracking-wider text-muted-foreground leading-none">
+                <span className="mt-1 block whitespace-nowrap text-xs font-medium uppercase tracking-wider text-muted-foreground leading-none">
                   Atelier Dental
                 </span>
               </div>
@@ -66,13 +67,14 @@ export default async function DemoAccessPage() {
 
           <div className="flex items-center gap-3 sm:gap-4">
             <StudioControls />
-            <Link
-              className="dms-pressable inline-flex h-9 items-center gap-2 rounded-full border border-border/80 bg-surface px-3.5 text-xs font-medium text-muted-foreground shadow-2xs transition-colors hover:bg-secondary/60 hover:text-foreground"
-              href="/"
-            >
-              <ArrowLeft aria-hidden className="size-3.5" />
-              <span>{t.access.header.backToDms}</span>
-            </Link>
+            <Button asChild size="sm" variant="outline">
+              <Link href="/">
+                <ArrowLeft aria-hidden className="size-4" />
+                <span className="sr-only sm:not-sr-only">
+                  {t.access.header.backToDms}
+                </span>
+              </Link>
+            </Button>
           </div>
         </div>
       </header>
@@ -82,14 +84,6 @@ export default async function DemoAccessPage() {
         aria-labelledby="demo-access-title"
         className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20 overflow-hidden"
       >
-        {/* Subtle Ambient Radial Glow */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 -z-10 flex justify-center overflow-hidden"
-        >
-          <div className="h-[32rem] w-[56rem] rounded-full bg-gradient-to-b from-primary/5 to-transparent blur-3xl" />
-        </div>
-
         <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
           {/* Left Column: Credentials & Provisioning */}
           <div className="max-w-xl lg:col-span-5">
@@ -146,7 +140,7 @@ export default async function DemoAccessPage() {
                     {t.access.pass.title}
                   </p>
                 </div>
-                <span className="rounded border border-border/70 bg-secondary/60 px-2 py-0.5 font-mono text-xs font-medium text-muted-foreground">
+                <span className="shrink-0 whitespace-nowrap rounded border border-border/70 bg-secondary/60 px-2 py-0.5 font-mono text-xs font-medium text-muted-foreground">
                   REF · AT-2026-OP
                 </span>
               </div>
@@ -221,7 +215,7 @@ export default async function DemoAccessPage() {
                   </span>
                 </div>
                 <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-surface px-2.5 py-0.5 border border-border/70 text-xs font-medium text-foreground">
+                  <span className="hidden items-center gap-1.5 rounded-full bg-surface px-2.5 py-0.5 border border-border/70 text-xs font-medium text-foreground sm:inline-flex">
                     <span className="size-1.5 rounded-full bg-accent" />
                     {t.access.preview.liveLabel}
                   </span>
@@ -257,7 +251,7 @@ export default async function DemoAccessPage() {
             </figure>
 
             {/* Floating Live Badge: Today's Clinical Morning Focus */}
-            <div className="pointer-events-none hidden md:flex absolute -bottom-4 -left-4 z-10 items-center gap-3 rounded-lg border border-border/80 bg-surface/95 p-3.5 shadow-raised backdrop-blur-md">
+            <div className="pointer-events-none hidden lg:flex absolute bottom-16 -left-4 z-10 items-center gap-3 rounded-lg border border-border/80 bg-surface/95 p-3.5 shadow-raised backdrop-blur-md">
               <div className="flex size-9 shrink-0 items-center justify-center rounded-full border border-border bg-secondary text-foreground/80">
                 <Clock3 aria-hidden className="size-4" />
               </div>
