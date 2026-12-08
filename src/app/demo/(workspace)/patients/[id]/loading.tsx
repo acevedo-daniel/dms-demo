@@ -24,8 +24,8 @@ export default async function PatientLoading() {
             </div>
           </div>
           <div className="flex gap-2">
-            <div className="h-10 w-36 rounded-md bg-secondary" />
-            <div className="h-10 w-20 rounded-md bg-secondary/80" />
+            <div className="h-10 w-36 rounded-sm bg-secondary" />
+            <div className="h-10 w-20 rounded-sm bg-secondary/80" />
           </div>
         </div>
 
@@ -37,8 +37,8 @@ export default async function PatientLoading() {
       </div>
 
       <div className="grid gap-6 border-b border-border/80 py-8 md:grid-cols-2">
-        <div className="h-44 rounded-[var(--radius-lg)] border border-border/60 bg-card/30 p-6" />
-        <div className="h-44 rounded-[var(--radius-lg)] border border-border/60 bg-card/30 p-6" />
+        <div className="h-44 rounded-lg border border-border/60 bg-card/30 p-6" />
+        <div className="h-44 rounded-lg border border-border/60 bg-card/30 p-6" />
       </div>
 
       <div className="mt-8 space-y-4">
@@ -54,7 +54,7 @@ export default async function PatientLoading() {
         <div className="space-y-3">
           {[0, 1, 2].map((item) => (
             <div
-              className="h-24 rounded-[var(--radius-lg)] border border-border/60 bg-card/30 p-5"
+              className="h-24 rounded-lg border border-border/60 bg-card/30 p-5"
               key={item}
             />
           ))}

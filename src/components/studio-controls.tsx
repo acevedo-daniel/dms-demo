@@ -4,6 +4,7 @@ import { useSyncExternalStore, useState } from "react";
 import { Globe, Moon, Sun } from "lucide-react";
 import { useI18n } from "@/components/i18n-provider";
 import { getDictionary } from "@/lib/i18n";
+import { Button } from "@/components/ui/button";
 
 interface StudioControlsProps {
   className?: string;
@@ -66,50 +67,49 @@ export function StudioControls({ className = "" }: StudioControlsProps) {
         {/* Language Segmented Switch */}
         <div
           aria-label={t.controls.studio.languageGroup}
-          className="flex items-center rounded-full bg-secondary/50 p-0.5"
+          className="group/segments flex items-center rounded-full bg-secondary/50 p-0.5"
+          data-segment-tone="surface"
           role="group"
         >
-          <button
+          <Button
             aria-label={t.controls.studio.spanish}
             aria-pressed={spanishActive}
-            className={`rounded-full px-2.5 py-0.5 text-xs font-medium transition-all ${
-              spanishActive
-                ? "bg-surface dark:bg-surface-raised text-foreground shadow-2xs"
-                : "text-muted-foreground hover:text-foreground"
-            }`}
+            className="px-2.5 py-0.5"
             data-testid="locale-es"
             onClick={() => handleSelectLocale("es")}
+            size="auto"
             type="button"
+            variant="segment"
           >
             ES
-          </button>
-          <button
+          </Button>
+          <Button
             aria-label={t.controls.studio.english}
             aria-pressed={englishActive}
-            className={`rounded-full px-2.5 py-0.5 text-xs font-medium transition-all ${
-              englishActive
-                ? "bg-surface dark:bg-surface-raised text-foreground shadow-2xs"
-                : "text-muted-foreground hover:text-foreground"
-            }`}
+            className="px-2.5 py-0.5"
             data-testid="locale-en"
             onClick={() => handleSelectLocale("en")}
+            size="auto"
             type="button"
+            variant="segment"
           >
             EN
-          </button>
+          </Button>
         </div>
 
         <span aria-hidden="true" className="h-3.5 w-px bg-border/80" />
 
         {/* Dark Mode Toggle */}
-        <button
+        <Button
           aria-label={
             theme === "light"
               ? t.controls.studio.switchToDark
               : t.controls.studio.switchToLight
           }
-          className="flex size-7 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-secondary/60 hover:text-foreground"
+          className="size-7"
           onClick={toggleTheme}
+          size="auto"
+          variant="segment"
           title={
             theme === "light"
               ? t.controls.studio.activateDark
@@ -122,7 +122,7 @@ export function StudioControls({ className = "" }: StudioControlsProps) {
           ) : (
             <Sun aria-hidden="true" className="size-3.5 text-foreground/80" />
           )}
-        </button>
+        </Button>
       </div>
 
       {/* Ephemeral Feedback Pill */}

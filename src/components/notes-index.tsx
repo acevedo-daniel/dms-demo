@@ -188,7 +188,7 @@ export function NotesIndex({
             <span className="text-muted-foreground/40">·</span>
             <span className="font-medium text-foreground">Atelier Dental</span>
           </div>
-          <h1 className="mt-3 text-3xl font-semibold tracking-[-0.035em] sm:text-4xl text-foreground">
+          <h1 className="mt-3 text-3xl font-semibold tracking-title sm:text-4xl text-foreground">
             {t.notes.heading}
           </h1>
           <p className="mt-2 max-w-xl text-sm leading-6 text-muted-foreground">
@@ -260,7 +260,7 @@ export function NotesIndex({
           />
           <Input
             aria-describedby="notes-result-count"
-            className="h-11 rounded-[var(--radius-md)] border-border/80 bg-background/60 pl-10 pr-20 text-sm shadow-xs backdrop-blur-xs transition-all focus:border-foreground/30 focus:bg-background"
+            className="h-11 rounded-md border-border/80 bg-background/60 pl-10 pr-20 text-sm shadow-xs backdrop-blur-xs transition-all focus:border-foreground/30 focus:bg-background"
             id="notes-search"
             onChange={(event) => setQuery(event.target.value)}
             placeholder={t.notes.searchPlaceholder}
@@ -279,7 +279,7 @@ export function NotesIndex({
                 <X aria-hidden className="size-3.5" />
               </Button>
             ) : (
-              <kbd className="hidden sm:inline-flex items-center gap-0.5 rounded border border-border/70 bg-secondary/80 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-muted-foreground">
+              <kbd className="hidden sm:inline-flex items-center gap-0.5 rounded border border-border/70 bg-secondary/80 px-1.5 py-0.5 font-mono text-xs font-semibold text-muted-foreground">
                 /
               </kbd>
             )}
@@ -319,7 +319,7 @@ export function NotesIndex({
 
                   return (
                     <li
-                      className="group rounded-[var(--radius-xl)] border border-border/80 bg-card/40 p-5 sm:p-6 transition-all duration-150 hover:border-foreground/20 hover:bg-card hover:shadow-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                      className="group rounded-xl border border-border/80 bg-card/40 p-5 sm:p-6 transition-all duration-150 hover:border-foreground/20 hover:bg-card hover:shadow-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                       id={`note-${note.id}`}
                       key={note.id}
                       tabIndex={-1}
@@ -346,7 +346,7 @@ export function NotesIndex({
 
                               {localizedTreatment && note.treatmentId ? (
                                 <Link
-                                  className="inline-flex items-center rounded border border-border/70 bg-secondary/50 px-2 py-0.5 text-[11px] font-medium text-foreground/80 transition-colors hover:border-foreground/30 hover:text-foreground"
+                                  className="inline-flex items-center rounded border border-border/70 bg-secondary/50 px-2 py-0.5 text-xs font-medium text-foreground/80 transition-colors hover:border-foreground/30 hover:text-foreground"
                                   href={`/demo/treatments?treatment=${note.treatmentId}`}
                                 >
                                   <span>{localizedTreatment.name}</span>
@@ -378,7 +378,7 @@ export function NotesIndex({
                               </p>
                             </div>
 
-                            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-border/50 pt-3 text-[11px] text-muted-foreground">
+                            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-border/50 pt-3 text-xs text-muted-foreground">
                               <span>{t.notes.index.recordedBy}</span>
                               <span className="font-medium text-foreground/70 flex items-center gap-1.5">
                                 <span className="size-1 rounded-full bg-foreground/40" />
@@ -420,7 +420,7 @@ export function NotesIndex({
       ) : query ? (
         <section
           aria-labelledby="no-note-results-title"
-          className="mt-8 rounded-[var(--radius-lg)] border border-border/80 bg-card/40 py-12 text-center shadow-xs"
+          className="mt-8 rounded-lg border border-border/80 bg-card/40 py-12 text-center shadow-xs"
         >
           <h2
             className="text-base font-semibold text-foreground"
@@ -442,7 +442,7 @@ export function NotesIndex({
       ) : (
         <section
           aria-labelledby="no-notes-title"
-          className="mt-8 rounded-[var(--radius-lg)] border border-border/80 bg-card/40 py-12 text-center shadow-xs"
+          className="mt-8 rounded-lg border border-border/80 bg-card/40 py-12 text-center shadow-xs"
         >
           <h2
             className="text-base font-semibold text-foreground"

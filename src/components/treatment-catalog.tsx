@@ -116,7 +116,7 @@ export function TreatmentCatalog({
 
   if (!treatments.length) {
     return (
-      <section className="mt-8 rounded-[var(--radius-lg)] border border-border/80 bg-card/40 py-12 text-center shadow-xs">
+      <section className="mt-8 rounded-lg border border-border/80 bg-card/40 py-12 text-center shadow-xs">
         <p className="font-semibold text-foreground">
           {t.treatments.catalog.emptyReferences}
         </p>
@@ -134,7 +134,7 @@ export function TreatmentCatalog({
         <div className="max-w-md flex-1">
           <div className="flex items-center justify-between gap-2">
             <label
-              className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground"
+              className="text-xs font-semibold uppercase tracking-wider text-muted-foreground"
               htmlFor="treatment-catalog-search"
             >
               {t.treatments.catalog.filterLabel}
@@ -152,7 +152,7 @@ export function TreatmentCatalog({
               className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground"
             />
             <Input
-              className="h-10 rounded-[var(--radius-md)] border-border/80 bg-background/60 pl-10 pr-10 text-sm shadow-xs backdrop-blur-xs transition-all focus:border-foreground/30 focus:bg-background"
+              className="h-10 rounded-md border-border/80 bg-background/60 pl-10 pr-10 text-sm shadow-xs backdrop-blur-xs transition-all focus:border-foreground/30 focus:bg-background"
               id="treatment-catalog-search"
               onChange={(event) => setSearchQuery(event.target.value)}
               placeholder={t.treatments.searchPlaceholder}
@@ -178,40 +178,34 @@ export function TreatmentCatalog({
           aria-label={t.treatments.catalog.categoryFilterLabel}
           className="inline-flex min-w-0 max-w-full items-center self-start overflow-x-auto rounded-full border border-border/80 bg-surface/80 p-1 shadow-xs backdrop-blur-xs lg:self-end"
         >
-          <button
+          <Button
             aria-pressed={selectedCategory === "all"}
-            className={cn(
-              "dms-pressable shrink-0 rounded-full px-3 py-1 text-xs font-medium whitespace-nowrap transition-all",
-              selectedCategory === "all"
-                ? "bg-secondary text-foreground font-semibold shadow-2xs"
-                : "text-muted-foreground hover:text-foreground",
-            )}
+            className="shrink-0 px-3 py-1 whitespace-nowrap"
             onClick={() => setSelectedCategory("all")}
+            size="auto"
             type="button"
+            variant="segment"
           >
             <span>{t.treatments.allCategories}</span>
-            <span className="ml-1 text-muted-foreground">
+            <span className="text-muted-foreground">
               ({localizedTreatments.length})
             </span>
-          </button>
+          </Button>
           {groups.map((group) => (
-            <button
+            <Button
               aria-pressed={selectedCategory === group.category}
-              className={cn(
-                "dms-pressable shrink-0 rounded-full px-3 py-1 text-xs font-medium whitespace-nowrap transition-all",
-                selectedCategory === group.category
-                  ? "bg-secondary text-foreground font-semibold shadow-2xs"
-                  : "text-muted-foreground hover:text-foreground",
-              )}
+              className="shrink-0 px-3 py-1 whitespace-nowrap"
               key={group.category}
               onClick={() => setSelectedCategory(group.category)}
+              size="auto"
               type="button"
+              variant="segment"
             >
               <span>{group.category}</span>
-              <span className="ml-1 text-muted-foreground">
+              <span className="text-muted-foreground">
                 ({group.treatments.length})
               </span>
-            </button>
+            </Button>
           ))}
         </nav>
       </div>
@@ -232,7 +226,7 @@ export function TreatmentCatalog({
       ) : (
         <section
           aria-labelledby="no-treatment-results-title"
-          className="mt-8 rounded-[var(--radius-lg)] border border-border/80 bg-card/40 py-12 text-center shadow-xs"
+          className="mt-8 rounded-lg border border-border/80 bg-card/40 py-12 text-center shadow-xs"
         >
           <h2
             className="text-base font-semibold text-foreground"
@@ -285,7 +279,7 @@ function TreatmentCatalogGroup({
           {group.category}
         </h2>
         <Badge
-          className="border-border/70 bg-secondary/50 text-[11px] font-medium tabular-nums text-muted-foreground"
+          className="border-border/70 bg-secondary/50 text-xs font-medium tabular-nums text-muted-foreground"
           variant="outline"
         >
           {group.treatments.length}
@@ -300,7 +294,7 @@ function TreatmentCatalogGroup({
           return (
             <li
               className={cn(
-                "group relative rounded-[var(--radius-lg)] border border-border/80 bg-card/30 p-4.5 shadow-xs transition-all duration-150 hover:border-foreground/20 hover:bg-card hover:shadow-xs",
+                "group relative rounded-lg border border-border/80 bg-card/30 p-4.5 shadow-xs transition-all duration-150 hover:border-foreground/20 hover:bg-card hover:shadow-xs",
                 selected &&
                   "border-foreground/30 bg-secondary/30 ring-1 ring-foreground/20 shadow-xs",
               )}
@@ -311,25 +305,27 @@ function TreatmentCatalogGroup({
               <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded border border-border/70 bg-secondary/60 px-2 py-0.5 text-[10px] font-medium tracking-wider uppercase text-muted-foreground">
+                    <span className="rounded border border-border/70 bg-secondary/60 px-2 py-0.5 text-xs font-medium tracking-wider uppercase text-muted-foreground">
                       {treatment.category}
                     </span>
                     {selected ? (
-                      <span className="rounded border border-border bg-foreground text-background px-2 py-0.5 text-[10px] font-medium">
+                      <span className="rounded border border-border bg-foreground text-background px-2 py-0.5 text-xs font-medium">
                         {t.treatments.catalog.selectedContext}
                       </span>
                     ) : null}
                   </div>
 
                   <div className="mt-1.5">
-                    <button
+                    <Button
                       aria-controls={`treatment-details-${treatment.id}`}
                       aria-expanded={expanded}
-                      className="dms-pressable -ml-1 inline-flex min-h-8 items-center gap-2 rounded-[var(--radius-sm)] px-1 text-left text-base font-semibold tracking-tight text-foreground transition-opacity hover:opacity-85 focus-visible:outline-none"
+                      className="-ml-1 min-h-8 justify-start px-1 text-left text-base tracking-tight whitespace-normal"
                       onClick={() =>
                         onExpandedChange(expanded ? null : treatment.id)
                       }
+                      size="auto"
                       type="button"
+                      variant="link"
                     >
                       <span>{treatment.name}</span>
                       <ChevronDown
@@ -339,7 +335,7 @@ function TreatmentCatalogGroup({
                           expanded && "rotate-180 text-foreground",
                         )}
                       />
-                    </button>
+                    </Button>
                     <p className="mt-0.5 max-w-3xl text-xs sm:text-sm leading-relaxed text-muted-foreground">
                       {treatment.description}
                     </p>
@@ -352,7 +348,7 @@ function TreatmentCatalogGroup({
                       aria-hidden
                       className="size-3 text-muted-foreground"
                     />
-                    <span className="font-mono text-[11px]">
+                    <span className="font-mono text-xs">
                       {treatment.defaultDurationMinutes} min
                     </span>
                   </div>
@@ -374,7 +370,7 @@ function TreatmentCatalogGroup({
 
               {expanded ? (
                 <div
-                  className="mt-3.5 rounded-[var(--radius-md)] border border-border/70 bg-secondary/20 p-3.5 text-xs leading-relaxed text-muted-foreground"
+                  className="mt-3.5 rounded-md border border-border/70 bg-secondary/20 p-3.5 text-xs leading-relaxed text-muted-foreground"
                   id={`treatment-details-${treatment.id}`}
                 >
                   <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">

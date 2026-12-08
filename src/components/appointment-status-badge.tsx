@@ -36,7 +36,7 @@ export function AppointmentStatusBadge({
   return (
     <Badge
       className={cn(
-        "gap-1.5 border-border/80 bg-secondary/40 px-2.5 py-0.5 text-[11px] font-medium text-foreground/80 shadow-2xs backdrop-blur-xs transition-colors hover:bg-secondary/60",
+        "gap-1.5 border-border/80 bg-secondary/40 px-2.5 py-0.5 text-xs font-medium text-foreground/80 shadow-2xs backdrop-blur-xs transition-colors hover:bg-secondary/60",
         className,
       )}
       variant="outline"

@@ -124,7 +124,7 @@ export default async function PatientPage({ params }: PatientPageProps) {
       <main className="mx-auto flex min-h-[calc(100vh-4rem)] w-full max-w-7xl items-center px-4 py-8 sm:px-6 lg:px-8">
         <section
           aria-labelledby="patient-record-error-title"
-          className="max-w-lg rounded-[var(--radius-lg)] border border-border/80 bg-card/40 p-8 shadow-xs"
+          className="max-w-lg rounded-lg border border-border/80 bg-card/40 p-8 shadow-xs"
         >
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
             <span className="font-semibold uppercase tracking-wider text-accent">
@@ -234,10 +234,10 @@ export default async function PatientPage({ params }: PatientPageProps) {
               </div>
               <div>
                 <div className="flex flex-wrap items-center gap-2.5">
-                  <h1 className="text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
+                  <h1 className="text-3xl font-semibold tracking-title text-foreground sm:text-4xl">
                     {name}
                   </h1>
-                  <span className="rounded border border-border/70 bg-secondary/60 px-2 py-0.5 font-mono text-[11px] font-medium text-muted-foreground">
+                  <span className="rounded border border-border/70 bg-secondary/60 px-2 py-0.5 font-mono text-xs font-medium text-muted-foreground">
                     {patient.identifier}
                   </span>
                   {patient.archivedAt ? (
@@ -295,7 +295,7 @@ export default async function PatientPage({ params }: PatientPageProps) {
         </div>
 
         {patient.archivedAt ? (
-          <p className="mt-5 rounded-[var(--radius-md)] border border-destructive/20 bg-destructive/5 p-3.5 text-xs font-medium leading-relaxed text-muted-foreground">
+          <p className="mt-5 rounded-md border border-destructive/20 bg-destructive/5 p-3.5 text-xs font-medium leading-relaxed text-muted-foreground">
             {t.patients.record.archivedNotice(
               formatDemoDate(new Date(patient.archivedAt), locale),
             )}
@@ -305,7 +305,7 @@ export default async function PatientPage({ params }: PatientPageProps) {
         {/* Patient Summary Clinical Vitals Strip */}
         <section
           aria-label={t.patients.record.summaryLabel}
-          className="mt-6 grid grid-cols-1 divide-y divide-border/60 rounded-[var(--radius-lg)] border border-border/80 bg-card/40 shadow-xs sm:grid-cols-3 sm:divide-x sm:divide-y-0"
+          className="mt-6 grid grid-cols-1 divide-y divide-border/60 rounded-lg border border-border/80 bg-card/40 shadow-xs sm:grid-cols-3 sm:divide-x sm:divide-y-0"
         >
           {/* Clinical Alert Section */}
           <div className="p-4 sm:p-5">
@@ -315,7 +315,7 @@ export default async function PatientPage({ params }: PatientPageProps) {
               ) : (
                 <span className="size-1.5 rounded-full bg-muted-foreground/50" />
               )}
-              <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+              <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                 {t.patients.record.alertLabel}
               </p>
             </div>
@@ -331,7 +331,7 @@ export default async function PatientPage({ params }: PatientPageProps) {
 
           {/* Visit History Section */}
           <div className="p-4 sm:p-5">
-            <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               {t.patients.record.visitsLabel}
             </p>
             <p className="mt-1 text-sm font-semibold tracking-tight text-foreground">
@@ -347,7 +347,7 @@ export default async function PatientPage({ params }: PatientPageProps) {
 
           {/* Scheduling Profile Section */}
           <div className="p-4 sm:p-5">
-            <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               {t.patients.record.schedulingPrefLabel}
             </p>
             <p className="mt-1 text-sm font-semibold tracking-tight text-foreground">
@@ -367,9 +367,9 @@ export default async function PatientPage({ params }: PatientPageProps) {
           className="border-b border-border/70 py-8"
         >
           <div className="grid gap-6 md:grid-cols-2">
-            <div className="rounded-[var(--radius-lg)] border border-border/80 bg-card/40 p-5 shadow-xs transition-all hover:border-foreground/20 hover:bg-card">
+            <div className="rounded-lg border border-border/80 bg-card/40 p-5 shadow-xs transition-all hover:border-foreground/20 hover:bg-card">
               <div className="flex items-center justify-between">
-                <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                   {t.patients.record.nextAppointmentLabel}
                 </p>
                 <AppointmentStatusBadge
@@ -411,12 +411,12 @@ export default async function PatientPage({ params }: PatientPageProps) {
             </div>
 
             {localizedRelevantTreatment ? (
-              <div className="rounded-[var(--radius-lg)] border border-border/80 bg-card/40 p-5 shadow-xs transition-all hover:border-foreground/20 hover:bg-card">
+              <div className="rounded-lg border border-border/80 bg-card/40 p-5 shadow-xs transition-all hover:border-foreground/20 hover:bg-card">
                 <div className="flex items-center justify-between">
-                  <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                     {t.patients.record.linkedTreatmentLabel}
                   </p>
-                  <span className="rounded border border-border/70 bg-secondary/60 px-2 py-0.5 font-mono text-[10px] font-medium tabular-nums text-muted-foreground">
+                  <span className="rounded border border-border/70 bg-secondary/60 px-2 py-0.5 font-mono text-xs font-medium tabular-nums text-muted-foreground">
                     {localizedRelevantTreatment.defaultDurationMinutes} min
                   </span>
                 </div>
@@ -456,9 +456,9 @@ export default async function PatientPage({ params }: PatientPageProps) {
           aria-labelledby="next-appointment-title"
           className="border-b border-border/70 py-8"
         >
-          <div className="flex flex-col gap-4 rounded-[var(--radius-lg)] border border-border/80 bg-card/40 p-5 shadow-xs sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-4 rounded-lg border border-border/80 bg-card/40 p-5 shadow-xs sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+              <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                 {t.patients.record.scheduledCareLabel}
               </p>
               <h2

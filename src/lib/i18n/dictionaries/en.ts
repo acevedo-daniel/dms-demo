@@ -783,6 +783,12 @@ export const enDictionary: Dictionary = {
     metaDescription:
       "Patient directory for Atelier Dental with clinical history, timing preferences, and alerts.",
     heading: "Patients",
+    directoryLoadError: {
+      eyebrow: "Patient directory",
+      title: "Could not load the patient directory.",
+      description: "Directory data is currently unavailable. Try again.",
+      retry: "Retry",
+    },
     addPatient: "Add patient",
     searchPlaceholder: "Search by name, identifier, or phone...",
     filterAll: "All patients",

@@ -33,8 +33,8 @@ function SelectTrigger({
     <SelectPrimitive.Trigger
       data-slot="select-trigger"
       className={cn(
-        "dms-pressable dms-field flex h-[var(--control-md)] w-full items-center justify-between gap-2 rounded-[var(--radius-sm)] border border-border bg-card px-3 py-2 text-sm text-foreground shadow-xs outline-none focus:border-accent focus:ring-1 focus:ring-accent disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1 transition-colors",
-        "aria-invalid:border-destructive/80 aria-invalid:ring-2 aria-invalid:ring-destructive/15 aria-invalid:bg-destructive/[0.02]",
+        "dms-pressable dms-field flex h-[var(--control-md)] w-full items-center justify-between gap-2 rounded-sm border border-border bg-card px-3 py-2 text-sm text-foreground shadow-xs outline-none focus:border-accent focus:ring-1 focus:ring-accent disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1 transition-colors",
+        "aria-invalid:border-destructive/80 aria-invalid:ring-2 aria-invalid:ring-destructive/15 aria-invalid:bg-destructive/5",
         className,
       )}
       {...props}
@@ -94,7 +94,7 @@ function SelectContent({
       <SelectPrimitive.Content
         data-slot="select-content"
         className={cn(
-          "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 relative z-50 max-h-96 min-w-[8rem] overflow-hidden rounded-[var(--radius-md)] border border-border bg-surface-raised text-foreground shadow-raised duration-[var(--motion-fast)] ease-[var(--ease-standard)]",
+          "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 relative z-50 max-h-96 min-w-[8rem] overflow-hidden rounded-md border border-border bg-surface-raised text-foreground shadow-raised duration-[var(--motion-fast)] ease-[var(--ease-standard)]",
           position === "popper" &&
             "data-[side=bottom]:translate-y-1 data-[side=left]:-translate-x-1 data-[side=right]:translate-x-1 data-[side=top]:-translate-y-1",
           className,
@@ -143,7 +143,7 @@ function SelectItem({
     <SelectPrimitive.Item
       data-slot="select-item"
       className={cn(
-        "relative flex w-full cursor-pointer select-none items-center rounded-[var(--radius-sm)] py-2 pr-8 pl-2.5 text-sm outline-none transition-colors duration-100 hover:bg-secondary focus:bg-secondary focus:text-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+        "relative flex w-full cursor-pointer select-none items-center rounded-sm py-2 pr-8 pl-2.5 text-sm outline-none transition-colors duration-100 hover:bg-secondary focus:bg-secondary focus:text-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
         className,
       )}
       {...props}
@@ -256,15 +256,15 @@ function StudioSelect({
           aria-invalid={props["aria-invalid"]}
           autoFocus={autoFocus}
           className={cn(
-            "h-11 rounded-[var(--radius-md)] border-border/80 bg-background/60 px-3.5 text-sm shadow-xs backdrop-blur-xs transition-all hover:border-foreground/20 focus:border-foreground/30 focus:bg-background",
+            "h-11 rounded-md border-border/80 bg-background/60 px-3.5 text-sm shadow-xs backdrop-blur-xs transition-all hover:border-foreground/20 focus:border-foreground/30 focus:bg-background",
             props["aria-invalid"] &&
-              "border-destructive/80 ring-2 ring-destructive/15 bg-destructive/[0.02] hover:border-destructive",
+              "border-destructive/80 ring-2 ring-destructive/15 bg-destructive/5 hover:border-destructive",
             className,
           )}
         >
           <SelectValue placeholder={placeholder} />
         </SelectTrigger>
-        <SelectContent className="max-h-72 rounded-[var(--radius-lg)] border-border/80 bg-popover/95 shadow-raised backdrop-blur-md">
+        <SelectContent className="max-h-72 rounded-lg border-border/80 bg-popover/95 shadow-raised backdrop-blur-md">
           {options.map((option) => (
             <SelectItem
               className="py-2.5 text-sm font-medium"

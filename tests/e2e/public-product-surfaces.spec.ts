@@ -61,7 +61,8 @@ test("keeps demo access recovery and authorized redirects intact", async ({
   await page.route("**/api/demo/access", async (route) => {
     await route.fulfill({
       body: JSON.stringify({
-        error: "No se pudo abrir el espacio de demostración. Reintentá.",
+        error:
+          "No se pudo abrir el espacio de demostración. Inténtalo de nuevo.",
       }),
       contentType: "application/json",
       status: 503,
@@ -72,7 +73,9 @@ test("keeps demo access recovery and authorized redirects intact", async ({
     .getByRole("button", { name: "Abrir espacio de demostración" })
     .click();
   await expect(
-    page.getByText("No se pudo abrir el espacio de demostración. Reintentá."),
+    page.getByText(
+      "No se pudo abrir el espacio de demostración. Inténtalo de nuevo.",
+    ),
   ).toBeVisible();
 
   await page.unroute("**/api/demo/access");

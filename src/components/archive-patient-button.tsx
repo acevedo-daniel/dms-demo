@@ -98,7 +98,7 @@ export function ArchivePatientButton({
             {t.patients.record.archiveConfirmDesc}
           </AlertDialogDescription>
         </AlertDialogHeader>
-        <div className="rounded-[var(--radius-lg)] border border-border/70 bg-secondary/40 p-4 text-xs leading-relaxed text-muted-foreground">
+        <div className="rounded-lg border border-border/70 bg-secondary/40 p-4 text-xs leading-relaxed text-muted-foreground">
           <p>
             <strong className="font-semibold text-foreground">
               {t.patients.archive.historyLabel}

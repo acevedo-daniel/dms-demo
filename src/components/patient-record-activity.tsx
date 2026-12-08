@@ -9,6 +9,7 @@ import { useI18n } from "@/components/i18n-provider";
 import { getLocalizedTreatment } from "@/lib/i18n/treatment-labels";
 import { getLocalizedPatientNote } from "@/lib/i18n/demo-content";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 
 type ActivityItem =
   | {
@@ -76,7 +77,7 @@ export function PatientRecordActivity({ items }: PatientRecordActivityProps) {
     <section aria-labelledby="activity-title">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
             {t.patients.activity.heading}
           </p>
           <h2
@@ -94,24 +95,21 @@ export function PatientRecordActivity({ items }: PatientRecordActivityProps) {
           role="group"
         >
           {filters.map((option) => (
-            <button
+            <Button
               aria-label={option.label}
               aria-pressed={filter === option.value}
-              className={cn(
-                "dms-pressable rounded-full px-3 py-1 text-xs font-medium transition-all",
-                filter === option.value
-                  ? "bg-secondary text-foreground font-semibold shadow-2xs"
-                  : "text-muted-foreground hover:text-foreground",
-              )}
+              className="px-3 py-1"
               key={option.value}
               onClick={() => setFilter(option.value)}
+              size="auto"
               type="button"
+              variant="segment"
             >
               <span>{option.label}</span>
-              <span aria-hidden="true" className="ml-1 text-muted-foreground">
+              <span aria-hidden="true" className="text-muted-foreground">
                 ({option.count})
               </span>
-            </button>
+            </Button>
           ))}
         </div>
       </div>
@@ -132,7 +130,7 @@ export function PatientRecordActivity({ items }: PatientRecordActivityProps) {
 
             return (
               <li
-                className="group rounded-[var(--radius-lg)] border border-border/80 bg-card/40 p-4 shadow-xs transition-all duration-150 hover:border-foreground/20 hover:bg-card hover:shadow-xs sm:p-5"
+                className="group rounded-lg border border-border/80 bg-card/40 p-4 shadow-xs transition-all duration-150 hover:border-foreground/20 hover:bg-card hover:shadow-xs sm:p-5"
                 key={`${item.kind}-${item.id}`}
               >
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -172,7 +170,7 @@ export function PatientRecordActivity({ items }: PatientRecordActivityProps) {
                     </div>
                   ) : localizedTreatment && item.treatmentId ? (
                     <Link
-                      className="inline-flex items-center gap-1 rounded border border-border/70 bg-secondary/50 px-2 py-0.5 text-[11px] font-medium text-foreground/80 transition-colors hover:border-foreground/30 hover:text-foreground"
+                      className="inline-flex items-center gap-1 rounded border border-border/70 bg-secondary/50 px-2 py-0.5 text-xs font-medium text-foreground/80 transition-colors hover:border-foreground/30 hover:text-foreground"
                       href={`/demo/treatments?treatment=${item.treatmentId}`}
                     >
                       <span>{localizedTreatment.name}</span>
@@ -199,11 +197,11 @@ export function PatientRecordActivity({ items }: PatientRecordActivityProps) {
                     </Link>
                   </div>
                 ) : (
-                  <div className="mt-3 rounded-[var(--radius-md)] border border-border/60 bg-secondary/20 p-3.5 text-sm leading-relaxed text-foreground/90">
+                  <div className="mt-3 rounded-md border border-border/60 bg-secondary/20 p-3.5 text-sm leading-relaxed text-foreground/90">
                     <p className="whitespace-pre-wrap font-sans text-xs sm:text-sm">
                       {getLocalizedPatientNote(item.id, item.body, locale)}
                     </p>
-                    <div className="mt-2.5 flex items-center gap-2 border-t border-border/40 pt-2 text-[10px] text-muted-foreground">
+                    <div className="mt-2.5 flex items-center gap-2 border-t border-border/40 pt-2 text-xs text-muted-foreground">
                       <span className="size-1 rounded-full bg-foreground/40" />
                       <span>{t.patients.activity.sessionRecord}</span>
                     </div>
@@ -216,7 +214,7 @@ export function PatientRecordActivity({ items }: PatientRecordActivityProps) {
       ) : (
         <section
           aria-labelledby="no-activity-title"
-          className="mt-6 rounded-[var(--radius-lg)] border border-border/80 bg-card/40 py-12 text-center shadow-xs"
+          className="mt-6 rounded-lg border border-border/80 bg-card/40 py-12 text-center shadow-xs"
         >
           <h3
             className="text-base font-semibold text-foreground"

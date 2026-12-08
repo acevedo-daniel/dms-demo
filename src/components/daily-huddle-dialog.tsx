@@ -85,7 +85,7 @@ export function DailyHuddleDialog({
               </DialogDescription>
             </DialogHeader>
             <div className="grid grid-cols-3 gap-3">
-              <div className="rounded-lg border p-3">
+              <div className="rounded-sm border p-3">
                 <p className="text-xs text-muted-foreground">
                   {t.dashboard.huddleDialog.appointments}
                 </p>
@@ -93,7 +93,7 @@ export function DailyHuddleDialog({
                   {appointments.length}
                 </p>
               </div>
-              <div className="rounded-lg border p-3">
+              <div className="rounded-sm border p-3">
                 <p className="text-xs text-muted-foreground">
                   {t.dashboard.huddleDialog.arrived}
                 </p>
@@ -104,7 +104,7 @@ export function DailyHuddleDialog({
                   }
                 </p>
               </div>
-              <div className="rounded-lg border p-3">
+              <div className="rounded-sm border p-3">
                 <p className="text-xs text-muted-foreground">
                   {t.dashboard.huddleDialog.alerts}
                 </p>
@@ -112,7 +112,7 @@ export function DailyHuddleDialog({
               </div>
             </div>
             {alertCount ? (
-              <div className="rounded-lg border border-destructive/30 bg-destructive/5 p-4 text-sm">
+              <div className="rounded-sm border border-destructive/30 bg-destructive/5 p-4 text-sm">
                 <strong>{t.dashboard.huddleDialog.clinicalAlerts}</strong>
                 <ul className="mt-2 list-disc pl-5">
                   {appointments
@@ -315,7 +315,7 @@ function HuddleTable({
       <h3 className="mb-2 text-sm font-semibold uppercase tracking-wide text-muted-foreground">
         {label}
       </h3>
-      <div className="overflow-hidden rounded-lg border">
+      <div className="overflow-hidden rounded-sm border">
         <table className="w-full text-left text-sm">
           <thead className="bg-muted/50 text-xs text-muted-foreground">
             <tr>

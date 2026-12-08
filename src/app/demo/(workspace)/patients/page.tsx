@@ -31,6 +31,9 @@ export default async function PatientsPage({
   const patients = await loadPatientDirectory();
 
   if (!patients) {
+    const { t } = await getServerTranslations();
+    const copy = t.patients.directoryLoadError;
+
     return (
       <main className="mx-auto flex min-h-[calc(100vh-4rem)] w-full max-w-7xl items-center px-4 py-8 sm:px-6 lg:px-8">
         <section
@@ -38,20 +41,19 @@ export default async function PatientsPage({
           className="max-w-lg border-y border-border py-10"
         >
           <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-            Directorio de pacientes
+            {copy.eyebrow}
           </p>
           <h1
-            className="mt-3 text-3xl font-semibold tracking-[-0.03em]"
+            className="mt-3 text-3xl font-semibold tracking-title"
             id="patient-directory-error-title"
           >
-            No se pudo cargar el directorio de pacientes.
+            {copy.title}
           </h1>
           <p className="mt-3 leading-7 text-muted-foreground">
-            Los datos del directorio no están disponibles en este momento.
-            Reintentá la carga.
+            {copy.description}
           </p>
           <Button asChild className="mt-6" variant="outline">
-            <Link href="/demo/patients">Reintentar</Link>
+            <Link href="/demo/patients">{copy.retry}</Link>
           </Button>
         </section>
       </main>

@@ -52,7 +52,7 @@ export function ExploreDmsGuide() {
   return (
     <section
       aria-labelledby="explore-title"
-      className="mt-12 rounded-[var(--radius-xl)] border border-border/80 bg-card/60 p-6 sm:p-7 shadow-xs backdrop-blur-xs"
+      className="mt-12 rounded-xl border border-border/80 bg-card/60 p-6 sm:p-7 shadow-xs backdrop-blur-xs"
     >
       <div className="flex items-start justify-between gap-4">
         <div>
@@ -60,7 +60,7 @@ export function ExploreDmsGuide() {
             <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               {t.guide.badge}
             </span>
-            <span className="rounded-full border border-border/70 bg-secondary/60 px-2.5 py-0.5 font-mono text-[10px] font-medium text-muted-foreground">
+            <span className="rounded-full border border-border/70 bg-secondary/60 px-2.5 py-0.5 font-mono text-xs font-medium text-muted-foreground">
               {t.guide.stepsCount}
             </span>
           </div>
@@ -88,7 +88,7 @@ export function ExploreDmsGuide() {
         {guideItems.map((item, index) => (
           <li key={item.label}>
             <Link
-              className="group flex h-full flex-col justify-between rounded-[var(--radius-lg)] border border-border/70 bg-background/60 p-5 transition-all duration-200 hover:border-foreground/25 hover:bg-card hover:shadow-xs"
+              className="group flex h-full flex-col justify-between rounded-lg border border-border/70 bg-background/60 p-5 transition-all duration-200 hover:border-foreground/25 hover:bg-card hover:shadow-xs"
               href={item.href}
             >
               <div>

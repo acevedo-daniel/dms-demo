@@ -67,7 +67,7 @@ export default async function Home() {
                 <span className="block text-sm font-semibold tracking-tight text-foreground leading-none">
                   DMS
                 </span>
-                <span className="mt-1 block text-[10px] font-medium uppercase tracking-wider text-muted-foreground leading-none">
+                <span className="mt-1 block text-xs font-medium uppercase tracking-wider text-muted-foreground leading-none">
                   Atelier Dental
                 </span>
               </div>
@@ -101,7 +101,7 @@ export default async function Home() {
           <div className="flex items-center gap-2.5 sm:gap-3">
             <StudioControls />
 
-            <span className="hidden items-center gap-2 rounded-full border border-border/80 bg-surface px-3 py-1 font-mono text-[11px] text-muted-foreground shadow-2xs md:inline-flex">
+            <span className="hidden items-center gap-2 rounded-full border border-border/80 bg-surface px-3 py-1 font-mono text-xs text-muted-foreground shadow-2xs md:inline-flex">
               <span className="font-semibold tracking-tight text-foreground">
                 {t.landing.header.spaceLabel}
               </span>
@@ -127,12 +127,12 @@ export default async function Home() {
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 -z-10 flex justify-center overflow-hidden"
         >
-          <div className="h-[32rem] w-[56rem] rounded-full bg-gradient-to-b from-primary/[0.05] to-transparent blur-3xl" />
+          <div className="h-[32rem] w-[56rem] rounded-full bg-gradient-to-b from-primary/5 to-transparent blur-3xl" />
         </div>
 
         {/* Hero Header Area: Centered, Prestigious, Airy */}
         <div className="mx-auto max-w-4xl text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-border/80 bg-surface/80 px-4 py-1.5 shadow-2xs backdrop-blur-xs ring-1 ring-black/[0.03]">
+          <div className="inline-flex items-center gap-2 rounded-full border border-border/80 bg-surface/80 px-4 py-1.5 shadow-2xs backdrop-blur-xs ring-1 ring-foreground/5">
             <span className="size-2 rounded-full bg-accent ring-2 ring-accent/25" />
             <span className="text-xs font-semibold uppercase tracking-wider text-accent">
               Atelier Dental
@@ -146,13 +146,13 @@ export default async function Home() {
             <span aria-hidden className="text-border">
               ·
             </span>
-            <span className="text-[11px] font-medium text-muted-foreground hidden sm:inline">
+            <span className="text-xs font-medium text-muted-foreground hidden sm:inline">
               {t.landing.hero.weekRange}
             </span>
           </div>
 
           <h1
-            className="mt-8 text-5xl font-semibold tracking-[-0.055em] text-foreground sm:text-6xl sm:leading-[1.05] lg:text-7xl"
+            className="mt-8 text-5xl font-semibold tracking-display text-foreground sm:text-6xl sm:leading-display lg:text-7xl"
             id="hero-title"
           >
             {landing.heroTitle}
@@ -186,7 +186,7 @@ export default async function Home() {
         {/* The Dynamic Studio Stage Frame with Layered Floating Cards */}
         <div className="relative mx-auto mt-14 max-w-6xl sm:mt-18 lg:mt-20">
           {/* Main Stage Window Frame */}
-          <figure className="relative overflow-hidden rounded-[var(--radius-xl)] border border-border/90 bg-surface/90 shadow-[0_32px_80px_-16px_rgb(23_23_21_/_0.12)] ring-1 ring-black/[0.04]">
+          <figure className="relative overflow-hidden rounded-xl border border-border/90 bg-surface/90 shadow-showcase ring-1 ring-foreground/5">
             {/* Precision macOS/Atelier Window Chrome */}
             <div className="flex items-center justify-between border-b border-border/70 bg-secondary/30 px-4 py-3 sm:px-5">
               <div className="flex items-center gap-2.5">
@@ -203,7 +203,7 @@ export default async function Home() {
                 </div>
               </div>
               <div className="flex items-center gap-3 text-xs text-muted-foreground">
-                <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-surface px-2.5 py-0.5 border border-border/70 text-[11px] font-medium">
+                <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-surface px-2.5 py-0.5 border border-border/70 text-xs font-medium">
                   <span className="size-1.5 rounded-full bg-accent" />
                   {t.landing.hero.scheduleMeta}
                 </span>
@@ -214,7 +214,7 @@ export default async function Home() {
             <div className="relative p-2 sm:p-3 bg-secondary/10">
               <Image
                 alt={t.landing.hero.screenshotAlt}
-                className="aspect-[16/10] w-full rounded-[var(--radius-lg)] border border-border/80 object-cover object-left-top shadow-inner"
+                className="aspect-[16/10] w-full rounded-lg border border-border/80 object-cover object-left-top shadow-inner"
                 priority
                 sizes="(min-width: 1280px) 1152px, (min-width: 1024px) 90vw, 100vw"
                 src={scheduleScreenshot}
@@ -234,7 +234,7 @@ export default async function Home() {
                 <span className="text-xs text-muted-foreground">
                   {t.landing.hero.workspaceLabel}
                 </span>
-                <span className="hidden md:inline-flex rounded-full border border-border/70 bg-secondary/50 px-2.5 py-0.5 text-[10px] font-medium text-foreground/80">
+                <span className="hidden md:inline-flex rounded-full border border-border/70 bg-secondary/50 px-2.5 py-0.5 text-xs font-medium text-foreground/80">
                   {t.landing.hero.continuityLabel}
                 </span>
               </div>
@@ -242,7 +242,7 @@ export default async function Home() {
           </figure>
 
           {/* Floating Live Card: Up Next (Top Right) */}
-          <div className="pointer-events-none hidden md:flex absolute -top-5 -right-3 lg:-right-5 z-10 items-center gap-3 rounded-[var(--radius-lg)] border border-border/80 bg-surface/95 p-3.5 shadow-raised backdrop-blur-md">
+          <div className="pointer-events-none hidden md:flex absolute -top-5 -right-3 lg:-right-5 z-10 items-center gap-3 rounded-lg border border-border/80 bg-surface/95 p-3.5 shadow-raised backdrop-blur-md">
             <div className="flex size-9 shrink-0 items-center justify-center rounded-full border border-border bg-secondary text-xs font-semibold text-foreground/80">
               <span>ER</span>
             </div>
@@ -260,7 +260,7 @@ export default async function Home() {
           </div>
 
           {/* Floating Live Card: Shift Handover (Bottom Left) */}
-          <div className="pointer-events-none hidden md:flex absolute -bottom-5 -left-3 lg:-left-5 z-10 items-center gap-3 rounded-[var(--radius-lg)] border border-border/80 bg-surface/95 p-3.5 shadow-raised backdrop-blur-md">
+          <div className="pointer-events-none hidden md:flex absolute -bottom-5 -left-3 lg:-left-5 z-10 items-center gap-3 rounded-lg border border-border/80 bg-surface/95 p-3.5 shadow-raised backdrop-blur-md">
             <div className="flex size-9 shrink-0 items-center justify-center rounded-full border border-border bg-secondary text-xs font-semibold text-foreground/80">
               <NotebookPen aria-hidden className="size-4" />
             </div>
@@ -269,7 +269,7 @@ export default async function Home() {
                 <span className="text-xs font-semibold text-foreground">
                   {t.landing.hero.handoverNoteLabel}
                 </span>
-                <span className="text-[10px] text-muted-foreground">
+                <span className="text-xs text-muted-foreground">
                   {t.landing.hero.handoverNoteTime}
                 </span>
               </div>
@@ -282,47 +282,47 @@ export default async function Home() {
 
         {/* Value Metrics Band Grounding Section 1 */}
         <div className="mx-auto mt-16 grid max-w-5xl grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-6 border-t border-border/70 pt-10">
-          <div className="rounded-[var(--radius-md)] border border-border/60 bg-surface/60 p-4 text-center">
+          <div className="rounded-md border border-border/60 bg-surface/60 p-4 text-center">
             <p className="font-display text-2xl font-semibold text-foreground">
               30m
             </p>
             <p className="mt-1 text-xs font-medium text-foreground">
               {t.landing.metrics.blocksLabel}
             </p>
-            <p className="mt-0.5 text-[11px] text-muted-foreground">
+            <p className="mt-0.5 text-xs text-muted-foreground">
               {t.landing.metrics.blocksDesc}
             </p>
           </div>
-          <div className="rounded-[var(--radius-md)] border border-border/60 bg-surface/60 p-4 text-center">
+          <div className="rounded-md border border-border/60 bg-surface/60 p-4 text-center">
             <p className="font-display text-2xl font-semibold text-foreground">
               0
             </p>
             <p className="mt-1 text-xs font-medium text-foreground">
               {t.landing.metrics.conflictsLabel}
             </p>
-            <p className="mt-0.5 text-[11px] text-muted-foreground">
+            <p className="mt-0.5 text-xs text-muted-foreground">
               {t.landing.metrics.conflictsDesc}
             </p>
           </div>
-          <div className="rounded-[var(--radius-md)] border border-border/60 bg-surface/60 p-4 text-center">
+          <div className="rounded-md border border-border/60 bg-surface/60 p-4 text-center">
             <p className="font-display text-2xl font-semibold text-foreground">
               100%
             </p>
             <p className="mt-1 text-xs font-medium text-foreground">
               {t.landing.metrics.contextLabel}
             </p>
-            <p className="mt-0.5 text-[11px] text-muted-foreground">
+            <p className="mt-0.5 text-xs text-muted-foreground">
               {t.landing.metrics.contextDesc}
             </p>
           </div>
-          <div className="rounded-[var(--radius-md)] border border-border/60 bg-surface/60 p-4 text-center">
+          <div className="rounded-md border border-border/60 bg-surface/60 p-4 text-center">
             <p className="font-display text-2xl font-semibold text-foreground">
               {t.landing.metrics.rhythmValue}
             </p>
             <p className="mt-1 text-xs font-medium text-foreground">
               {t.landing.metrics.rhythmLabel}
             </p>
-            <p className="mt-0.5 text-[11px] text-muted-foreground">
+            <p className="mt-0.5 text-xs text-muted-foreground">
               {t.landing.metrics.rhythmDesc}
             </p>
           </div>
@@ -339,7 +339,7 @@ export default async function Home() {
             {landing.previewBadge}
           </p>
           <h2
-            className="mt-3.5 text-3xl font-semibold tracking-[-0.04em] text-foreground sm:text-4xl lg:text-5xl"
+            className="mt-3.5 text-3xl font-semibold tracking-title text-foreground sm:text-4xl lg:text-5xl"
             id="workflow-title"
           >
             {landing.featuresHeading}
@@ -352,7 +352,7 @@ export default async function Home() {
         {/* Expansive Bento Grid */}
         <div className="mt-14 sm:mt-18 grid gap-6 lg:grid-cols-12">
           {/* Bento Card 1: 5-Day Schedule Matrix */}
-          <div className="group relative flex flex-col justify-between overflow-hidden rounded-[var(--radius-xl)] border border-border/80 bg-gradient-to-br from-card via-card to-secondary/30 p-7 sm:p-9 shadow-xs transition-all duration-200 hover:border-foreground/20 hover:shadow-sm lg:col-span-7">
+          <div className="group relative flex flex-col justify-between overflow-hidden rounded-xl border border-border/80 bg-gradient-to-br from-card via-card to-secondary/30 p-7 sm:p-9 shadow-xs transition-all duration-200 hover:border-foreground/20 hover:shadow-sm lg:col-span-7">
             <div>
               <div className="flex items-center justify-between">
                 <div className="flex size-10 items-center justify-center rounded-full border border-border bg-surface text-foreground/75 shadow-2xs">
@@ -371,7 +371,7 @@ export default async function Home() {
             </div>
 
             {/* Rich Visual Mockup Component */}
-            <div className="mt-8 rounded-[var(--radius-lg)] border border-border/70 bg-surface/90 p-5 shadow-xs backdrop-blur-xs">
+            <div className="mt-8 rounded-lg border border-border/70 bg-surface/90 p-5 shadow-xs backdrop-blur-xs">
               <div className="flex items-center justify-between border-b border-border/60 pb-3">
                 <div className="flex items-center gap-2">
                   <span className="size-1.5 rounded-full bg-accent" />
@@ -383,7 +383,7 @@ export default async function Home() {
                   {t.landing.workflow.scheduleDate}
                 </span>
               </div>
-              <div className="mt-4 rounded-[var(--radius-md)] border border-border/80 bg-secondary/30 p-4">
+              <div className="mt-4 rounded-md border border-border/80 bg-secondary/30 p-4">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-xs font-semibold tabular-nums text-foreground">
                     09:30 – 10:15
@@ -397,7 +397,7 @@ export default async function Home() {
                   {t.landing.workflow.scheduleDuration}
                 </p>
               </div>
-              <div className="mt-4 flex items-center justify-between border-t border-border/60 pt-3 text-[11px] text-muted-foreground">
+              <div className="mt-4 flex items-center justify-between border-t border-border/60 pt-3 text-xs text-muted-foreground">
                 <span>{t.landing.workflow.scheduleCoordination}</span>
                 <span className="font-mono text-foreground font-medium">
                   {t.landing.workflow.scheduleResolution}
@@ -407,7 +407,7 @@ export default async function Home() {
           </div>
 
           {/* Bento Card 2: Living Patient Context */}
-          <div className="group relative flex flex-col justify-between overflow-hidden rounded-[var(--radius-xl)] border border-border/80 bg-gradient-to-br from-card via-card to-secondary/30 p-7 sm:p-9 shadow-xs transition-all duration-200 hover:border-foreground/20 hover:shadow-sm lg:col-span-5">
+          <div className="group relative flex flex-col justify-between overflow-hidden rounded-xl border border-border/80 bg-gradient-to-br from-card via-card to-secondary/30 p-7 sm:p-9 shadow-xs transition-all duration-200 hover:border-foreground/20 hover:shadow-sm lg:col-span-5">
             <div>
               <div className="flex items-center justify-between">
                 <div className="flex size-10 items-center justify-center rounded-full border border-border bg-surface text-foreground/75 shadow-2xs">
@@ -426,7 +426,7 @@ export default async function Home() {
             </div>
 
             {/* Rich Visual Mockup Component */}
-            <div className="mt-8 rounded-[var(--radius-lg)] border border-border/70 bg-surface/90 p-5 shadow-xs backdrop-blur-xs">
+            <div className="mt-8 rounded-lg border border-border/70 bg-surface/90 p-5 shadow-xs backdrop-blur-xs">
               <div className="flex items-center gap-3.5">
                 <div
                   aria-hidden
@@ -455,7 +455,7 @@ export default async function Home() {
                   {t.landing.workflow.patientsPreference}
                 </Badge>
               </div>
-              <div className="mt-4 flex items-center justify-between border-t border-border/60 pt-3 text-[11px] text-muted-foreground">
+              <div className="mt-4 flex items-center justify-between border-t border-border/60 pt-3 text-xs text-muted-foreground">
                 <span>{t.landing.workflow.patientsTimeline}</span>
                 <span className="text-foreground/80 font-medium">
                   {t.landing.workflow.patientsHistory}
@@ -465,7 +465,7 @@ export default async function Home() {
           </div>
 
           {/* Bento Card 3: Clinical Treatment Catalog */}
-          <div className="group relative flex flex-col justify-between overflow-hidden rounded-[var(--radius-xl)] border border-border/80 bg-gradient-to-br from-card via-card to-secondary/30 p-7 sm:p-9 shadow-xs transition-all duration-200 hover:border-foreground/20 hover:shadow-sm lg:col-span-5">
+          <div className="group relative flex flex-col justify-between overflow-hidden rounded-xl border border-border/80 bg-gradient-to-br from-card via-card to-secondary/30 p-7 sm:p-9 shadow-xs transition-all duration-200 hover:border-foreground/20 hover:shadow-sm lg:col-span-5">
             <div>
               <div className="flex items-center justify-between">
                 <div className="flex size-10 items-center justify-center rounded-full border border-border bg-surface text-foreground/75 shadow-2xs">
@@ -484,7 +484,7 @@ export default async function Home() {
             </div>
 
             {/* Rich Visual Mockup Component */}
-            <div className="mt-8 rounded-[var(--radius-lg)] border border-border/70 bg-surface/90 p-5 shadow-xs backdrop-blur-xs">
+            <div className="mt-8 rounded-lg border border-border/70 bg-surface/90 p-5 shadow-xs backdrop-blur-xs">
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <p className="text-sm font-semibold text-foreground">
@@ -509,7 +509,7 @@ export default async function Home() {
                 <span>{t.landing.workflow.protocolsPreload}</span>
                 <ArrowRight aria-hidden className="size-3 text-foreground/60" />
               </div>
-              <div className="mt-3 flex items-center justify-between border-t border-border/60 pt-2 text-[11px] text-muted-foreground">
+              <div className="mt-3 flex items-center justify-between border-t border-border/60 pt-2 text-xs text-muted-foreground">
                 <span>{t.landing.workflow.protocolsStandard}</span>
                 <span className="font-mono text-foreground font-medium">
                   8 procedimientos catalogados
@@ -519,7 +519,7 @@ export default async function Home() {
           </div>
 
           {/* Bento Card 4: Shift-Handover Notes */}
-          <div className="group relative flex flex-col justify-between overflow-hidden rounded-[var(--radius-xl)] border border-border/80 bg-gradient-to-br from-card via-card to-secondary/30 p-7 sm:p-9 shadow-xs transition-all duration-200 hover:border-foreground/20 hover:shadow-sm lg:col-span-7">
+          <div className="group relative flex flex-col justify-between overflow-hidden rounded-xl border border-border/80 bg-gradient-to-br from-card via-card to-secondary/30 p-7 sm:p-9 shadow-xs transition-all duration-200 hover:border-foreground/20 hover:shadow-sm lg:col-span-7">
             <div>
               <div className="flex items-center justify-between">
                 <div className="flex size-10 items-center justify-center rounded-full border border-border bg-surface text-foreground/75 shadow-2xs">
@@ -538,7 +538,7 @@ export default async function Home() {
             </div>
 
             {/* Rich Visual Mockup Component */}
-            <div className="mt-8 rounded-[var(--radius-lg)] border border-border/70 bg-surface/90 p-5 shadow-xs backdrop-blur-xs">
+            <div className="mt-8 rounded-lg border border-border/70 bg-surface/90 p-5 shadow-xs backdrop-blur-xs">
               <div className="flex items-center justify-between text-xs">
                 <span className="font-semibold text-foreground">
                   {t.landing.workflow.handoverPatient}
@@ -551,10 +551,10 @@ export default async function Home() {
                 {t.landing.workflow.handoverBody}
               </p>
               <div className="mt-4 flex items-center justify-between border-t border-border/60 pt-3 text-xs text-muted-foreground">
-                <span className="text-[11px]">
+                <span className="text-xs">
                   {t.landing.workflow.handoverAuthor}
                 </span>
-                <span className="text-[11px] font-medium text-foreground/70 flex items-center gap-1.5">
+                <span className="text-xs font-medium text-foreground/70 flex items-center gap-1.5">
                   <span className="size-1 rounded-full bg-foreground/40" />
                   {t.landing.workflow.handoverVerified}
                 </span>
@@ -563,7 +563,7 @@ export default async function Home() {
           </div>
 
           {/* Operational Continuity Rail (Spans all 12 columns) */}
-          <div className="lg:col-span-12 rounded-[var(--radius-xl)] border border-border/70 bg-surface/60 p-6 sm:p-8 backdrop-blur-xs">
+          <div className="lg:col-span-12 rounded-xl border border-border/70 bg-surface/60 p-6 sm:p-8 backdrop-blur-xs">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between border-b border-border/60 pb-5">
               <div className="flex items-center gap-2">
                 <span className="size-1.5 rounded-full bg-accent" />
@@ -577,9 +577,9 @@ export default async function Home() {
             </div>
 
             <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              <div className="rounded-[var(--radius-md)] border border-border/60 bg-surface/80 p-4">
+              <div className="rounded-md border border-border/60 bg-surface/80 p-4">
                 <div className="flex items-center gap-2 text-xs font-semibold text-foreground">
-                  <span className="flex size-5 items-center justify-center rounded-full border border-border/70 bg-secondary/80 font-mono text-[10px] text-foreground/80">
+                  <span className="flex size-5 items-center justify-center rounded-full border border-border/70 bg-secondary/80 font-mono text-xs text-foreground/80">
                     1
                   </span>
                   <span>{t.landing.journey.receptionTitle}</span>
@@ -589,9 +589,9 @@ export default async function Home() {
                 </p>
               </div>
 
-              <div className="rounded-[var(--radius-md)] border border-border/60 bg-surface/80 p-4">
+              <div className="rounded-md border border-border/60 bg-surface/80 p-4">
                 <div className="flex items-center gap-2 text-xs font-semibold text-foreground">
-                  <span className="flex size-5 items-center justify-center rounded-full border border-border/70 bg-secondary/80 font-mono text-[10px] text-foreground/80">
+                  <span className="flex size-5 items-center justify-center rounded-full border border-border/70 bg-secondary/80 font-mono text-xs text-foreground/80">
                     2
                   </span>
                   <span>{t.landing.journey.operatoryTitle}</span>
@@ -601,9 +601,9 @@ export default async function Home() {
                 </p>
               </div>
 
-              <div className="rounded-[var(--radius-md)] border border-border/60 bg-surface/80 p-4">
+              <div className="rounded-md border border-border/60 bg-surface/80 p-4">
                 <div className="flex items-center gap-2 text-xs font-semibold text-foreground">
-                  <span className="flex size-5 items-center justify-center rounded-full border border-border/70 bg-secondary/80 font-mono text-[10px] text-foreground/80">
+                  <span className="flex size-5 items-center justify-center rounded-full border border-border/70 bg-secondary/80 font-mono text-xs text-foreground/80">
                     3
                   </span>
                   <span>{t.landing.journey.protocolTitle}</span>
@@ -613,9 +613,9 @@ export default async function Home() {
                 </p>
               </div>
 
-              <div className="rounded-[var(--radius-md)] border border-border/60 bg-surface/80 p-4">
+              <div className="rounded-md border border-border/60 bg-surface/80 p-4">
                 <div className="flex items-center gap-2 text-xs font-semibold text-foreground">
-                  <span className="flex size-5 items-center justify-center rounded-full border border-border/70 bg-secondary/80 font-mono text-[10px] text-foreground/80">
+                  <span className="flex size-5 items-center justify-center rounded-full border border-border/70 bg-secondary/80 font-mono text-xs text-foreground/80">
                     4
                   </span>
                   <span>{t.landing.journey.handoverTitle}</span>
@@ -658,19 +658,19 @@ export default async function Home() {
 
               return (
                 <li
-                  className="group relative flex flex-col justify-between rounded-[var(--radius-xl)] border border-border/80 bg-surface/70 p-6 sm:p-7 shadow-xs transition-all duration-200 hover:border-foreground/20 hover:bg-surface/90"
+                  className="group relative flex flex-col justify-between rounded-xl border border-border/80 bg-surface/70 p-6 sm:p-7 shadow-xs transition-all duration-200 hover:border-foreground/20 hover:bg-surface/90"
                   key={label}
                 >
                   <div>
                     <div className="flex items-center justify-between">
-                      <div className="flex size-10 items-center justify-center rounded-[var(--radius-sm)] border border-border bg-surface shadow-xs">
+                      <div className="flex size-10 items-center justify-center rounded-sm border border-border bg-surface shadow-xs">
                         <Icon
                           aria-hidden
                           className="size-5 text-foreground/80"
                         />
                       </div>
                       <Badge
-                        className="border-border/80 bg-secondary/50 text-[11px] font-medium text-foreground/85"
+                        className="border-border/80 bg-secondary/50 text-xs font-medium text-foreground/85"
                         variant="outline"
                       >
                         {badge}
@@ -685,7 +685,7 @@ export default async function Home() {
                   </div>
 
                   <div className="mt-6 border-t border-border/60 pt-4">
-                    <span className="font-mono text-[11px] text-muted-foreground">
+                    <span className="font-mono text-xs text-muted-foreground">
                       {spec}
                     </span>
                   </div>
@@ -696,13 +696,13 @@ export default async function Home() {
         </ul>
 
         {/* Engineering Architecture Guarantee Strip */}
-        <div className="mt-10 rounded-[var(--radius-lg)] border border-border/70 bg-surface/50 p-5 sm:p-6">
+        <div className="mt-10 rounded-lg border border-border/70 bg-surface/50 p-5 sm:p-6">
           <div className="grid grid-cols-2 gap-4 text-center sm:grid-cols-4">
             <div>
               <p className="text-xs font-semibold text-foreground">
                 Next.js 16 App Router
               </p>
-              <p className="mt-0.5 text-[11px] text-muted-foreground">
+              <p className="mt-0.5 text-xs text-muted-foreground">
                 {t.landing.engineering.serverComponents}
               </p>
             </div>
@@ -710,7 +710,7 @@ export default async function Home() {
               <p className="text-xs font-semibold text-foreground">
                 Tailwind CSS v4
               </p>
-              <p className="mt-0.5 text-[11px] text-muted-foreground">
+              <p className="mt-0.5 text-xs text-muted-foreground">
                 {t.landing.engineering.designTokens}
               </p>
             </div>
@@ -718,7 +718,7 @@ export default async function Home() {
               <p className="text-xs font-semibold text-foreground">
                 {t.landing.engineering.typescriptLabel}
               </p>
-              <p className="mt-0.5 text-[11px] text-muted-foreground">
+              <p className="mt-0.5 text-xs text-muted-foreground">
                 {t.landing.engineering.schemaValidation}
               </p>
             </div>
@@ -726,7 +726,7 @@ export default async function Home() {
               <p className="text-xs font-semibold text-foreground">
                 Playwright E2E Suite
               </p>
-              <p className="mt-0.5 text-[11px] text-muted-foreground">
+              <p className="mt-0.5 text-xs text-muted-foreground">
                 {t.landing.engineering.responsiveCoverage}
               </p>
             </div>
@@ -750,7 +750,7 @@ export default async function Home() {
               {landing.philosophyLabel}
             </span>
           </div>
-          <h2 className="mt-4 text-3xl font-semibold tracking-[-0.04em] text-foreground sm:text-4xl">
+          <h2 className="mt-4 text-3xl font-semibold tracking-title text-foreground sm:text-4xl">
             {landing.manifestoTitle}
           </h2>
           <p className="mt-3 text-base text-muted-foreground">
@@ -759,8 +759,8 @@ export default async function Home() {
         </div>
 
         {/* Centerpiece Quote Card */}
-        <div className="mx-auto mt-12 max-w-4xl rounded-[var(--radius-xl)] border border-border/80 bg-surface/80 p-8 sm:p-14 shadow-xs">
-          <blockquote className="text-xl font-medium tracking-[-0.03em] text-foreground sm:text-2xl sm:leading-relaxed text-center">
+        <div className="mx-auto mt-12 max-w-4xl rounded-xl border border-border/80 bg-surface/80 p-8 sm:p-14 shadow-xs">
+          <blockquote className="text-xl font-medium tracking-title text-foreground sm:text-2xl sm:leading-relaxed text-center">
             {t.landing.manifesto.quote}
           </blockquote>
           <div className="mt-8 flex flex-col items-center justify-center border-t border-border/70 pt-6 text-center">
@@ -770,7 +770,7 @@ export default async function Home() {
             <p className="text-xs text-muted-foreground">
               {t.landing.manifesto.authorRole}
             </p>
-            <span className="mt-2 rounded-full bg-secondary/80 px-3 py-1 font-mono text-[10px] text-muted-foreground">
+            <span className="mt-2 rounded-full bg-secondary/80 px-3 py-1 font-mono text-xs text-muted-foreground">
               {t.landing.manifesto.standard}
             </span>
           </div>
@@ -778,7 +778,7 @@ export default async function Home() {
 
         {/* 3 Core Practice Tenets */}
         <div className="mx-auto mt-10 grid max-w-5xl gap-6 sm:grid-cols-3">
-          <div className="rounded-[var(--radius-lg)] border border-border/70 bg-surface/60 p-6 text-center sm:text-left">
+          <div className="rounded-lg border border-border/70 bg-surface/60 p-6 text-center sm:text-left">
             <p className="text-xs font-semibold uppercase tracking-wider text-accent">
               01 · {t.landing.manifesto.ergonomicsLabel}
             </p>
@@ -790,7 +790,7 @@ export default async function Home() {
             </p>
           </div>
 
-          <div className="rounded-[var(--radius-lg)] border border-border/70 bg-surface/60 p-6 text-center sm:text-left">
+          <div className="rounded-lg border border-border/70 bg-surface/60 p-6 text-center sm:text-left">
             <p className="text-xs font-semibold uppercase tracking-wider text-accent">
               02 · {t.landing.manifesto.rhythmLabel}
             </p>
@@ -802,7 +802,7 @@ export default async function Home() {
             </p>
           </div>
 
-          <div className="rounded-[var(--radius-lg)] border border-border/70 bg-surface/60 p-6 text-center sm:text-left">
+          <div className="rounded-lg border border-border/70 bg-surface/60 p-6 text-center sm:text-left">
             <p className="text-xs font-semibold uppercase tracking-wider text-accent">
               03 · {t.landing.manifesto.reliabilityLabel}
             </p>
@@ -821,13 +821,13 @@ export default async function Home() {
         aria-labelledby="demo-invitation-title"
         className="mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32 lg:px-8 lg:py-36 border-t border-border"
       >
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
           <div className="max-w-xl lg:col-span-6">
             <p className="text-xs font-semibold uppercase tracking-wider text-accent">
               {landing.demoLabel}
             </p>
             <h2
-              className="mt-3.5 text-3xl font-semibold tracking-[-0.035em] sm:text-4xl"
+              className="mt-3.5 text-3xl font-semibold tracking-title sm:text-4xl"
               id="demo-invitation-title"
             >
               {landing.demoTitle}
@@ -886,35 +886,35 @@ export default async function Home() {
           </div>
 
           <div className="lg:col-span-6 lg:pl-4">
-            <div className="rounded-[var(--radius-lg)] border border-border/90 bg-surface p-7 shadow-xs ring-1 ring-black/[0.04]">
-              <div className="flex items-start justify-between border-b border-border/80 pb-5">
+            <div className="rounded-lg border border-border/90 bg-surface p-7 shadow-xs ring-1 ring-foreground/5">
+              <div className="flex flex-wrap items-start justify-between gap-3 border-b border-border/80 pb-5 sm:flex-nowrap">
                 <div className="flex items-center gap-3">
                   <DmsLogo className="size-7" />
                   <div>
                     <p className="text-xs font-semibold tracking-tight text-foreground">
                       ATELIER DENTAL
                     </p>
-                    <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                    <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
                       {t.landing.demo.passTitle}
                     </p>
                   </div>
                 </div>
-                <div className="text-right">
+                <div className="sm:text-right">
                   <Badge
-                    className="gap-1 border-border/80 bg-secondary/60 font-mono text-[10px] font-medium uppercase tracking-wider text-foreground/80"
+                    className="gap-1 border-border/80 bg-secondary/60 font-mono text-xs font-medium uppercase tracking-wider text-foreground/80"
                     variant="outline"
                   >
                     <ShieldCheck aria-hidden className="size-3 text-accent" />
                     {t.landing.demo.passVerified}
                   </Badge>
-                  <p className="mt-1 font-mono text-[9px] tracking-widest text-muted-foreground/80">
+                  <p className="mt-1 font-mono text-xs tracking-widest text-muted-foreground/80">
                     REF · AT-2026-OP
                   </p>
                 </div>
               </div>
               <dl className="mt-5 grid grid-cols-2 gap-4 text-xs">
                 <div>
-                  <dt className="font-mono text-[10px] uppercase text-muted-foreground">
+                  <dt className="font-mono text-xs uppercase text-muted-foreground">
                     {t.landing.demo.passRoleLabel}
                   </dt>
                   <dd className="mt-1 font-medium text-foreground">
@@ -922,7 +922,7 @@ export default async function Home() {
                   </dd>
                 </div>
                 <div>
-                  <dt className="font-mono text-[10px] uppercase text-muted-foreground">
+                  <dt className="font-mono text-xs uppercase text-muted-foreground">
                     {t.landing.demo.passIdentityLabel}
                   </dt>
                   <dd className="mt-1 font-medium text-foreground">
@@ -930,7 +930,7 @@ export default async function Home() {
                   </dd>
                 </div>
                 <div>
-                  <dt className="font-mono text-[10px] uppercase text-muted-foreground">
+                  <dt className="font-mono text-xs uppercase text-muted-foreground">
                     {t.landing.demo.passDateLabel}
                   </dt>
                   <dd className="mt-1 font-mono text-foreground">
@@ -938,7 +938,7 @@ export default async function Home() {
                   </dd>
                 </div>
                 <div>
-                  <dt className="font-mono text-[10px] uppercase text-muted-foreground">
+                  <dt className="font-mono text-xs uppercase text-muted-foreground">
                     {t.landing.demo.passPrivacyLabel}
                   </dt>
                   <dd className="mt-1 font-medium text-foreground">
@@ -954,7 +954,7 @@ export default async function Home() {
                     <ArrowRight aria-hidden className="size-3.5" />
                   </Link>
                 </Button>
-                <p className="mt-2 text-center font-mono text-[10px] text-muted-foreground/80">
+                <p className="mt-2 text-center font-mono text-xs text-muted-foreground/80">
                   {t.landing.demo.passFootnote}
                 </p>
               </div>
@@ -978,7 +978,7 @@ export default async function Home() {
               <p className="mt-3.5 max-w-sm text-xs leading-6 text-muted-foreground">
                 {t.landing.footer.description}
               </p>
-              <div className="mt-4 flex items-center gap-2 font-mono text-[11px] text-muted-foreground">
+              <div className="mt-4 flex items-center gap-2 font-mono text-xs text-muted-foreground">
                 <ShieldCheck
                   aria-hidden
                   className="size-3.5 text-accent shrink-0"
@@ -1078,7 +1078,7 @@ export default async function Home() {
           {/* Bottom copyright bar */}
           <div className="flex flex-col gap-4 border-t border-border pt-8 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
             <p>{t.landing.footer.copyright}</p>
-            <div className="flex items-center gap-4 text-[11px] font-mono sm:gap-6">
+            <div className="flex items-center gap-4 text-xs font-mono sm:gap-6">
               <span>{t.landing.footer.engineeringLabel}</span>
               <span aria-hidden className="text-border">
                 ·

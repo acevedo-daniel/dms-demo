@@ -23,7 +23,6 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { NativeSelect as Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { cn } from "@/lib/utils";
 import { useI18n } from "@/components/i18n-provider";
 import { getLocalizedTreatment } from "@/lib/i18n";
 import type {
@@ -350,13 +349,15 @@ export function AppointmentForm({
             <span>{dateTimeError}</span>
             {error?.toLowerCase().includes("superpone") ||
             error?.toLowerCase().includes("overlaps") ? (
-              <button
-                className="ml-2 font-medium underline underline-offset-4"
+              <Button
+                className="ml-2 text-xs font-medium underline"
                 onClick={onRequestClose}
+                size="auto"
                 type="button"
+                variant="link"
               >
                 {t.schedule.appointmentForm.backToSchedule}
-              </button>
+              </Button>
             ) : null}
           </p>
         ) : null}
@@ -395,21 +396,19 @@ export function AppointmentForm({
             type="number"
             value={values.durationMinutes}
           />
-          <div className="flex flex-wrap gap-1.5 pt-1">
+          <div className="inline-flex flex-wrap items-center gap-0.5 rounded-full border border-border/80 bg-surface p-1 shadow-xs">
             {[15, 30, 45, 60, 90].map((mins) => (
-              <button
-                className={cn(
-                  "rounded-full border px-3 py-1 font-mono text-xs font-medium transition-all",
-                  values.durationMinutes === String(mins)
-                    ? "border-primary/20 bg-primary font-semibold text-primary-foreground shadow-xs"
-                    : "border-border/70 bg-secondary/40 text-muted-foreground hover:border-foreground/20 hover:bg-secondary hover:text-foreground",
-                )}
+              <Button
+                aria-pressed={values.durationMinutes === String(mins)}
+                className="px-3 py-1 font-mono"
                 key={mins}
                 onClick={() => onValueChange("durationMinutes", String(mins))}
+                size="auto"
                 type="button"
+                variant="segment"
               >
                 {mins}m
-              </button>
+              </Button>
             ))}
           </div>
           {durationError ? (
@@ -442,7 +441,7 @@ export function AppointmentForm({
 
         {generalError ? (
           <div
-            className="flex items-center gap-2 rounded-[var(--radius-md)] border border-destructive/30 bg-destructive/10 p-3.5 text-xs font-medium text-destructive"
+            className="flex items-center gap-2 rounded-md border border-destructive/30 bg-destructive/10 p-3.5 text-xs font-medium text-destructive"
             role="alert"
           >
             <AlertCircle aria-hidden className="size-4 shrink-0" />

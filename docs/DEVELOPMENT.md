@@ -100,3 +100,4 @@ User-facing copy lives in `src/lib/i18n/dictionaries/` (Spanish default, English
 - [ARCHITECTURE.md](ARCHITECTURE.md): architecture, component boundaries, and invariants.
 - [TESTING.md](TESTING.md): test layers, fixture isolation, and CI verification pipeline.
 - [PROJECT.md](PROJECT.md): product scope, domain rules, and business constraints.
+- [PROJECT-DESIGN.md](../design/PROJECT-DESIGN.md): visual direction, design tokens, and voice.

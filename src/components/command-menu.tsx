@@ -30,6 +30,7 @@ import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/components/i18n-provider";
 import { getLocalizedTreatment } from "@/lib/i18n";
+import { Button } from "@/components/ui/button";
 
 type CommandPatient = {
   id: string;
@@ -204,38 +205,46 @@ export function CommandMenu({
   return (
     <>
       {/* Mobile / Tablet Compact Search Trigger */}
-      <button
-        aria-label={t.commandMenu.dialog.openLabel(shortcutLabel)}
-        className="flex h-9 w-9 items-center justify-center rounded-full border border-border/80 bg-background/70 text-muted-foreground shadow-2xs transition-colors hover:border-foreground/30 hover:bg-secondary/50 hover:text-foreground md:hidden"
-        onClick={() => {
-          setQuery("");
-          setActiveIndex(0);
-          setOpen(true);
-        }}
-        type="button"
-      >
-        <Search aria-hidden className="size-4" />
-      </button>
+      <div className="flex rounded-full border border-border/80 bg-background/70 shadow-2xs transition-colors hover:border-foreground/30 hover:bg-secondary/50 md:hidden">
+        <Button
+          aria-label={t.commandMenu.dialog.openLabel(shortcutLabel)}
+          className="size-9"
+          onClick={() => {
+            setQuery("");
+            setActiveIndex(0);
+            setOpen(true);
+          }}
+          size="auto"
+          type="button"
+          variant="segment"
+        >
+          <Search aria-hidden className="size-4" />
+        </Button>
+      </div>
 
       {/* Desktop / Laptop Command Capsule */}
-      <button
-        aria-label={t.commandMenu.dialog.openLabel(shortcutLabel)}
-        className="hidden h-9 min-w-44 items-center justify-between gap-3 rounded-full border border-border/80 bg-background/70 px-3 text-left text-xs text-muted-foreground shadow-2xs transition-colors hover:border-foreground/30 hover:bg-secondary/40 hover:text-foreground md:flex lg:min-w-56"
-        onClick={() => {
-          setQuery("");
-          setActiveIndex(0);
-          setOpen(true);
-        }}
-        type="button"
-      >
-        <span className="flex items-center gap-2">
-          <Search aria-hidden className="size-3.5 text-muted-foreground" />
-          <span>{t.commandMenu.dialog.searchLabel}</span>
-        </span>
-        <kbd className="rounded border border-border/80 bg-secondary/80 px-1.5 py-0.5 font-mono text-[10px] font-medium text-foreground/80">
-          {shortcutLabel}
-        </kbd>
-      </button>
+      <div className="hidden rounded-full border border-border/80 bg-background/70 shadow-2xs transition-colors hover:border-foreground/30 hover:bg-secondary/40 md:flex">
+        <Button
+          aria-label={t.commandMenu.dialog.openLabel(shortcutLabel)}
+          className="h-9 min-w-44 justify-between gap-3 px-3 text-left font-normal lg:min-w-56"
+          onClick={() => {
+            setQuery("");
+            setActiveIndex(0);
+            setOpen(true);
+          }}
+          size="auto"
+          type="button"
+          variant="segment"
+        >
+          <span className="flex items-center gap-2">
+            <Search aria-hidden className="size-3.5 text-muted-foreground" />
+            <span>{t.commandMenu.dialog.searchLabel}</span>
+          </span>
+          <kbd className="rounded border border-border/80 bg-secondary/80 px-1.5 py-0.5 font-mono text-xs font-medium text-foreground/80">
+            {shortcutLabel}
+          </kbd>
+        </Button>
+      </div>
 
       <Dialog onOpenChange={setOpen} open={open}>
         <DialogContent className="max-w-xl overflow-hidden p-0">
@@ -297,26 +306,26 @@ export function CommandMenu({
               ) : null}
             </div>
           </div>
-          <div className="flex items-center justify-between border-t border-border/80 bg-muted/20 px-4 py-2.5 text-[11px] text-muted-foreground">
+          <div className="flex items-center justify-between border-t border-border/80 bg-muted/20 px-4 py-2.5 text-xs text-muted-foreground">
             <div className="flex items-center gap-3">
               <span className="inline-flex items-center gap-1">
-                <kbd className="rounded border border-border/80 bg-secondary/80 px-1 py-0.5 font-mono text-[10px] text-foreground/80">
+                <kbd className="rounded border border-border/80 bg-secondary/80 px-1 py-0.5 font-mono text-xs text-foreground/80">
                   ↑
                 </kbd>
-                <kbd className="rounded border border-border/80 bg-secondary/80 px-1 py-0.5 font-mono text-[10px] text-foreground/80">
+                <kbd className="rounded border border-border/80 bg-secondary/80 px-1 py-0.5 font-mono text-xs text-foreground/80">
                   ↓
                 </kbd>
                 <span>{t.commandMenu.dialog.navigateHint}</span>
               </span>
               <span className="inline-flex items-center gap-1">
-                <kbd className="rounded border border-border/80 bg-secondary/80 px-1.5 py-0.5 font-mono text-[10px] font-medium text-foreground/80">
+                <kbd className="rounded border border-border/80 bg-secondary/80 px-1.5 py-0.5 font-mono text-xs font-medium text-foreground/80">
                   ↵
                 </kbd>
                 <span>{t.commandMenu.dialog.selectHint}</span>
               </span>
             </div>
             <span className="inline-flex items-center gap-1">
-              <kbd className="rounded border border-border/80 bg-secondary/80 px-1.5 py-0.5 font-mono text-[10px] font-medium text-foreground/80">
+              <kbd className="rounded border border-border/80 bg-secondary/80 px-1.5 py-0.5 font-mono text-xs font-medium text-foreground/80">
                 esc
               </kbd>
               <span>{t.commandMenu.dialog.closeHint}</span>
@@ -359,7 +368,7 @@ function CommandLink({
     <Link
       aria-selected={isActive}
       className={cn(
-        "group flex min-h-11 items-center gap-3 rounded-[var(--radius-md)] px-3 py-2 text-sm transition-colors duration-100",
+        "group flex min-h-11 items-center gap-3 rounded-md px-3 py-2 text-sm transition-colors duration-100",
         isActive
           ? "bg-secondary font-medium text-foreground shadow-2xs"
           : "text-muted-foreground hover:bg-secondary/60 hover:text-foreground",
@@ -383,7 +392,7 @@ function CommandLink({
       {meta ? (
         <span
           className={cn(
-            "ml-auto shrink-0 rounded px-1.5 py-0.5 font-mono text-[10px] transition-colors",
+            "ml-auto shrink-0 rounded px-1.5 py-0.5 font-mono text-xs transition-colors",
             isActive
               ? "border border-border/80 bg-background/80 font-medium text-foreground"
               : "bg-secondary/80 text-muted-foreground",

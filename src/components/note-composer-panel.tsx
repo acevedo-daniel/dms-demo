@@ -285,7 +285,7 @@ export function NoteComposerPanel({
                   )}
                 </div>
                 {fixedPatient ? (
-                  <div className="flex items-center justify-between rounded-[var(--radius-md)] border border-border/70 bg-secondary/30 px-3.5 py-2.5">
+                  <div className="flex items-center justify-between rounded-md border border-border/70 bg-secondary/30 px-3.5 py-2.5">
                     <span className="text-sm font-medium text-foreground">
                       {fixedPatient.name}
                     </span>
@@ -402,7 +402,7 @@ export function NoteComposerPanel({
 
               {error && !bodyError && !patientError ? (
                 <div
-                  className="flex items-center gap-2 rounded-[var(--radius-md)] border border-destructive/30 bg-destructive/10 p-3.5 text-xs font-medium text-destructive"
+                  className="flex items-center gap-2 rounded-md border border-destructive/30 bg-destructive/10 p-3.5 text-xs font-medium text-destructive"
                   role="alert"
                 >
                   <AlertCircle aria-hidden className="size-4 shrink-0" />

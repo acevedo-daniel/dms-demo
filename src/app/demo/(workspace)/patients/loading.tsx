@@ -15,7 +15,7 @@ export default async function PatientsLoading() {
           <div className="mt-3 h-9 w-36 rounded bg-secondary" />
           <div className="mt-2 h-4 w-80 rounded bg-secondary/60" />
         </div>
-        <div className="h-10 w-32 rounded-md bg-secondary" />
+        <div className="h-10 w-32 rounded-sm bg-secondary" />
       </div>
 
       <div className="mt-8 max-w-2xl animate-pulse space-y-2">
@@ -23,13 +23,13 @@ export default async function PatientsLoading() {
           <div className="h-4 w-28 rounded bg-secondary/70" />
           <div className="h-3.5 w-16 rounded bg-secondary/50" />
         </div>
-        <div className="h-11 w-full rounded-[var(--radius-md)] bg-secondary/60" />
+        <div className="h-11 w-full rounded-md bg-secondary/60" />
       </div>
 
       <div className="mt-8 space-y-2.5 animate-pulse">
         {[0, 1, 2, 3, 4].map((item) => (
           <div
-            className="flex items-center justify-between rounded-[var(--radius-lg)] border border-border/60 bg-card/30 p-4 sm:px-6 sm:py-5"
+            className="flex items-center justify-between rounded-lg border border-border/60 bg-card/30 p-4 sm:px-6 sm:py-5"
             key={item}
           >
             <div className="flex flex-1 items-center gap-4 sm:gap-6">

@@ -33,7 +33,7 @@ export default async function TreatmentsLoading() {
         <div className="space-y-3">
           {[0, 1, 2, 3].map((item) => (
             <div
-              className="flex flex-col gap-4 rounded-[var(--radius-lg)] border border-border/60 bg-card/30 p-5 sm:flex-row sm:items-center sm:justify-between"
+              className="flex flex-col gap-4 rounded-lg border border-border/60 bg-card/30 p-5 sm:flex-row sm:items-center sm:justify-between"
               key={item}
             >
               <div className="space-y-2">
@@ -42,7 +42,7 @@ export default async function TreatmentsLoading() {
               </div>
               <div className="flex items-center gap-2.5">
                 <div className="h-7 w-20 rounded-full bg-secondary/70" />
-                <div className="h-9 w-24 rounded-md bg-secondary/80" />
+                <div className="h-9 w-24 rounded-sm bg-secondary/80" />
               </div>
             </div>
           ))}

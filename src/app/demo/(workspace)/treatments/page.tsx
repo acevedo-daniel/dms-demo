@@ -40,7 +40,7 @@ export default async function TreatmentsPage({
       <main className="mx-auto flex min-h-[calc(100vh-4rem)] w-full max-w-7xl items-center px-4 py-8 sm:px-6 lg:px-8">
         <section
           aria-labelledby="treatments-error-title"
-          className="max-w-lg rounded-[var(--radius-lg)] border border-border/80 bg-card/40 p-8 shadow-xs"
+          className="max-w-lg rounded-lg border border-border/80 bg-card/40 p-8 shadow-xs"
         >
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
             <span className="font-semibold uppercase tracking-wider text-accent">
@@ -82,7 +82,7 @@ export default async function TreatmentsPage({
             <span className="text-muted-foreground/40">·</span>
             <span>Atelier Dental</span>
           </div>
-          <h1 className="mt-3 text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
+          <h1 className="mt-3 text-3xl font-semibold tracking-title text-foreground sm:text-4xl">
             {t.treatments.heading}
           </h1>
           <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">
@@ -108,10 +108,10 @@ export default async function TreatmentsPage({
       {/* Clinical Standards Ledger */}
       <section
         aria-label={t.treatments.standardsTitle}
-        className="mt-6 grid grid-cols-1 divide-y divide-border/60 rounded-[var(--radius-lg)] border border-border/80 bg-card/40 shadow-xs sm:grid-cols-3 sm:divide-x sm:divide-y-0"
+        className="mt-6 grid grid-cols-1 divide-y divide-border/60 rounded-lg border border-border/80 bg-card/40 shadow-xs sm:grid-cols-3 sm:divide-x sm:divide-y-0"
       >
         <div className="p-4 sm:p-5">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
             {t.treatments.summary.formularyLabel}
           </p>
           <p className="mt-1 font-display text-xl font-semibold tracking-tight text-foreground">
@@ -123,7 +123,7 @@ export default async function TreatmentsPage({
         </div>
 
         <div className="p-4 sm:p-5">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
             {t.treatments.summary.chairTimeLabel}
           </p>
           <p className="mt-1 font-display text-xl font-semibold tracking-tight text-foreground">
@@ -135,7 +135,7 @@ export default async function TreatmentsPage({
         </div>
 
         <div className="p-4 sm:p-5">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
             {t.treatments.summary.schedulingLabel}
           </p>
           <p className="mt-1 font-display text-xl font-semibold tracking-tight text-foreground">

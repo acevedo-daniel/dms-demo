@@ -13,7 +13,6 @@ import { formatDemoDate, formatDemoTime } from "@/lib/demo/format";
 import { useI18n } from "@/components/i18n-provider";
 import { getLocalizedTreatment, type Dictionary } from "@/lib/i18n";
 import type { PatientDirectoryItem } from "@/lib/patients";
-import { cn } from "@/lib/utils";
 
 type PatientDirectoryProps = {
   initialCreate?: boolean;
@@ -161,7 +160,7 @@ export function PatientDirectory({
             <span>Atelier Dental</span>
           </div>
           <h1
-            className="mt-3 text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl"
+            className="mt-3 text-3xl font-semibold tracking-title text-foreground sm:text-4xl"
             id="patient-directory-title"
             tabIndex={-1}
           >
@@ -188,10 +187,10 @@ export function PatientDirectory({
       {/* Artisanal Clinical Ledger Strip */}
       <section
         aria-label={t.patients.directory.summaryLabel}
-        className="mt-6 grid grid-cols-1 divide-y divide-border/60 rounded-[var(--radius-lg)] border border-border/80 bg-card/40 shadow-xs sm:grid-cols-3 sm:divide-x sm:divide-y-0"
+        className="mt-6 grid grid-cols-1 divide-y divide-border/60 rounded-lg border border-border/80 bg-card/40 shadow-xs sm:grid-cols-3 sm:divide-x sm:divide-y-0"
       >
         <div className="p-4 sm:p-5">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
             {t.patients.directory.activeLabel}
           </p>
           <p className="mt-1 font-display text-xl font-semibold tracking-tight text-foreground">
@@ -206,7 +205,7 @@ export function PatientDirectory({
         <div className="p-4 sm:p-5">
           <div className="flex items-center gap-1.5">
             <span className="size-1.5 rounded-full bg-accent" />
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               {t.patients.directory.scheduledLabel}
             </p>
           </div>
@@ -219,7 +218,7 @@ export function PatientDirectory({
         </div>
 
         <div className="p-4 sm:p-5">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
             {t.patients.directory.continuityLabel}
           </p>
           <p className="mt-1 font-display text-xl font-semibold tracking-tight text-foreground">
@@ -255,7 +254,7 @@ export function PatientDirectory({
             />
             <Input
               aria-describedby="patient-directory-result-count"
-              className="h-10 rounded-[var(--radius-md)] border-border/80 bg-background/60 pl-10 pr-20 text-sm shadow-xs backdrop-blur-xs transition-all focus:border-foreground/30 focus:bg-background"
+              className="h-10 rounded-md border-border/80 bg-background/60 pl-10 pr-20 text-sm shadow-xs backdrop-blur-xs transition-all focus:border-foreground/30 focus:bg-background"
               id="patient-directory-search"
               onChange={(event) => setQuery(event.target.value)}
               placeholder={t.patients.searchPlaceholder}
@@ -274,7 +273,7 @@ export function PatientDirectory({
                   <X aria-hidden className="size-3.5" />
                 </Button>
               ) : (
-                <kbd className="hidden items-center gap-0.5 rounded border border-border/70 bg-secondary/80 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-muted-foreground sm:inline-flex">
+                <kbd className="hidden items-center gap-0.5 rounded border border-border/70 bg-secondary/80 px-1.5 py-0.5 font-mono text-xs font-semibold text-muted-foreground sm:inline-flex">
                   /
                 </kbd>
               )}
@@ -291,54 +290,39 @@ export function PatientDirectory({
           className="inline-flex items-center rounded-full border border-border/80 bg-surface/80 p-1 shadow-xs backdrop-blur-xs self-start lg:self-end"
           role="group"
         >
-          <button
+          <Button
             aria-pressed={statusFilter === "all"}
-            className={cn(
-              "dms-pressable rounded-full px-3 py-1 text-xs font-medium transition-all",
-              statusFilter === "all"
-                ? "bg-secondary text-foreground font-semibold shadow-2xs"
-                : "text-muted-foreground hover:text-foreground",
-            )}
+            className="px-3 py-1"
             onClick={() => setStatusFilter("all")}
+            size="auto"
             type="button"
+            variant="segment"
           >
             <span>{t.patients.filterAll}</span>
-            <span className="ml-1 text-muted-foreground">
-              ({patients.length})
-            </span>
-          </button>
-          <button
+            <span className="text-muted-foreground">({patients.length})</span>
+          </Button>
+          <Button
             aria-pressed={statusFilter === "upcoming"}
-            className={cn(
-              "dms-pressable rounded-full px-3 py-1 text-xs font-medium transition-all",
-              statusFilter === "upcoming"
-                ? "bg-secondary text-foreground font-semibold shadow-2xs"
-                : "text-muted-foreground hover:text-foreground",
-            )}
+            className="px-3 py-1"
             onClick={() => setStatusFilter("upcoming")}
+            size="auto"
             type="button"
+            variant="segment"
           >
             <span>{t.patients.filterScheduled}</span>
-            <span className="ml-1 text-muted-foreground">
-              ({upcomingCount})
-            </span>
-          </button>
-          <button
+            <span className="text-muted-foreground">({upcomingCount})</span>
+          </Button>
+          <Button
             aria-pressed={statusFilter === "unscheduled"}
-            className={cn(
-              "dms-pressable rounded-full px-3 py-1 text-xs font-medium transition-all",
-              statusFilter === "unscheduled"
-                ? "bg-secondary text-foreground font-semibold shadow-2xs"
-                : "text-muted-foreground hover:text-foreground",
-            )}
+            className="px-3 py-1"
             onClick={() => setStatusFilter("unscheduled")}
+            size="auto"
             type="button"
+            variant="segment"
           >
             <span>{t.patients.filterNoUpcoming}</span>
-            <span className="ml-1 text-muted-foreground">
-              ({unscheduledCount})
-            </span>
-          </button>
+            <span className="text-muted-foreground">({unscheduledCount})</span>
+          </Button>
         </div>
       </div>
 
@@ -361,7 +345,7 @@ export function PatientDirectory({
                   aria-label={t.patients.directory.viewRecordLabel(
                     patientName(patient),
                   )}
-                  className="dms-pressable block rounded-[var(--radius-lg)] border border-border/70 bg-card/30 p-4 transition-all duration-150 hover:border-foreground/20 hover:bg-card hover:shadow-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:px-6 sm:py-4.5"
+                  className="dms-pressable block rounded-lg border border-border/70 bg-card/30 p-4 transition-all duration-150 hover:border-foreground/20 hover:bg-card hover:shadow-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:px-6 sm:py-4.5"
                   href={`/demo/patients/${patient.id}`}
                   id={`patient-${patient.id}`}
                 >
@@ -380,7 +364,7 @@ export function PatientDirectory({
                             <p className="truncate text-base font-semibold tracking-tight text-foreground transition-colors group-hover:text-primary">
                               {patientName(patient)}
                             </p>
-                            <span className="shrink-0 rounded border border-border/70 bg-secondary/50 px-1.5 py-0.5 font-mono text-[10px] font-medium text-muted-foreground">
+                            <span className="shrink-0 rounded border border-border/70 bg-secondary/50 px-1.5 py-0.5 font-mono text-xs font-medium text-muted-foreground">
                               {patient.identifier}
                             </span>
                           </div>
@@ -394,7 +378,7 @@ export function PatientDirectory({
 
                       {/* Next scheduled care */}
                       <div className="text-sm">
-                        <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                        <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                           {t.patients.directory.nextVisitLabel}
                         </p>
                         {patient.nextAppointment ? (
@@ -413,7 +397,7 @@ export function PatientDirectory({
 
                       {/* Associated treatment */}
                       <div className="text-sm">
-                        <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                        <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                           {t.patients.directory.treatmentLabel}
                         </p>
                         <p className="mt-0.5 truncate text-xs text-muted-foreground sm:text-sm">
@@ -437,7 +421,7 @@ export function PatientDirectory({
       ) : query ? (
         <section
           aria-labelledby="no-patient-results-title"
-          className="mt-8 rounded-[var(--radius-lg)] border border-border/80 bg-card/40 py-12 text-center shadow-xs"
+          className="mt-8 rounded-lg border border-border/80 bg-card/40 py-12 text-center shadow-xs"
         >
           <h2
             className="text-base font-semibold text-foreground"
@@ -462,7 +446,7 @@ export function PatientDirectory({
       ) : (
         <section
           aria-labelledby="no-patients-title"
-          className="mt-8 rounded-[var(--radius-lg)] border border-border/80 bg-card/40 py-12 text-center shadow-xs"
+          className="mt-8 rounded-lg border border-border/80 bg-card/40 py-12 text-center shadow-xs"
         >
           <h2
             className="text-base font-semibold text-foreground"

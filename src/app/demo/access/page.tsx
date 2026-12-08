@@ -57,7 +57,7 @@ export default async function DemoAccessPage() {
                 <span className="block text-sm font-semibold tracking-tight text-foreground leading-none">
                   DMS
                 </span>
-                <span className="mt-1 block text-[10px] font-medium uppercase tracking-wider text-muted-foreground leading-none">
+                <span className="mt-1 block text-xs font-medium uppercase tracking-wider text-muted-foreground leading-none">
                   Atelier Dental
                 </span>
               </div>
@@ -87,13 +87,13 @@ export default async function DemoAccessPage() {
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 -z-10 flex justify-center overflow-hidden"
         >
-          <div className="h-[32rem] w-[56rem] rounded-full bg-gradient-to-b from-primary/[0.05] to-transparent blur-3xl" />
+          <div className="h-[32rem] w-[56rem] rounded-full bg-gradient-to-b from-primary/5 to-transparent blur-3xl" />
         </div>
 
         <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
           {/* Left Column: Credentials & Provisioning */}
           <div className="max-w-xl lg:col-span-5">
-            <div className="inline-flex items-center gap-2 rounded-full border border-border/80 bg-surface px-3.5 py-1.5 shadow-2xs ring-1 ring-black/[0.03]">
+            <div className="inline-flex items-center gap-2 rounded-full border border-border/80 bg-surface px-3.5 py-1.5 shadow-2xs ring-1 ring-foreground/5">
               <span className="size-2 rounded-full bg-accent ring-2 ring-accent/25" />
               <span className="text-xs font-semibold uppercase tracking-wider text-accent">
                 Atelier Dental
@@ -107,13 +107,13 @@ export default async function DemoAccessPage() {
               <span aria-hidden className="text-border hidden sm:inline">
                 ·
               </span>
-              <span className="text-[11px] font-medium text-muted-foreground hidden sm:inline">
+              <span className="text-xs font-medium text-muted-foreground hidden sm:inline">
                 {t.access.hero.weekLabel}
               </span>
             </div>
 
             <h1
-              className="mt-6 text-4xl font-semibold tracking-[-0.045em] text-foreground sm:text-5xl sm:leading-[1.05]"
+              className="mt-6 text-4xl font-semibold tracking-display text-foreground sm:text-5xl sm:leading-display"
               id="demo-access-title"
               tabIndex={-1}
             >
@@ -138,7 +138,7 @@ export default async function DemoAccessPage() {
             </div>
 
             {/* Practice Session Overview / Credential Pass Card */}
-            <div className="mt-10 rounded-[var(--radius-xl)] border border-border/80 bg-surface/80 p-6 sm:p-7 shadow-xs backdrop-blur-xs ring-1 ring-black/[0.03]">
+            <div className="mt-10 rounded-xl border border-border/80 bg-surface/80 p-6 sm:p-7 shadow-xs backdrop-blur-xs ring-1 ring-foreground/5">
               <div className="flex items-center justify-between border-b border-border/70 pb-4">
                 <div className="flex items-center gap-2">
                   <KeyRound aria-hidden className="size-4 text-accent" />
@@ -146,14 +146,14 @@ export default async function DemoAccessPage() {
                     {t.access.pass.title}
                   </p>
                 </div>
-                <span className="rounded border border-border/70 bg-secondary/60 px-2 py-0.5 font-mono text-[10px] font-medium text-muted-foreground">
+                <span className="rounded border border-border/70 bg-secondary/60 px-2 py-0.5 font-mono text-xs font-medium text-muted-foreground">
                   REF · AT-2026-OP
                 </span>
               </div>
 
               <dl className="mt-4 grid grid-cols-1 gap-3.5 text-xs sm:grid-cols-2">
                 <div className="border-t border-border/60 pt-3">
-                  <dt className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
+                  <dt className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
                     {t.access.pass.roleLabel}
                   </dt>
                   <dd className="mt-1 font-semibold text-foreground">
@@ -161,7 +161,7 @@ export default async function DemoAccessPage() {
                   </dd>
                 </div>
                 <div className="border-t border-border/60 pt-3">
-                  <dt className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
+                  <dt className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
                     {t.access.pass.dateLabel}
                   </dt>
                   <dd className="mt-1 font-mono font-medium text-foreground">
@@ -169,7 +169,7 @@ export default async function DemoAccessPage() {
                   </dd>
                 </div>
                 <div className="border-t border-border/60 pt-3">
-                  <dt className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
+                  <dt className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
                     {t.access.pass.viewsLabel}
                   </dt>
                   <dd className="mt-1 text-muted-foreground leading-relaxed">
@@ -177,7 +177,7 @@ export default async function DemoAccessPage() {
                   </dd>
                 </div>
                 <div className="border-t border-border/60 pt-3">
-                  <dt className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
+                  <dt className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
                     {t.access.pass.resetLabel}
                   </dt>
                   <dd className="mt-1 text-muted-foreground leading-relaxed">
@@ -187,7 +187,7 @@ export default async function DemoAccessPage() {
               </dl>
 
               {/* Fast Feature Inclusions */}
-              <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-border/60 pt-4 text-[11px] text-muted-foreground">
+              <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-border/60 pt-4 text-xs text-muted-foreground">
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-secondary/50 px-2.5 py-0.5 font-medium text-foreground/80">
                   <span className="size-1 rounded-full bg-foreground/50" />
                   {t.access.highlights.schedule}
@@ -206,7 +206,7 @@ export default async function DemoAccessPage() {
 
           {/* Right Column: Precision Window Hardware Bezel for Today View */}
           <div className="relative lg:col-span-7">
-            <figure className="relative min-w-0 overflow-hidden rounded-[var(--radius-xl)] border border-border/90 bg-surface shadow-[0_32px_80px_-16px_rgb(23_23_21_/_0.14)] ring-1 ring-black/[0.04]">
+            <figure className="relative min-w-0 overflow-hidden rounded-xl border border-border/90 bg-surface shadow-showcase ring-1 ring-foreground/5">
               {/* Precision Window Chrome */}
               <div className="flex items-center justify-between border-b border-border/70 bg-secondary/30 px-3.5 py-2.5 sm:px-4">
                 <div className="flex items-center gap-2">
@@ -221,7 +221,7 @@ export default async function DemoAccessPage() {
                   </span>
                 </div>
                 <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-surface px-2.5 py-0.5 border border-border/70 text-[11px] font-medium text-foreground">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-surface px-2.5 py-0.5 border border-border/70 text-xs font-medium text-foreground">
                     <span className="size-1.5 rounded-full bg-accent" />
                     {t.access.preview.liveLabel}
                   </span>
@@ -232,7 +232,7 @@ export default async function DemoAccessPage() {
               <div className="p-2 sm:p-3 bg-secondary/10">
                 <Image
                   alt={t.access.preview.screenshotAlt}
-                  className="aspect-[4/3] w-full rounded-[var(--radius-lg)] border border-border/80 object-cover object-left-top shadow-xs"
+                  className="aspect-[4/3] w-full rounded-lg border border-border/80 object-cover object-left-top shadow-xs"
                   priority
                   sizes="(min-width: 1024px) 58vw, 100vw"
                   src={todayScreenshot}
@@ -249,7 +249,7 @@ export default async function DemoAccessPage() {
                   <span className="text-xs text-muted-foreground">
                     {t.access.preview.surfaceLabel}
                   </span>
-                  <span className="hidden sm:inline-flex rounded-full border border-border/70 bg-secondary/50 px-2 py-0.5 text-[10px] font-medium text-foreground/80">
+                  <span className="hidden sm:inline-flex rounded-full border border-border/70 bg-secondary/50 px-2 py-0.5 text-xs font-medium text-foreground/80">
                     {t.access.preview.standardLabel}
                   </span>
                 </div>
@@ -257,7 +257,7 @@ export default async function DemoAccessPage() {
             </figure>
 
             {/* Floating Live Badge: Today's Clinical Morning Focus */}
-            <div className="pointer-events-none hidden md:flex absolute -bottom-4 -left-4 z-10 items-center gap-3 rounded-[var(--radius-lg)] border border-border/80 bg-surface/95 p-3.5 shadow-raised backdrop-blur-md">
+            <div className="pointer-events-none hidden md:flex absolute -bottom-4 -left-4 z-10 items-center gap-3 rounded-lg border border-border/80 bg-surface/95 p-3.5 shadow-raised backdrop-blur-md">
               <div className="flex size-9 shrink-0 items-center justify-center rounded-full border border-border bg-secondary text-foreground/80">
                 <Clock3 aria-hidden className="size-4" />
               </div>
@@ -266,11 +266,9 @@ export default async function DemoAccessPage() {
                   <span className="text-xs font-semibold text-foreground">
                     {t.access.preview.upNext}
                   </span>
-                  <span className="text-[10px] text-muted-foreground">
-                    · 09:30
-                  </span>
+                  <span className="text-xs text-muted-foreground">· 09:30</span>
                 </div>
-                <p className="text-[11px] text-muted-foreground">
+                <p className="text-xs text-muted-foreground">
                   {t.access.preview.upNextDetail}
                 </p>
               </div>

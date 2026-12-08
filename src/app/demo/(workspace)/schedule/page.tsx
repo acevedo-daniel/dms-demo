@@ -64,7 +64,7 @@ export default async function SchedulePage({
             {t.schedule.heading}
           </p>
           <h1
-            className="mt-3 text-3xl font-semibold tracking-[-0.03em]"
+            className="mt-3 text-3xl font-semibold tracking-title"
             id="schedule-error-title"
           >
             {t.schedule.loadError.title}
