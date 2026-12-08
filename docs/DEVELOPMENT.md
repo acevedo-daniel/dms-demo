@@ -56,22 +56,24 @@ Open [http://localhost:3000](http://localhost:3000) for the public landing page,
 
 ## Commands
 
-| Task               | Command                 | Purpose                                                          |
-| ------------------ | ----------------------- | ---------------------------------------------------------------- |
-| Verify             | `pnpm verify`           | Runs every CI Gate check locally; start the test database first. |
-| Development server | `pnpm dev`              | Starts Next.js development server with hot reload.               |
-| Production build   | `pnpm build`            | Compiles and optimizes the application for production.           |
-| Production server  | `pnpm start`            | Runs the compiled production build locally.                      |
-| Format             | `pnpm format`           | Formats all project files using Prettier.                        |
-| Format check       | `pnpm format:check`     | Validates formatting without altering files.                     |
-| Lint               | `pnpm lint`             | Runs ESLint across the codebase.                                 |
-| Unused code        | `pnpm knip`             | Reports unused files, exports, and dependencies.                 |
-| Type check         | `pnpm typecheck`        | Validates TypeScript types without emitting build files.         |
-| Unit tests         | `pnpm test`             | Runs the Vitest unit test suite.                                 |
-| Test database up   | `pnpm db:test:up`       | Starts the isolated PostgreSQL test container.                   |
-| Test database down | `pnpm db:test:down`     | Stops the isolated PostgreSQL test container.                    |
-| Integration tests  | `pnpm test:integration` | Runs PostgreSQL integration tests against Docker.                |
-| E2E tests          | `pnpm test:e2e`         | Runs Playwright browser workflows and accessibility audits.      |
+| Task               | Command                   | Purpose                                                                                                 |
+| ------------------ | ------------------------- | ------------------------------------------------------------------------------------------------------- |
+| Verify             | `pnpm verify`             | Runs every CI Gate check locally; start the test database first.                                        |
+| Development server | `pnpm dev`                | Starts Next.js development server with hot reload.                                                      |
+| Production build   | `pnpm build`              | Compiles and optimizes the application for production.                                                  |
+| Production server  | `pnpm start`              | Runs the compiled production build locally.                                                             |
+| Format             | `pnpm format`             | Formats all project files using Prettier.                                                               |
+| Format check       | `pnpm format:check`       | Validates formatting without altering files.                                                            |
+| Lint               | `pnpm lint`               | Runs ESLint across the codebase.                                                                        |
+| Unused code        | `pnpm knip`               | Reports unused files, exports, and dependencies.                                                        |
+| Type check         | `pnpm typecheck`          | Validates TypeScript types without emitting build files.                                                |
+| Unit tests         | `pnpm test`               | Runs the Vitest unit test suite.                                                                        |
+| Test database up   | `pnpm db:test:up`         | Starts the isolated PostgreSQL test container.                                                          |
+| Test database down | `pnpm db:test:down`       | Stops the isolated PostgreSQL test container.                                                           |
+| Integration tests  | `pnpm test:integration`   | Runs PostgreSQL integration tests against Docker.                                                       |
+| E2E tests          | `pnpm test:e2e`           | Runs Playwright browser workflows and accessibility audits.                                             |
+| Screenshots        | `pnpm screenshots`        | Regenerates the README screenshots from the seeded test database; start the test database first.        |
+| Review screenshots | `pnpm screenshots:review` | Captures every view at 390, 768, and 1440px in both schemes and languages into `REVIEW_SCREENSHOT_DIR`. |
 
 ## Database workflow
 
