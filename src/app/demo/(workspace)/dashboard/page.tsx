@@ -147,16 +147,6 @@ export default async function DashboardPage() {
                 {formatDemoTime(getDemoClock(), locale)}
               </span>
             </span>
-            <span
-              aria-hidden
-              className="text-muted-foreground/40 hidden sm:inline"
-            >
-              ·
-            </span>
-            <span className="hidden sm:inline-flex items-center gap-1.5 text-xs text-muted-foreground font-medium">
-              <span className="size-1.5 rounded-full bg-accent" />
-              {t.dashboard.header.sessionLabel}
-            </span>
           </p>
         </div>
         <div className="flex items-center gap-3">
@@ -219,7 +209,14 @@ export default async function DashboardPage() {
             {t.dashboard.summary.operatoriesActive}
           </p>
           <p className="mt-0.5 text-xs text-muted-foreground">
-            {t.dashboard.summary.operatoryFlow}
+            {t.dashboard.summary.operatoryLoad(
+              dashboard.today.filter(
+                (appointment) => appointment.operatory === 1,
+              ).length,
+              dashboard.today.filter(
+                (appointment) => appointment.operatory === 2,
+              ).length,
+            )}
           </p>
         </div>
       </div>
@@ -229,15 +226,9 @@ export default async function DashboardPage() {
         {dashboard.upNext ? (
           <div className="relative overflow-hidden rounded-xl border border-border/80 bg-card/40 p-6 sm:p-7 shadow-xs ring-1 ring-foreground/5 sm:flex sm:items-center sm:justify-between sm:gap-6">
             <div className="min-w-0">
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                  {t.dashboard.nextAppointment.badge}
-                </span>
-                <span className="inline-flex size-1.5 rounded-full bg-accent" />
-                <span className="text-xs text-muted-foreground hidden sm:inline">
-                  {t.dashboard.upNext.immediateCare}
-                </span>
-              </div>
+              <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                {t.dashboard.nextAppointment.badge}
+              </p>
               <div className="mt-3 flex flex-wrap items-baseline gap-x-3.5 gap-y-2">
                 <time
                   className="font-mono text-2xl font-semibold tabular-nums tracking-tight text-foreground sm:text-3xl"
@@ -364,7 +355,7 @@ export default async function DashboardPage() {
                 );
                 return (
                   <li
-                    className="-mx-3 grid gap-3 rounded-lg px-3 py-4 transition-all duration-150 hover:bg-secondary/40 sm:grid-cols-[5.5rem_minmax(0,1fr)_auto] sm:items-center"
+                    className="grid gap-3 py-4 sm:grid-cols-[5.5rem_minmax(0,1fr)_auto] sm:items-center"
                     key={appointment.id}
                   >
                     <time
@@ -481,10 +472,7 @@ export default async function DashboardPage() {
                   locale,
                 );
                 return (
-                  <li
-                    className="-mx-2 rounded-md p-3 transition-colors hover:bg-secondary/40"
-                    key={appointment.id}
-                  >
+                  <li className="py-3" key={appointment.id}>
                     <div className="flex items-baseline justify-between gap-2">
                       <Link
                         className="truncate font-semibold text-sm text-foreground transition-colors hover:text-primary"
@@ -571,32 +559,32 @@ export default async function DashboardPage() {
                 : null;
               return (
                 <div
-                  className="group flex flex-col justify-between rounded-xl border border-border/80 bg-card/40 p-5 shadow-xs transition-all hover:border-foreground/20 hover:bg-card hover:shadow-sm"
+                  className="flex flex-col justify-between rounded-xl border border-border/80 bg-card/40 p-5 shadow-xs"
                   key={note.id}
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-2 border-b border-border/50 pb-3">
-                      <div className="flex items-center gap-2 min-w-0">
-                        <span className="flex size-7 shrink-0 items-center justify-center rounded-full border border-border/80 bg-secondary/80 text-xs font-semibold text-foreground/80">
-                          {getPatientInitials(note.patientName)}
-                        </span>
+                    <div className="flex items-center gap-2.5 border-b border-border/50 pb-3">
+                      <span className="flex size-7 shrink-0 items-center justify-center rounded-full border border-border/80 bg-secondary/80 text-xs font-semibold text-foreground/80">
+                        {getPatientInitials(note.patientName)}
+                      </span>
+                      <div className="min-w-0">
                         <Link
-                          className="truncate font-semibold text-sm text-foreground transition-colors hover:text-primary"
+                          className="block truncate font-semibold text-sm text-foreground transition-colors hover:text-primary"
                           href={`/demo/patients/${note.patientId}`}
                         >
                           {note.patientName}
                         </Link>
+                        {noteTreatment ? (
+                          <Link
+                            className="mt-1.5 block text-xs text-muted-foreground transition-colors hover:text-primary"
+                            href={`/demo/treatments?treatment=${note.treatmentId}`}
+                          >
+                            {noteTreatment.name}
+                          </Link>
+                        ) : null}
                       </div>
-                      {noteTreatment ? (
-                        <Link
-                          className="inline-flex max-w-40 items-center rounded-full border border-border/70 bg-secondary/60 px-2 py-0.5 text-xs font-medium text-foreground/80 truncate transition-colors hover:border-foreground/30 hover:text-foreground"
-                          href={`/demo/treatments?treatment=${note.treatmentId}`}
-                        >
-                          <span className="truncate">{noteTreatment.name}</span>
-                        </Link>
-                      ) : null}
                     </div>
-                    <p className="mt-3.5 line-clamp-3 text-xs leading-relaxed text-foreground/90">
+                    <p className="mt-3.5 line-clamp-3 text-sm leading-relaxed text-foreground/90">
                       {getLocalizedPatientNote(note.id, note.body, locale)}
                     </p>
                   </div>

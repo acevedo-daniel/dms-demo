@@ -94,13 +94,8 @@ export interface Dictionary {
     };
     items: {
       todayLabel: string;
-      todayMeta: string;
       scheduleLabel: string;
-      scheduleMeta: string;
       patientsLabel: string;
-      patientsMeta: string;
-      registrationMeta: string;
-      evolutionMeta: string;
     };
     dialog: {
       searchLabel: string;
@@ -119,7 +114,6 @@ export interface Dictionary {
     userRole: string;
     resetTitle: string;
     resetDesc: string;
-    resetNotice: string;
     resetButton: string;
     resetting: string;
     keepData: string;
@@ -135,7 +129,6 @@ export interface Dictionary {
     toggleLanguage: string;
     demoMenu: {
       resetPractice: string;
-      sessionReset: string;
       label: string;
       openLabel: string;
     };
@@ -180,16 +173,15 @@ export interface Dictionary {
       scheduleDesc: string;
       integrityTitle: string;
       integrityDesc: string;
-      accessibleTitle: string;
-      accessibleDesc: string;
-      protectedTitle: string;
-      protectedDesc: string;
+      catalogTitle: string;
+      catalogDesc: string;
+      notesTitle: string;
+      notesDesc: string;
     };
     architectureLabel: string;
     architectureDescription: string;
     professionalStandards: string;
     manifestoLabel: string;
-    philosophyLabel: string;
     manifestoTitle: string;
     manifestoDescription: string;
     demoLabel: string;
@@ -209,8 +201,6 @@ export interface Dictionary {
     footerFictional: string;
     header: {
       sectionsNavLabel: string;
-      spaceLabel: string;
-      environmentLabel: string;
     };
     hero: {
       operatoryLabel: string;
@@ -221,22 +211,20 @@ export interface Dictionary {
       screenshotAlt: string;
       screenshotCaption: string;
       workspaceLabel: string;
-      continuityLabel: string;
       appointmentSample: string;
       handoverNoteLabel: string;
       handoverNoteTime: string;
       handoverNoteBody: string;
     };
     metrics: {
-      blocksLabel: string;
-      blocksDesc: string;
-      conflictsLabel: string;
-      conflictsDesc: string;
-      contextLabel: string;
-      contextDesc: string;
-      rhythmValue: string;
-      rhythmLabel: string;
-      rhythmDesc: string;
+      daysLabel: string;
+      daysDesc: string;
+      operatoriesLabel: string;
+      operatoriesDesc: string;
+      patientsLabel: string;
+      patientsDesc: string;
+      treatmentsLabel: string;
+      treatmentsDesc: string;
     };
     workflow: {
       scheduleStep: string;
@@ -257,6 +245,7 @@ export interface Dictionary {
       protocolsCategory: string;
       protocolsPreload: string;
       protocolsStandard: string;
+      protocolsCount: string;
       handoverStep: string;
       handoverPatient: string;
       handoverTime: string;
@@ -284,10 +273,7 @@ export interface Dictionary {
       responsiveCoverage: string;
     };
     manifesto: {
-      quote: string;
-      authorName: string;
-      authorRole: string;
-      standard: string;
+      statement: string;
       ergonomicsLabel: string;
       ergonomicsTitle: string;
       ergonomicsDesc: string;
@@ -340,7 +326,6 @@ export interface Dictionary {
       systemsDesignLabel: string;
     };
     engineeringSignals: {
-      badge: string;
       description: string;
       label: string;
       spec: string;
@@ -408,7 +393,6 @@ export interface Dictionary {
   };
   guide: {
     badge: string;
-    stepsCount: string;
     title: string;
     description: string;
     dismissAria: string;
@@ -478,7 +462,6 @@ export interface Dictionary {
     header: {
       eyebrow: string;
       practiceTimeLabel: string;
-      sessionLabel: string;
       newAppointment: string;
     };
     summary: {
@@ -490,11 +473,10 @@ export interface Dictionary {
       allConfirmed: string;
       operatoryLabel: string;
       operatoriesActive: string;
-      operatoryFlow: string;
+      operatoryLoad: (first: number, second: number) => string;
       visitCount: (count: number) => string;
     };
     upNext: {
-      immediateCare: string;
       operatoryAssigned: (operatory: number) => string;
     };
     notes: {
@@ -571,7 +553,7 @@ export interface Dictionary {
     draftAria: (time: string, minutes: number) => string;
     draftLabel: string;
     draftStatus: (minutes: number) => string;
-    nowIndicator: string;
+    nowIndicator: (time: string) => string;
     todayBadge: string;
     contextTitleEdit: string;
     contextTitleCreate: string;
@@ -620,10 +602,8 @@ export interface Dictionary {
       complete: string;
       viewRecord: string;
       required: string;
-      patientHint: string;
       operatory1: string;
       operatory2: string;
-      treatmentHint: string;
       weekdaysOnly: string;
       backToSchedule: string;
       durationHint: string;
@@ -632,7 +612,7 @@ export interface Dictionary {
     arriveButton: {
       error: string;
       updating: string;
-      arrived: string;
+      mark: string;
       markLabel: (patientName: string) => string;
       arrivedNotice: (patientName: string) => string;
     };
@@ -656,7 +636,6 @@ export interface Dictionary {
       visitSingular: string;
       visitPlural: string;
       book: string;
-      weekRange: (start: string, end: string) => string;
       weekdaysShort: string[];
     };
     contextPanel: {
@@ -767,7 +746,6 @@ export interface Dictionary {
       viewTreatment: string;
       scheduledCareLabel: string;
       noUpcomingTitle: string;
-      noUpcomingDesc: string;
       bookAppointment: string;
       archivedNotice: (date: string) => string;
       visitCount: (count: number) => string;
@@ -797,26 +775,17 @@ export interface Dictionary {
       error: string;
       archived: string;
       heading: string;
-      historyLabel: string;
       keepActive: string;
-      historyNotice: (patientName: string) => string;
       confirmTitle: (patientName: string) => string;
     };
     directory: {
       noUpcoming: string;
       heading: string;
       description: string;
-      summaryLabel: string;
-      activeLabel: string;
-      activeDesc: string;
-      scheduledLabel: string;
-      scheduledDesc: string;
-      continuityLabel: string;
-      chartsLabel: string;
-      continuityDesc: string;
       searchLabel: string;
       clearSearchLabel: string;
       filterLabel: string;
+      patientLabel: string;
       nextVisitLabel: string;
       treatmentLabel: string;
       resetSearch: string;
@@ -824,8 +793,6 @@ export interface Dictionary {
       emptyDesc: string;
       viewRecordLabel: (patientName: string) => string;
       resultCount: (count: number) => string;
-      registeredCount: (count: number) => string;
-      scheduledCount: (count: number) => string;
     };
     formPanel: {
       identifierRequired: string;
@@ -861,9 +828,8 @@ export interface Dictionary {
       filterLabel: string;
       visitLabel: string;
       noteLabel: string;
-      protocolLabel: string;
-      protocolDetails: string;
-      sessionRecord: string;
+      treatmentLabel: string;
+      viewTreatment: string;
       emptyTitle: (filter: "all" | "appointments" | "notes") => string;
     };
   };
@@ -872,12 +838,6 @@ export interface Dictionary {
     metaDescription: string;
     heading: string;
     subheading: string;
-    standardsTitle: string;
-    standardsLedger: {
-      specialties: string;
-      protocols: string;
-      standardDuration: string;
-    };
     allCategories: string;
     searchPlaceholder: string;
     scheduleAction: string;
@@ -893,32 +853,16 @@ export interface Dictionary {
     };
     header: {
       eyebrow: string;
-      protocolsLabel: string;
-      specialtiesLabel: string;
-    };
-    summary: {
-      formularyLabel: string;
-      standardProtocols: string;
-      chairTimeLabel: string;
-      chairTimeDesc: string;
-      schedulingLabel: string;
-      schedulingValue: string;
-      schedulingDesc: string;
-      specialtiesCount: (count: number) => string;
     };
     catalog: {
       emptyReferences: string;
       loadError: string;
-      filterLabel: string;
+      searchLabel: string;
+      specialtyLabel: string;
       clearSearchLabel: string;
-      categoryFilterLabel: string;
       resetFilters: string;
-      selectedContext: string;
-      slotLabel: string;
-      minutes: string;
-      slotOperatories: string;
-      openInSchedule: string;
-      protocolCount: (count: number) => string;
+      selected: string;
+      resultCount: (count: number) => string;
     };
   };
   notes: {
@@ -963,10 +907,8 @@ export interface Dictionary {
       eyebrow: string;
       editTitle: string;
       required: string;
-      associationRequired: string;
-      optionalContext: string;
+      optional: string;
       noTreatment: string;
-      observationLabel: string;
       close: string;
       unsavedChanges: string;
       discardTitle: string;
@@ -980,14 +922,8 @@ export interface Dictionary {
       patientFallback: string;
       noteSingular: string;
       notePlural: string;
-      patientSingular: string;
-      patientPlural: string;
-      protocolSingular: string;
-      protocolPlural: string;
       searchLabel: string;
       clearSearchLabel: string;
-      recordedBy: string;
-      verifiedRecord: string;
       edit: string;
       emptyTitle: string;
       emptyDesc: string;
@@ -1024,5 +960,10 @@ export interface Dictionary {
     headerLabel: string;
     create: string;
     preferences: string;
+    error: {
+      title: string;
+      description: string;
+      retry: string;
+    };
   };
 }

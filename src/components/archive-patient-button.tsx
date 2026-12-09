@@ -18,13 +18,11 @@ import { announceWorkspaceFeedback } from "@/components/workspace-feedback";
 import { useI18n } from "@/components/i18n-provider";
 
 type ArchivePatientButtonProps = {
-  isBlocked: boolean;
   patientId: string;
   patientName: string;
 };
 
 export function ArchivePatientButton({
-  isBlocked,
   patientId,
   patientName,
 }: ArchivePatientButtonProps) {
@@ -62,14 +60,6 @@ export function ArchivePatientButton({
     }
   }
 
-  if (isBlocked) {
-    return (
-      <p className="max-w-sm border-l border-border pl-3 text-sm leading-6 text-muted-foreground">
-        {t.patients.record.archiveWarningActiveAppts}
-      </p>
-    );
-  }
-
   return (
     <AlertDialog onOpenChange={setIsOpen} open={isOpen}>
       <AlertDialogTrigger asChild>
@@ -98,14 +88,6 @@ export function ArchivePatientButton({
             {t.patients.record.archiveConfirmDesc}
           </AlertDialogDescription>
         </AlertDialogHeader>
-        <div className="rounded-lg border border-border/70 bg-secondary/40 p-4 text-xs leading-relaxed text-muted-foreground">
-          <p>
-            <strong className="font-semibold text-foreground">
-              {t.patients.archive.historyLabel}
-            </strong>{" "}
-            {t.patients.archive.historyNotice(patientName)}
-          </p>
-        </div>
         {error ? (
           <p className="text-sm text-destructive" role="alert">
             {error}
@@ -116,7 +98,7 @@ export function ArchivePatientButton({
             {t.patients.archive.keepActive}
           </AlertDialogCancel>
           <Button
-            className="dms-pressable rounded-full border border-destructive/20 bg-destructive px-4 text-xs font-semibold text-destructive-foreground shadow-xs transition-all hover:bg-destructive/90 active:scale-[0.98]"
+            variant="destructive"
             disabled={isPending}
             onClick={archivePatient}
             type="button"

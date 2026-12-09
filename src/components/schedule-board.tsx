@@ -78,7 +78,7 @@ function appointmentTone(status: string) {
     : appointmentBlockTone.OTHER;
 }
 
-function dayLabel(date: Date, locale: "es" | "en" = "es") {
+function formatDay(date: Date, locale: "es" | "en") {
   return new Intl.DateTimeFormat(getScheduleIntlLocale(locale), {
     day: "numeric",
     month: "short",
@@ -87,22 +87,34 @@ function dayLabel(date: Date, locale: "es" | "en" = "es") {
   })
     .format(date)
     .replace(/,/g, "")
-    .replace(/\./g, "")
-    .toLowerCase();
+    .replaceAll(".", "");
 }
 
-function weekRange(days: Date[], locale: "es" | "en", t: Dictionary) {
-  const formatter = new Intl.DateTimeFormat(getScheduleIntlLocale(locale), {
+function dayLabel(date: Date, locale: "es" | "en" = "es") {
+  return formatDay(date, locale).toLowerCase();
+}
+
+/** Column header label in the locale's own casing, e.g. "Mar 12 may" or "Tue May 12". */
+function dayHeading(date: Date, locale: "es" | "en") {
+  const label = formatDay(date, locale);
+
+  return label.charAt(0).toUpperCase() + label.slice(1);
+}
+
+/**
+ * Week range such as "11–15 de mayo de 2026" or "May 11 – 15, 2026". Node and
+ * browsers disagree on the space characters around the dash, so spaces are
+ * normalized to keep server and client markup identical.
+ */
+function weekRange(days: Date[], locale: "es" | "en") {
+  return new Intl.DateTimeFormat(getScheduleIntlLocale(locale), {
     day: "numeric",
-    month: "short",
+    month: "long",
     timeZone: "America/Argentina/Buenos_Aires",
     year: "numeric",
-  });
-
-  return t.schedule.board.weekRange(
-    formatter.format(days[0]),
-    formatter.format(days[4]),
-  );
+  })
+    .formatRange(days[0], days[4])
+    .replace(/\s/g, " ");
 }
 
 function appointmentEnd(appointment: ScheduleAppointment) {
@@ -485,7 +497,7 @@ export function ScheduleBoard({
   return (
     <div>
       <header className="flex flex-col gap-6 border-b border-border/80 pb-8">
-        <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+        <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <div className="flex items-center gap-2 text-xs text-muted-foreground">
               <span className="font-semibold uppercase tracking-wider text-accent">
@@ -505,9 +517,12 @@ export function ScheduleBoard({
             </h1>
             <p className="mt-2 text-sm text-muted-foreground flex flex-wrap items-center gap-x-2.5 gap-y-1">
               <span className="font-medium text-foreground">
-                {weekRange(days, locale, t)}
+                {weekRange(days, locale)}
               </span>
-              <span aria-hidden className="text-muted-foreground/40">
+              <span
+                aria-hidden
+                className="hidden text-muted-foreground/40 sm:inline"
+              >
                 ·
               </span>
               <span>{t.schedule.board.hours}</span>
@@ -524,7 +539,7 @@ export function ScheduleBoard({
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <nav
             aria-label={t.schedule.board.weekLabel}
-            className="inline-flex items-center rounded-full border border-border/80 bg-surface p-1 shadow-xs backdrop-blur-xs"
+            className="inline-flex items-center self-start rounded-full border border-border/80 bg-surface p-1 shadow-xs backdrop-blur-xs sm:self-auto"
           >
             <Button
               asChild
@@ -569,7 +584,7 @@ export function ScheduleBoard({
             </span>
             <div
               aria-label={t.schedule.filterStatusAria}
-              className="inline-flex items-center rounded-full border border-border/80 bg-surface p-1 shadow-xs backdrop-blur-xs"
+              className="grid w-full grid-cols-2 gap-0.5 rounded-lg border border-border/80 bg-surface p-1 shadow-xs sm:inline-flex sm:w-auto sm:items-center sm:gap-0 sm:rounded-full"
               role="radiogroup"
             >
               {(
@@ -582,7 +597,7 @@ export function ScheduleBoard({
               ).map((tab) => (
                 <Button
                   aria-checked={filter === tab.value}
-                  className="px-3 py-1"
+                  className="px-3 py-1 whitespace-nowrap"
                   key={tab.value}
                   onClick={() => setFilter(tab.value)}
                   role="radio"
@@ -596,13 +611,13 @@ export function ScheduleBoard({
             </div>
             <div
               aria-label={t.schedule.filterOperatoryAria}
-              className="inline-flex items-center rounded-full border border-border/80 bg-surface p-1 shadow-xs"
+              className="flex w-full items-center gap-0.5 rounded-lg border border-border/80 bg-surface p-1 shadow-xs sm:inline-flex sm:w-auto sm:gap-0 sm:rounded-full"
               role="radiogroup"
             >
               {(["ALL", "1", "2"] as const).map((value) => (
                 <Button
                   aria-checked={operatoryFilter === value}
-                  className="px-3 py-1"
+                  className="grow px-3 py-1 whitespace-nowrap sm:grow-0"
                   key={value}
                   onClick={() => setOperatoryFilter(value)}
                   role="radio"
@@ -661,28 +676,24 @@ export function ScheduleBoard({
                       <div className="flex items-center justify-between gap-2">
                         <span
                           className={cn(
-                            "font-semibold tracking-tight capitalize",
+                            "font-semibold tracking-tight",
                             isDemoDay ? "text-primary" : "text-foreground",
                           )}
                         >
-                          {dayLabel(day, locale)}
+                          {dayHeading(day, locale)}
                         </span>
-                        <div className="flex items-center gap-1.5">
-                          {dayApptCount > 0 ? (
-                            <span className="rounded-full bg-secondary/80 px-2 py-0.5 font-mono text-xs font-medium text-muted-foreground">
-                              {dayApptCount}{" "}
-                              {dayApptCount === 1
-                                ? t.schedule.board.visitSingular
-                                : t.schedule.board.visitPlural}
-                            </span>
-                          ) : null}
-                          {isDemoDay ? (
-                            <span className="rounded-full border border-border/80 bg-foreground/5 px-2 py-0.5 font-mono text-xs font-medium tracking-wide text-foreground/80">
-                              {t.schedule.todayBadge}
-                            </span>
-                          ) : null}
-                        </div>
+                        {isDemoDay ? (
+                          <span className="rounded-full border border-border/80 bg-foreground/5 px-2 py-0.5 font-mono text-xs font-medium tracking-wide text-foreground/80">
+                            {t.schedule.todayBadge}
+                          </span>
+                        ) : null}
                       </div>
+                      <p className="mt-0.5 text-xs text-muted-foreground tabular-nums">
+                        {dayApptCount}{" "}
+                        {dayApptCount === 1
+                          ? t.schedule.board.visitSingular
+                          : t.schedule.board.visitPlural}
+                      </p>
                     </div>
                   );
                 })}
@@ -787,7 +798,9 @@ export function ScheduleBoard({
                           style={{ top: `${demoMarkerSlot * 3}rem` }}
                         >
                           <span className="absolute -top-2.5 left-1.5 rounded-full border border-border bg-foreground px-2 py-0.5 text-xs font-medium tracking-wide text-background shadow-xs">
-                            {t.schedule.nowIndicator}
+                            {t.schedule.nowIndicator(
+                              formatDemoTime(getDemoClock(), locale),
+                            )}
                           </span>
                         </div>
                       ) : null}
@@ -811,7 +824,7 @@ export function ScheduleBoard({
                             <span className="block truncate text-xs font-semibold text-foreground/90">
                               {t.schedule.draftLabel}
                             </span>
-                            <span className="rounded border border-border/70 bg-secondary/80 px-1.5 py-0.5 font-mono text-xs font-medium text-muted-foreground shrink-0">
+                            <span className="rounded-sm border border-border/70 bg-secondary/80 px-1.5 py-0.5 font-mono text-xs font-medium text-muted-foreground shrink-0">
                               {draft.durationMinutes} min
                             </span>
                           </div>
@@ -895,7 +908,7 @@ export function ScheduleBoard({
                                     {appointmentStatusLabel(appointment, t)}
                                   </span>
                                 </span>
-                                <span className="shrink-0 rounded border border-border/60 bg-secondary/60 px-1.5 py-0.5 font-mono text-xs text-muted-foreground tabular-nums">
+                                <span className="hidden shrink-0 rounded-sm border border-border/60 bg-secondary/60 px-1.5 py-0.5 font-mono text-xs text-muted-foreground tabular-nums xl:inline">
                                   {appointment.durationMinutes}m
                                 </span>
                               </span>

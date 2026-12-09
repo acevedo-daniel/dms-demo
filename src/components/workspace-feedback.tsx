@@ -50,7 +50,7 @@ export function WorkspaceFeedback() {
     <div
       aria-atomic="true"
       aria-live="polite"
-      className="fixed right-4 bottom-4 z-50 flex max-w-md items-center gap-3 rounded-full border border-border/90 bg-popover/95 py-2 pr-2 pl-3 text-sm shadow-raised backdrop-blur-md transition-all duration-200 animate-in fade-in-0 slide-in-from-bottom-3 sm:right-6 sm:bottom-6"
+      className="fixed right-4 bottom-4 z-50 flex max-w-md items-center gap-3 rounded-lg border border-border bg-popover py-2 pr-2 pl-3 text-sm shadow-raised animate-in fade-in-0 slide-in-from-bottom-3 duration-[var(--motion-base)] sm:right-6 sm:bottom-6"
       onFocus={() => {
         if (timeoutId.current) {
           window.clearTimeout(timeoutId.current);
@@ -65,19 +65,19 @@ export function WorkspaceFeedback() {
       }}
       role="status"
     >
-      <div className="flex size-7 shrink-0 items-center justify-center rounded-full border border-border/80 bg-secondary text-foreground/85">
+      <div className="flex size-7 shrink-0 items-center justify-center rounded-full border border-border bg-secondary">
         <CheckCircle2 aria-hidden className="size-3.5 text-accent" />
       </div>
-      <p className="flex-1 pr-1 text-xs font-semibold tracking-tight text-foreground sm:text-sm">
+      <p className="flex-1 pr-1 text-sm font-semibold text-foreground">
         {message}
       </p>
       <Button
         aria-label={t.workspaceFeedback.dismissLabel}
-        className="size-7"
+        className="size-7 rounded-full text-muted-foreground hover:text-foreground"
         onClick={() => setMessage("")}
         size="auto"
         type="button"
-        variant="segment"
+        variant="ghost"
       >
         <X aria-hidden className="size-3.5" />
       </Button>

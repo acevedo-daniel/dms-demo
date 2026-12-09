@@ -129,9 +129,9 @@ export function DemoUserControls({
 
   const controls = (
     <>
-      <div className="border-b border-border px-3.5 py-3">
+      <div className="border-b border-border px-5 py-3">
         <div className="flex items-center gap-2.5">
-          <div className="flex size-8 shrink-0 items-center justify-center rounded-full border border-border bg-secondary text-xs font-semibold text-foreground/80">
+          <div className="flex size-8 shrink-0 items-center justify-center rounded-full border border-border bg-secondary text-xs font-semibold text-foreground">
             {userInitials}
           </div>
           <div className="min-w-0">
@@ -159,7 +159,7 @@ export function DemoUserControls({
           <AlertDialogContent>
             <AlertDialogHeader>
               <div className="flex items-center justify-between">
-                <div className="flex size-10 items-center justify-center rounded-full border border-border bg-secondary text-foreground/80">
+                <div className="flex size-10 items-center justify-center rounded-full border border-border bg-secondary text-foreground">
                   <RotateCcw aria-hidden className="size-4" />
                 </div>
                 <span className="text-xs font-medium text-muted-foreground">
@@ -171,14 +171,6 @@ export function DemoUserControls({
                 {t.controls.resetDesc}
               </AlertDialogDescription>
             </AlertDialogHeader>
-            <div className="rounded-lg border border-border/70 bg-secondary/40 p-4 text-xs leading-relaxed text-muted-foreground">
-              <p>
-                <strong className="font-semibold text-foreground">
-                  {t.controls.demoMenu.sessionReset}
-                </strong>{" "}
-                {t.controls.resetNotice}
-              </p>
-            </div>
             {error ? (
               <p className="text-sm text-destructive" role="alert">
                 {error}
@@ -189,14 +181,14 @@ export function DemoUserControls({
                 {t.controls.keepData}
               </AlertDialogCancel>
               <AlertDialogAction
-                className="dms-pressable rounded-full border border-destructive/20 bg-destructive px-4 text-xs font-semibold text-destructive-foreground shadow-xs transition-all hover:bg-destructive/90 active:scale-[0.98]"
+                variant="destructive"
                 disabled={isResetPending}
                 onClick={(event) => {
                   event.preventDefault();
                   void resetSampleData();
                 }}
               >
-                <RotateCcw aria-hidden className="size-3.5" />
+                <RotateCcw aria-hidden className="size-4" />
                 {isResetPending ? t.controls.resetting : t.controls.resetButton}
               </AlertDialogAction>
             </AlertDialogFooter>
@@ -244,7 +236,7 @@ export function DemoUserControls({
         onClick={() => setIsMenuOpen((open) => !open)}
         variant="ghost"
       >
-        <span className="flex size-6 items-center justify-center rounded-full border border-border bg-secondary text-xs font-semibold text-foreground/80">
+        <span className="flex size-6 items-center justify-center rounded-full border border-border bg-secondary text-xs font-semibold text-foreground">
           {userInitials}
         </span>
         <span className="hidden text-xs font-medium text-foreground xl:inline-block">
@@ -253,7 +245,7 @@ export function DemoUserControls({
         <MoreHorizontal aria-hidden className="size-4 text-muted-foreground" />
       </Button>
       {isMenuOpen ? (
-        <div className="absolute top-[calc(100%+0.5rem)] right-0 z-30 w-72 overflow-hidden rounded-lg border border-border/80 bg-card/95 shadow-md backdrop-blur-xl">
+        <div className="absolute top-[calc(100%+0.5rem)] right-0 z-30 w-72 overflow-hidden rounded-lg border border-border bg-popover shadow-raised">
           {controls}
         </div>
       ) : null}

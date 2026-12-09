@@ -16,9 +16,9 @@ DMS brings appointments, patient records, treatment context, and operational not
 
 ### Enter and orient
 
-| Demo access                                                                                             | Today dashboard                                                                                         |
-| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| ![DMS demo access screen for the fictional Atelier Dental workspace](docs/screenshots/demo-access.webp) | ![DMS Today dashboard with appointments, follow-up work, and recent notes](docs/screenshots/today.webp) |
+| Demo access                                                                                             | Today dashboard                                                                                                                       |
+| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| ![DMS demo access screen for the fictional Atelier Dental workspace](docs/screenshots/demo-access.webp) | ![DMS Today dashboard with the next appointment, the day's schedule, and patients awaiting confirmation](docs/screenshots/today.webp) |
 
 ### Core workflows
 

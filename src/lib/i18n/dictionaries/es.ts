@@ -97,13 +97,8 @@ export const esDictionary: Dictionary = {
     },
     items: {
       todayLabel: "Ir a Hoy",
-      todayMeta: "Resumen",
       scheduleLabel: "Abrir Agenda",
-      scheduleMeta: "Semanal",
       patientsLabel: "Abrir Pacientes",
-      patientsMeta: "Directorio",
-      registrationMeta: "Registro",
-      evolutionMeta: "Evolución",
     },
     dialog: {
       searchLabel: "Buscar en el espacio",
@@ -123,9 +118,7 @@ export const esDictionary: Dictionary = {
     userRole: "Odontólogo principal · Atelier Dental",
     resetTitle: "¿Restablecer datos de prueba?",
     resetDesc:
-      "Esto restaura el estado inicial curado de Atelier Dental y elimina los cambios realizados en esta sesión de demostración.",
-    resetNotice:
-      "Cualquier turno nuevo, paciente agregado o nota clínica creada durante esta sesión volverá a la base original de la clínica.",
+      "Atelier Dental vuelve a sus datos de prueba originales. Se perderán los turnos, pacientes y notas clínicas creados o modificados en esta sesión.",
     resetButton: "Restablecer datos de prueba",
     resetting: "Restableciendo...",
     keepData: "Conservar datos actuales",
@@ -143,7 +136,6 @@ export const esDictionary: Dictionary = {
     toggleLanguage: "Cambiar idioma (ES/EN)",
     demoMenu: {
       resetPractice: "Restablecer clínica",
-      sessionReset: "Reinicio de sesión:",
       label: "Controles de la demo",
       openLabel: "Abrir controles de la demo",
     },
@@ -194,19 +186,18 @@ export const esDictionary: Dictionary = {
       integrityTitle: "Integridad clínica relacional",
       integrityDesc:
         "Historias clínicas, turnos y notas enlazados sin duplicación ni riesgo de desincronización de datos.",
-      accessibleTitle: "Accesibilidad de grado profesional",
-      accessibleDesc:
-        "Navegación completa por teclado, contraste verificado WCAG AA y soporte riguroso para lectores de pantalla.",
-      protectedTitle: "Privacidad y resguardo total",
-      protectedDesc:
-        "Entorno demostrativo con datos ficticios curados, sesión aislada y restauración a estado inicial en un clic.",
+      catalogTitle: "Un catálogo que define la duración",
+      catalogDesc:
+        "Cada tratamiento tiene su categoría y su duración de referencia, así cada turno nuevo empieza con el bloque correcto.",
+      notesTitle: "Notas clínicas para el pase de guardia",
+      notesDesc:
+        "Las notas quedan en la ficha del paciente con su autor y hora, para que quien sigue en la clínica sepa qué ocurrió.",
     },
     architectureLabel: "Señales de ingeniería",
     architectureDescription:
       "Garantías arquitectónicas y rigor de ingeniería respaldando cada interacción clínica.",
     professionalStandards: "Estándares clínicos de nivel profesional",
     manifestoLabel: "Manifiesto de práctica",
-    philosophyLabel: "Filosofía clínica",
     manifestoTitle:
       "Software diseñado para pasar a segundo plano frente al cuidado del paciente.",
     manifestoDescription:
@@ -253,8 +244,6 @@ export const esDictionary: Dictionary = {
       "Espacio de demostración con datos y pacientes estrictamente ficticios.",
     header: {
       sectionsNavLabel: "Secciones de la página",
-      spaceLabel: "Espacio clínico",
-      environmentLabel: "Entorno Atelier",
     },
     hero: {
       operatoryLabel: "Operatoria clínica",
@@ -266,66 +255,64 @@ export const esDictionary: Dictionary = {
         "Agenda de DMS con la semana de trabajo de Atelier Dental y turnos distribuidos en cinco días",
       screenshotCaption: "Agenda · 11 al 15 de mayo de 2026",
       workspaceLabel: "Espacio de trabajo Atelier Dental",
-      continuityLabel: "Continuidad operativa en clínica",
-      appointmentSample: "Examen integral · 09:30 · Sillón 1",
-      handoverNoteLabel: "Nota de pase de guardia",
-      handoverNoteTime: "Hoy · 09:45",
-      handoverNoteBody:
-        "Dra. Jane Smith: Control de profilaxis de rutina confirmado",
+      appointmentSample: "Consulta de blanqueamiento · 13:00 · Sillón 2",
+      handoverNoteLabel: "Nota clínica",
+      handoverNoteTime: "Hoy · 10:00",
+      handoverNoteBody: "Cameron Stone: tono inicial A3 registrado",
     },
     metrics: {
-      blocksLabel: "Bloques de agenda precisos",
-      blocksDesc: "Alineados con el ritmo clínico habitual",
-      conflictsLabel: "Conflictos o solapamientos de sillón",
-      conflictsDesc: "Prevención garantizada de dobles reservas",
-      contextLabel: "Contexto clínico preservado",
-      contextDesc: "Historial y alertas vinculados de forma permanente",
-      rhythmValue: "Continuo",
-      rhythmLabel: "Ritmo de trabajo clínico",
-      rhythmDesc: "Transición fluida entre recepción y gabinetes",
+      daysLabel: "Días de agenda",
+      daysDesc: "De lunes a viernes, 11 al 15 de mayo",
+      operatoriesLabel: "Sillones",
+      operatoriesDesc: "Sin turnos superpuestos en un mismo sillón",
+      patientsLabel: "Fichas de pacientes",
+      patientsDesc: "Con alertas clínicas e historial de visitas",
+      treatmentsLabel: "Tratamientos",
+      treatmentsDesc: "Cada uno con su duración de referencia",
     },
     workflow: {
       scheduleStep: "Agenda",
       scheduleOperatory: "Sillón 1 · Turno mañana",
       scheduleDate: "Martes, 12 de mayo",
-      scheduleAppointment: "Sofia Rossi · Examen integral",
-      scheduleDuration: "Sillón 1 · 45 min de duración base",
+      scheduleAppointment: "Alex Quinn · Higiene dental",
+      scheduleDuration: "Sillón 1 · 45 min de duración de referencia",
       scheduleCoordination: "Coordinación de sillones de atención",
       scheduleResolution: "Resolución de grilla en 30 min",
       patientsStep: "Pacientes",
-      patientsRecord: "PT-0081 · 3 visitas registradas",
+      patientsRecord: "AT-1003 · 2 turnos esta semana",
       patientsAllergy: "Alergia a la penicilina",
-      patientsPreference: "Prefiere turnos por la mañana",
+      patientsPreference: "Prefiere turnos temprano por la mañana",
       patientsTimeline: "Línea de tiempo clínica directa",
       patientsHistory: "Historial preservado",
       protocolsStep: "Protocolos",
-      protocolsName: "Examen integral y limpieza",
-      protocolsCategory: "Atención preventiva · Protocolo clínico",
+      protocolsName: "Higiene dental",
+      protocolsCategory: "Prevención · Catálogo de tratamientos",
       protocolsPreload: "Precarga la duración del turno automáticamente",
-      protocolsStandard: "Protocolos estándar de Atelier",
+      protocolsStandard: "Catálogo de tratamientos de Atelier",
+      protocolsCount: "8 tratamientos en el catálogo",
       handoverStep: "Guardia",
-      handoverPatient: "Sofia Rossi · Pase en sillón",
-      handoverTime: "Hoy · 09:45",
+      handoverPatient: "Cameron Stone · Nota clínica",
+      handoverTime: "Hoy · 10:00",
       handoverBody:
-        "La paciente prefiere turnos por la mañana. Se agendó control semestral de profilaxis para noviembre. Se verificó el odontograma de restauraciones.",
+        "Evaluación para blanqueamiento: no se observa hipersensibilidad dentinaria previa. Se tomaron registros fotográficos del tono inicial (A3).",
       handoverAuthor: "Registrado por Dra. Jane Smith",
-      handoverVerified: "Entrada de sesión verificada",
+      handoverVerified: "Registro verificado",
     },
     journey: {
       title: "Recorrido clínico coordinado · Una mañana habitual en Atelier",
       summary: "4 etapas operativas · Sin registros fragmentados",
       receptionTitle: "Recepción e identificación",
       receptionDesc:
-        "La paciente llega a recepción. Se confirma su identidad y se visualiza de inmediato la alerta por alergia a la penicilina.",
+        "Jordan Ellis llega a recepción para el turno de las 10:30. La alerta por alergia a la penicilina se ve apenas se abre la ficha.",
       operatoryTitle: "Asignación de sillón",
       operatoryDesc:
-        "Se asigna el Sillón 1 a las 09:30. Bloque de 45 minutos reservado en la agenda semanal sin riesgo de superposición.",
+        "La consulta de rutina ocupa un bloque de 30 minutos en el Sillón 2, sin superposiciones en la agenda semanal.",
       protocolTitle: "Guía por protocolo",
       protocolDesc:
-        "El protocolo de examen integral precarga los tiempos y parámetros habituales del procedimiento.",
+        "Al elegir la consulta de rutina se precarga su duración de referencia de 30 minutos.",
       handoverTitle: "Pase de guardia y próximo turno",
       handoverDesc:
-        "Se asienta la nota clínica al pie del sillón. El turno de control a los 6 meses queda agendado antes de que la paciente deje recepción.",
+        "La nota clínica queda en la ficha del paciente. El próximo turno, higiene dental el jueves a las 11:00, ya está agendado.",
     },
     engineering: {
       serverComponents: "Server Components por diseño",
@@ -335,12 +322,8 @@ export const esDictionary: Dictionary = {
       responsiveCoverage: "Cobertura responsive multidispositivo",
     },
     manifesto: {
-      quote:
-        "“En un consultorio de ritmo ágil, la claridad no es un capricho estético: es un principio de seguridad para el paciente. DMS elimina el ruido visual y los elementos superfluos para que el equipo clínico dedique toda su atención a lo verdaderamente importante: las personas.”",
-      authorName: "Dra. Jane Smith",
-      authorRole: "Directora de Operaciones Clínicas · Atelier Dental",
-      standard:
-        "Estándar Operativo Atelier Dental · Arquitectura clínica a medida",
+      statement:
+        "En un consultorio de ritmo ágil, la claridad no es un capricho estético: es un principio de seguridad para el paciente. DMS elimina el ruido visual para que el equipo clínico se concentre en las personas.",
       ergonomicsLabel: "Ergonomía serena",
       ergonomicsTitle: "Interfaces calmas",
       ergonomicsDesc:
@@ -368,9 +351,9 @@ export const esDictionary: Dictionary = {
       passTitle: "Pase de acreditación clínica",
       passVerified: "Sesión verificada",
       passRoleLabel: "Rol en clínica",
-      passRoleValue: "Directora de Operaciones Clínicas",
+      passRoleValue: "Odontóloga principal",
       passIdentityLabel: "Identidad de sesión",
-      passIdentityValue: "Dra. Jane Smith · Directora Médica",
+      passIdentityValue: "Dra. Jane Smith",
       passDateLabel: "Fecha del espacio",
       passDateValue: "Martes, 12 de mayo de 2026",
       passPrivacyLabel: "Resguardo de privacidad",
@@ -404,28 +387,24 @@ export const esDictionary: Dictionary = {
     },
     engineeringSignals: [
       {
-        badge: "Sincronización clínica",
         description:
           "Un ritmo clínico semanal ordenado en bloques de 30 minutos. Evita superposiciones y desajustes de sillón con total claridad.",
         label: "Agenda sincronizada",
         spec: "16 pacientes · 8 tratamientos · ciclo de 5 días",
       },
       {
-        badge: "Solidez del registro clínico",
         description:
           "Consistencia inmediata entre la recepción y los sillones de atención. Cada turno, cambio de estado y nota clínica queda preservado de forma segura.",
         label: "Integridad relacional",
         spec: "Registro unificado · Sincronización inmediata",
       },
       {
-        badge: "Ergonomía de alto contraste",
         description:
           "Diseñado para el ritmo intenso de la práctica clínica. Navegación fluida, tipografía de alto contraste y control completo por teclado.",
         label: "Accesible por diseño",
         spec: "Legibilidad clínica y control ágil por teclado",
       },
       {
-        badge: "Demostración clínica confidencial",
         description:
           "Exploración operativa completa con resguardo total de la privacidad. Datos de muestra aislados sin exposición de información real.",
         label: "Espacio protegido",
@@ -481,14 +460,14 @@ export const esDictionary: Dictionary = {
     },
     highlights: {
       schedule: "Agenda semanal de 5 días",
-      patients: "16 Historias clínicas",
-      treatments: "8 Protocolos de tratamiento",
+      patients: "16 fichas de pacientes",
+      treatments: "8 protocolos de tratamiento",
     },
     preview: {
       todayLabel: "Agenda de hoy",
       liveLabel: "Espacio clínico activo",
       screenshotAlt:
-        "DMS Vista de Hoy mostrando el próximo turno, agenda diaria, seguimientos y notas recientes para la clínica ficticia",
+        "Vista Hoy de DMS con el próximo turno, la agenda del día y los seguimientos de la clínica ficticia",
       dateCaption: "Hoy · Martes, 12 de mayo de 2026",
       surfaceLabel: "Atelier Dental · Espacio operativo",
       standardLabel: "Base estándar de la clínica",
@@ -504,7 +483,6 @@ export const esDictionary: Dictionary = {
   },
   guide: {
     badge: "Guía de la clínica",
-    stepsCount: "4 pasos",
     title: "Explorar DMS",
     description:
       "Un recorrido guiado por las operaciones cotidianas de la clínica.",
@@ -533,7 +511,7 @@ export const esDictionary: Dictionary = {
     huddleChair1: "Sillón 1 · Mañana y Tarde",
     huddleChair2: "Sillón 2 · Mañana y Tarde",
     nextAppointment: {
-      badge: "En curso",
+      badge: "Próximo turno",
       heading: "Próximo turno",
       noneTitle: "Sin turnos inmediatos",
       noneDesc:
@@ -580,23 +558,22 @@ export const esDictionary: Dictionary = {
     header: {
       eyebrow: "Vista operativa diaria",
       practiceTimeLabel: "Hora de clínica",
-      sessionLabel: "Sesión clínica activa",
       newAppointment: "Nuevo turno",
     },
     summary: {
       todayLabel: "Agenda del día",
-      clinicalHours: "09:00 – 16:30 jornada clínica",
+      clinicalHours: "09:00 – 18:00 jornada clínica",
       frontDeskLabel: "Seguimiento de recepción",
       toConfirm: "por confirmar",
       awaitingConfirmation: "A la espera de confirmación",
       allConfirmed: "Todos los turnos confirmados",
       operatoryLabel: "Distribución de sillones",
-      operatoriesActive: "Sillones 1 y 2 operativos",
-      operatoryFlow: "Flujo continuo entre gabinetes",
-      visitCount: (count: number) => (count === 1 ? "Consulta" : "Consultas"),
+      operatoriesActive: "Sillones 1 y 2",
+      operatoryLoad: (first: number, second: number) =>
+        `${first} en el Sillón 1 · ${second} en el Sillón 2`,
+      visitCount: (count: number) => (count === 1 ? "turno" : "turnos"),
     },
     upNext: {
-      immediateCare: "· Atención inmediata",
       operatoryAssigned: (operatory: number) =>
         `Sillón ${operatory} · Asignado`,
     },
@@ -613,7 +590,7 @@ export const esDictionary: Dictionary = {
       clinicalAlerts: "Alertas clínicas",
       morning: "Mañana",
       afternoon: "Tarde",
-      footer: "Dos sillones operativos · coordinar transición entre gabinetes.",
+      footer: "Dos sillones operativos · coordinar el cambio entre sillones.",
       print: "Imprimir",
       time: "Horario",
       patient: "Paciente",
@@ -628,7 +605,7 @@ export const esDictionary: Dictionary = {
       appointments: "Turnos",
       arrived: "En recepción",
       clinicalAlerts: "Alertas clínicas",
-      footer: "Dos sillones operativos · Coordinar transición entre gabinetes.",
+      footer: "Dos sillones operativos · Coordinar el cambio entre sillones.",
       morning: "Mañana",
       afternoon: "Tarde",
       operatory: "Sillón",
@@ -675,7 +652,7 @@ export const esDictionary: Dictionary = {
       `Turno en borrador a las ${time} por ${minutes} minutos`,
     draftLabel: "Turno en borrador",
     draftStatus: (minutes: number) => `Turno en borrador · ${minutes} min`,
-    nowIndicator: "Ahora 08:30",
+    nowIndicator: (time: string) => `Ahora ${time}`,
     todayBadge: "Hoy",
     contextTitleEdit: "Detalles del turno",
     contextTitleCreate: "Crear turno",
@@ -729,10 +706,8 @@ export const esDictionary: Dictionary = {
       complete: "Completar",
       viewRecord: "Ver ficha",
       required: "Obligatorio",
-      patientHint: "Ficha del directorio",
       operatory1: "Sillón 1",
       operatory2: "Sillón 2",
-      treatmentHint: "Protocolo clínico",
       weekdaysOnly: "Solo días hábiles",
       backToSchedule: "Volver a la agenda",
       durationHint: "Selecciona entre 15 y 180 minutos en bloques de 15 min.",
@@ -741,7 +716,7 @@ export const esDictionary: Dictionary = {
     arriveButton: {
       error: "No se pudo actualizar el turno.",
       updating: "Actualizando…",
-      arrived: "En recepción",
+      mark: "Registrar llegada",
       markLabel: (patientName: string) => `Registrar llegada de ${patientName}`,
       arrivedNotice: (patientName: string) =>
         `${patientName} registrado en recepción.`,
@@ -767,7 +742,6 @@ export const esDictionary: Dictionary = {
       visitSingular: "turno",
       visitPlural: "turnos",
       book: "+ Agendar",
-      weekRange: (start: string, end: string) => `${start} al ${end}`,
       weekdaysShort: ["Lun", "Mar", "Mié", "Jue", "Vie"],
     },
     contextPanel: {
@@ -802,7 +776,7 @@ export const esDictionary: Dictionary = {
       retry: "Reintentar",
     },
     addPatient: "Nuevo paciente",
-    searchPlaceholder: "Buscar por nombre, documento o teléfono...",
+    searchPlaceholder: "Buscar por nombre o identificador",
     filterAll: "Todos los pacientes",
     filterScheduled: "Con turno programado",
     filterNoUpcoming: "Sin turno futuro",
@@ -815,7 +789,7 @@ export const esDictionary: Dictionary = {
     },
     emptySearch: "Ningún paciente coincide con esta búsqueda.",
     emptyFilter: "No hay pacientes en esta categoría.",
-    emptyDesc: "Modifica los filtros o añade un nuevo paciente al directorio.",
+    emptyDesc: "Intenta con otro nombre o identificador.",
     record: {
       backToDirectory: "Volver al directorio",
       vitalsTitle: "Antecedentes y preferencias",
@@ -835,7 +809,7 @@ export const esDictionary: Dictionary = {
         "Cancela o completa los turnos activos antes de archivar a este paciente.",
       archiveConfirmTitle: "¿Archivar esta ficha de paciente?",
       archiveConfirmDesc:
-        "La ficha pasará a modo solo lectura y se ocultará de los filtros activos del directorio.",
+        "La ficha pasará a solo lectura y dejará de aparecer en el directorio. Sus turnos y notas se conservan como historial clínico.",
       archiveConfirmAction: "Archivar paciente",
       archiving: "Archivando...",
       patientArchivedStatus:
@@ -887,8 +861,6 @@ export const esDictionary: Dictionary = {
       viewTreatment: "Ver tratamiento",
       scheduledCareLabel: "Atención programada",
       noUpcomingTitle: "Sin turnos próximos agendados.",
-      noUpcomingDesc:
-        "Las próximas consultas programadas se reflejarán aquí y se mantienen diferenciadas de la cronología histórica.",
       bookAppointment: "Agendar turno",
       archivedNotice: (date: string) =>
         `Ficha archivada el ${date}. Este registro es de solo lectura y se conserva como referencia histórica.`,
@@ -897,9 +869,8 @@ export const esDictionary: Dictionary = {
     form: {
       titleNew: "Nuevo paciente",
       titleEdit: "Editar paciente",
-      descNew:
-        "Completa los datos de contacto y antecedentes para abrir la ficha.",
-      descEdit: "Actualiza la información de contacto o antecedentes médicos.",
+      descNew: "Completa la identificación y el contacto para abrir la ficha.",
+      descEdit: "Actualiza la identificación o el contacto del paciente.",
       fullName: "Nombre completo",
       phone: "Teléfono de contacto",
       email: "Correo electrónico",
@@ -921,28 +892,18 @@ export const esDictionary: Dictionary = {
       error: "No se pudo archivar la ficha del paciente.",
       archived: "Ficha de paciente archivada.",
       heading: "Archivar ficha de paciente",
-      historyLabel: "Preservación del historial clínico:",
       keepActive: "Mantener paciente activo",
-      historyNotice: (patientName: string) =>
-        `${patientName} dejará de mostrarse en el padrón activo del directorio, pero todos sus turnos, protocolos realizados y notas permanecerán guardados como historial médico de la clínica.`,
       confirmTitle: (patientName: string) => `¿Archivar a ${patientName}?`,
     },
     directory: {
-      noUpcoming: "Sin turnos próximos",
+      noUpcoming: "Sin turno futuro",
       heading: "Directorio de pacientes",
       description:
         "Registros de la práctica clínica y directorio de pacientes. Consulta turnos programados, perfiles de salud e historiales de tratamiento.",
-      summaryLabel: "Resumen del directorio de pacientes",
-      activeLabel: "Padrón activo",
-      activeDesc: "Historial completo de la práctica clínica",
-      scheduledLabel: "Atención programada",
-      scheduledDesc: "Agendados en los sillones de la clínica",
-      continuityLabel: "Continuidad de atención",
-      chartsLabel: "Fichas clínicas",
-      continuityDesc: "Evoluciones históricas y protocolos realizados",
       searchLabel: "Buscar paciente",
       clearSearchLabel: "Limpiar búsqueda",
       filterLabel: "Filtrar directorio por estado de turnos",
+      patientLabel: "Paciente",
       nextVisitLabel: "Próximo turno",
       treatmentLabel: "Tratamiento",
       resetSearch: "Restablecer búsqueda",
@@ -951,13 +912,9 @@ export const esDictionary: Dictionary = {
       viewRecordLabel: (patientName: string) => `Ver ficha de ${patientName}`,
       resultCount: (count: number) =>
         `${count} ${count === 1 ? "paciente" : "pacientes"}`,
-      registeredCount: (count: number) =>
-        count === 1 ? "paciente registrado" : "pacientes registrados",
-      scheduledCount: (count: number) =>
-        count === 1 ? "turno programado" : "turnos programados",
     },
     formPanel: {
-      identifierRequired: "El identificador es obligatorio (ej. PAT-010).",
+      identifierRequired: "El identificador es obligatorio (ej. AT-1017).",
       firstNameRequired: "El nombre es obligatorio.",
       lastNameRequired: "El apellido es obligatorio.",
       emailInvalid:
@@ -969,7 +926,7 @@ export const esDictionary: Dictionary = {
       identifierLabel: "Identificador",
       required: "Obligatorio",
       identifierHint: "N° de ficha único",
-      identifierPlaceholder: "ej. PAT-010",
+      identifierPlaceholder: "ej. AT-1017",
       firstNameLabel: "Nombre",
       firstNamePlaceholder: "ej. Elena",
       lastNameLabel: "Apellido",
@@ -987,13 +944,12 @@ export const esDictionary: Dictionary = {
       discardChanges: "Descartar cambios",
     },
     activity: {
-      heading: "Cronología operativa",
+      heading: "Turnos y notas",
       filterLabel: "Filtrar actividad del paciente",
-      visitLabel: "Turno clínico",
-      noteLabel: "Nota clínica de evolución",
-      protocolLabel: "Protocolo:",
-      protocolDetails: "Detalles del protocolo",
-      sessionRecord: "Registro clínico de la sesión · Atelier Dental",
+      visitLabel: "Turno",
+      noteLabel: "Nota clínica",
+      treatmentLabel: "Tratamiento:",
+      viewTreatment: "Ver tratamiento",
       emptyTitle: (filter: "all" | "appointments" | "notes") =>
         `No hay registros de ${filter === "all" ? "actividad" : filter === "appointments" ? "turnos" : "notas"}.`,
     },
@@ -1005,14 +961,8 @@ export const esDictionary: Dictionary = {
     heading: "Tratamientos",
     subheading:
       "Protocolos y prácticas clínicas estandarizadas de Atelier Dental.",
-    standardsTitle: "Estándares clínicos de Atelier Dental",
-    standardsLedger: {
-      specialties: "Especialidades activas",
-      protocols: "Protocolos validados",
-      standardDuration: "Tiempos estimados por tratamiento",
-    },
     allCategories: "Todas las especialidades",
-    searchPlaceholder: "Buscar tratamiento o protocolo...",
+    searchPlaceholder: "Buscar por tratamiento o especialidad",
     scheduleAction: "Agendar",
     emptyTitle: "No se encontraron tratamientos.",
     emptyDesc:
@@ -1028,34 +978,17 @@ export const esDictionary: Dictionary = {
     },
     header: {
       eyebrow: "Catálogo de tratamientos",
-      protocolsLabel: "protocolos",
-      specialtiesLabel: "especialidades",
-    },
-    summary: {
-      formularyLabel: "Vademécum clínico",
-      standardProtocols: "protocolos estándar",
-      chairTimeLabel: "Tiempos de sillón",
-      chairTimeDesc: "Duraciones de referencia para evitar superposiciones",
-      schedulingLabel: "Coordinación de turnos",
-      schedulingValue: "Agendamiento directo",
-      schedulingDesc: "Carga automática de duración en la agenda semanal",
-      specialtiesCount: (count: number) =>
-        `En ${count} especialidades odontológicas`,
     },
     catalog: {
       emptyReferences: "No hay referencias de tratamientos disponibles.",
       loadError: "No se pudieron cargar los datos del catálogo.",
-      filterLabel: "Filtrar catálogo",
+      searchLabel: "Buscar tratamientos",
+      specialtyLabel: "Especialidad",
       clearSearchLabel: "Limpiar búsqueda",
-      categoryFilterLabel: "Filtrar tratamientos por categoría",
       resetFilters: "Restablecer filtros",
-      selectedContext: "Contexto seleccionado",
-      slotLabel: "Asignación de referencia en consultorio: ",
-      minutes: "minutos",
-      slotOperatories: "en Sillón 1 o 2.",
-      openInSchedule: "Abrir en la agenda →",
-      protocolCount: (count: number) =>
-        count === 1 ? "protocolo" : "protocolos",
+      selected: "Seleccionado",
+      resultCount: (count: number) =>
+        count === 1 ? "1 tratamiento" : `${count} tratamientos`,
     },
   },
   notes: {
@@ -1067,8 +1000,7 @@ export const esDictionary: Dictionary = {
       "Registro cronológico de evoluciones clínicas y pase de guardia del equipo.",
     handoverLedger: "Libro de pase de guardia",
     newNote: "Nueva nota clínica",
-    searchPlaceholder:
-      "Buscar en el libro de notas por paciente o contenido...",
+    searchPlaceholder: "Buscar por paciente o texto",
     filterAll: "Todas las notas",
     filterPatient: "Evoluciones de pacientes",
     filterShift: "Pase de guardia",
@@ -1077,9 +1009,9 @@ export const esDictionary: Dictionary = {
       title: "Nueva nota clínica",
       description:
         "Registra una evolución u observación relevante para la atención del paciente.",
-      patient: "Paciente asociado",
+      patient: "Paciente",
       selectPatient: "Seleccionar paciente...",
-      category: "Tipo de nota",
+      category: "Tratamiento",
       content: "Nota clínica",
       contentPlaceholder:
         "Describe la evolución clínica, indicaciones o acuerdos del pase de guardia...",
@@ -1107,10 +1039,8 @@ export const esDictionary: Dictionary = {
       eyebrow: "Editor de notas",
       editTitle: "Editar nota de paciente",
       required: "Obligatorio",
-      associationRequired: "Asociación requerida",
-      optionalContext: "Contexto opcional",
-      noTreatment: "Sin vinculación a tratamiento",
-      observationLabel: "Observación clínica",
+      optional: "Opcional",
+      noTreatment: "Sin tratamiento",
       close: "Cerrar",
       unsavedChanges: "Cambios sin guardar",
       discardTitle: "¿Descartar cambios?",
@@ -1124,18 +1054,12 @@ export const esDictionary: Dictionary = {
       patientFallback: "Paciente",
       noteSingular: "nota",
       notePlural: "notas",
-      patientSingular: "paciente",
-      patientPlural: "pacientes",
-      protocolSingular: "protocolo",
-      protocolPlural: "protocolos",
       searchLabel: "Buscar notas",
       clearSearchLabel: "Limpiar búsqueda de notas",
-      recordedBy: "Registrado por Dra. Jane Smith · Odontóloga Responsable",
-      verifiedRecord: "Registro verificado",
       edit: "Editar",
       emptyTitle: "Ninguna nota coincide con esta búsqueda.",
       emptyDesc:
-        "Prueba a buscar por otro paciente, protocolo o contenido de la nota.",
+        "Prueba a buscar por otro paciente, tratamiento o texto de la nota.",
       clearSearch: "Limpiar búsqueda",
       editNoteLabel: (patientName: string) => `Editar nota de ${patientName}`,
       viewRecordLabel: (patientName: string) => `Ver ficha de ${patientName}`,
@@ -1171,5 +1095,11 @@ export const esDictionary: Dictionary = {
     headerLabel: "Encabezado del espacio DMS",
     create: "Crear",
     preferences: "Preferencias",
+    error: {
+      title: "No se pudo cargar esta vista.",
+      description:
+        "Los datos de prueba no están disponibles en este momento. Inténtalo de nuevo.",
+      retry: "Reintentar",
+    },
   },
 };

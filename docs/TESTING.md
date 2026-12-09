@@ -20,7 +20,7 @@ DMS uses four complementary layers of automated verification:
 | E2E           | Public entry, demo access, workspace workflows, and recovery states.                                                       | Playwright (`tests/e2e/demo-workspace.spec.ts`)    |
 | Accessibility | WCAG 2.2 AA checks on every primary route in both schemes and languages, and on every dialog, menu, and drawer.            | AxeBuilder (`tests/e2e/accessibility.spec.ts`)     |
 | Keyboard      | Overlay focus trapping, Escape, and focus return; keyboard select, date, and time entry; focus on the first invalid field. | Playwright (`tests/e2e/keyboard.spec.ts`)          |
-| Responsive    | Layout stability across mobile (390px, 430px) and desktop (1280px, 1440px) widths.                                         | Playwright (`tests/e2e/responsive-matrix.spec.ts`) |
+| Responsive    | Layout stability across widths from 375px to 1920px.                                                                       | Playwright (`tests/e2e/responsive-matrix.spec.ts`) |
 | Localization  | Spanish default language persistence and dynamic English toggle.                                                           | Playwright (`tests/e2e/i18n-toggle.spec.ts`)       |
 
 ## Test data and dependencies

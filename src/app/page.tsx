@@ -8,7 +8,6 @@ import {
   ClipboardList,
   Clock3,
   Database,
-  KeyRound,
   LockKeyhole,
   NotebookPen,
   ShieldCheck,
@@ -67,7 +66,7 @@ export default async function Home() {
                 <span className="block text-sm font-semibold tracking-tight text-foreground leading-none">
                   DMS
                 </span>
-                <span className="mt-1 block text-xs font-medium uppercase tracking-wider text-muted-foreground leading-none">
+                <span className="mt-1 hidden whitespace-nowrap text-xs font-medium uppercase tracking-wider text-muted-foreground leading-none sm:block">
                   Atelier Dental
                 </span>
               </div>
@@ -100,16 +99,6 @@ export default async function Home() {
 
           <div className="flex items-center gap-2.5 sm:gap-3">
             <StudioControls />
-
-            <span className="hidden items-center gap-2 rounded-full border border-border/80 bg-surface px-3 py-1 font-mono text-xs text-muted-foreground shadow-2xs md:inline-flex">
-              <span className="font-semibold tracking-tight text-foreground">
-                {t.landing.header.spaceLabel}
-              </span>
-              <span aria-hidden className="text-border">
-                ·
-              </span>
-              <span>{t.landing.header.environmentLabel}</span>
-            </span>
             <Button asChild size="sm">
               <Link href="/demo/access">{landing.enterDemo}</Link>
             </Button>
@@ -120,16 +109,8 @@ export default async function Home() {
       {/* Hero Section */}
       <section
         aria-labelledby="hero-title"
-        className="relative mx-auto max-w-7xl px-4 pt-16 pb-24 sm:px-6 sm:pt-24 sm:pb-32 lg:px-8 lg:pt-28 lg:pb-36"
+        className="relative mx-auto max-w-7xl px-4 pt-16 pb-16 sm:px-6 sm:pt-24 sm:pb-24 lg:px-8 lg:pt-28 lg:pb-32"
       >
-        {/* Subtle Ambient Radial Glow */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 -z-10 flex justify-center overflow-hidden"
-        >
-          <div className="h-[32rem] w-[56rem] rounded-full bg-gradient-to-b from-primary/5 to-transparent blur-3xl" />
-        </div>
-
         {/* Hero Header Area: Centered, Prestigious, Airy */}
         <div className="mx-auto max-w-4xl text-center">
           <div className="inline-flex items-center gap-2 rounded-full border border-border/80 bg-surface/80 px-4 py-1.5 shadow-2xs backdrop-blur-xs ring-1 ring-foreground/5">
@@ -143,7 +124,7 @@ export default async function Home() {
             <span className="text-xs font-medium text-muted-foreground">
               {t.landing.hero.operatoryLabel}
             </span>
-            <span aria-hidden className="text-border">
+            <span aria-hidden className="hidden text-border sm:inline">
               ·
             </span>
             <span className="text-xs font-medium text-muted-foreground hidden sm:inline">
@@ -203,7 +184,7 @@ export default async function Home() {
                 </div>
               </div>
               <div className="flex items-center gap-3 text-xs text-muted-foreground">
-                <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-surface px-2.5 py-0.5 border border-border/70 text-xs font-medium">
+                <span className="hidden sm:inline-flex lg:hidden items-center gap-1.5 rounded-full bg-surface px-2.5 py-0.5 border border-border/70 text-xs font-medium">
                   <span className="size-1.5 rounded-full bg-accent" />
                   {t.landing.hero.scheduleMeta}
                 </span>
@@ -230,26 +211,21 @@ export default async function Home() {
                 />
                 <span>{t.landing.hero.screenshotCaption}</span>
               </div>
-              <div className="flex items-center gap-3">
-                <span className="text-xs text-muted-foreground">
-                  {t.landing.hero.workspaceLabel}
-                </span>
-                <span className="hidden md:inline-flex rounded-full border border-border/70 bg-secondary/50 px-2.5 py-0.5 text-xs font-medium text-foreground/80">
-                  {t.landing.hero.continuityLabel}
-                </span>
-              </div>
+              <span className="text-xs text-muted-foreground">
+                {t.landing.hero.workspaceLabel}
+              </span>
             </figcaption>
           </figure>
 
           {/* Floating Live Card: Up Next (Top Right) */}
-          <div className="pointer-events-none hidden md:flex absolute -top-5 -right-3 lg:-right-5 z-10 items-center gap-3 rounded-lg border border-border/80 bg-surface/95 p-3.5 shadow-raised backdrop-blur-md">
+          <div className="pointer-events-none hidden lg:flex absolute -top-5 -right-5 z-10 items-center gap-3 rounded-lg border border-border/80 bg-surface/95 p-3.5 shadow-raised backdrop-blur-md">
             <div className="flex size-9 shrink-0 items-center justify-center rounded-full border border-border bg-secondary text-xs font-semibold text-foreground/80">
-              <span>ER</span>
+              <span>CS</span>
             </div>
             <div>
               <div className="flex items-center gap-2">
                 <span className="text-xs font-semibold text-foreground">
-                  Elena Rostova
+                  Cameron Stone
                 </span>
                 <AppointmentStatusBadge status="CONFIRMED" />
               </div>
@@ -260,7 +236,7 @@ export default async function Home() {
           </div>
 
           {/* Floating Live Card: Shift Handover (Bottom Left) */}
-          <div className="pointer-events-none hidden md:flex absolute -bottom-5 -left-3 lg:-left-5 z-10 items-center gap-3 rounded-lg border border-border/80 bg-surface/95 p-3.5 shadow-raised backdrop-blur-md">
+          <div className="pointer-events-none hidden lg:flex absolute bottom-16 -left-5 z-10 items-center gap-3 rounded-lg border border-border/80 bg-surface/95 p-3.5 shadow-raised backdrop-blur-md">
             <div className="flex size-9 shrink-0 items-center justify-center rounded-full border border-border bg-secondary text-xs font-semibold text-foreground/80">
               <NotebookPen aria-hidden className="size-4" />
             </div>
@@ -280,50 +256,50 @@ export default async function Home() {
           </div>
         </div>
 
-        {/* Value Metrics Band Grounding Section 1 */}
-        <div className="mx-auto mt-16 grid max-w-5xl grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-6 border-t border-border/70 pt-10">
+        {/* Demo facts */}
+        <div className="mx-auto mt-16 grid max-w-5xl grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-6">
           <div className="rounded-md border border-border/60 bg-surface/60 p-4 text-center">
-            <p className="font-display text-2xl font-semibold text-foreground">
-              30m
+            <p className="font-display text-2xl font-semibold tabular-nums text-foreground">
+              5
             </p>
             <p className="mt-1 text-xs font-medium text-foreground">
-              {t.landing.metrics.blocksLabel}
+              {t.landing.metrics.daysLabel}
             </p>
             <p className="mt-0.5 text-xs text-muted-foreground">
-              {t.landing.metrics.blocksDesc}
+              {t.landing.metrics.daysDesc}
             </p>
           </div>
           <div className="rounded-md border border-border/60 bg-surface/60 p-4 text-center">
-            <p className="font-display text-2xl font-semibold text-foreground">
-              0
+            <p className="font-display text-2xl font-semibold tabular-nums text-foreground">
+              2
             </p>
             <p className="mt-1 text-xs font-medium text-foreground">
-              {t.landing.metrics.conflictsLabel}
+              {t.landing.metrics.operatoriesLabel}
             </p>
             <p className="mt-0.5 text-xs text-muted-foreground">
-              {t.landing.metrics.conflictsDesc}
+              {t.landing.metrics.operatoriesDesc}
             </p>
           </div>
           <div className="rounded-md border border-border/60 bg-surface/60 p-4 text-center">
-            <p className="font-display text-2xl font-semibold text-foreground">
-              100%
+            <p className="font-display text-2xl font-semibold tabular-nums text-foreground">
+              16
             </p>
             <p className="mt-1 text-xs font-medium text-foreground">
-              {t.landing.metrics.contextLabel}
+              {t.landing.metrics.patientsLabel}
             </p>
             <p className="mt-0.5 text-xs text-muted-foreground">
-              {t.landing.metrics.contextDesc}
+              {t.landing.metrics.patientsDesc}
             </p>
           </div>
           <div className="rounded-md border border-border/60 bg-surface/60 p-4 text-center">
-            <p className="font-display text-2xl font-semibold text-foreground">
-              {t.landing.metrics.rhythmValue}
+            <p className="font-display text-2xl font-semibold tabular-nums text-foreground">
+              8
             </p>
             <p className="mt-1 text-xs font-medium text-foreground">
-              {t.landing.metrics.rhythmLabel}
+              {t.landing.metrics.treatmentsLabel}
             </p>
             <p className="mt-0.5 text-xs text-muted-foreground">
-              {t.landing.metrics.rhythmDesc}
+              {t.landing.metrics.treatmentsDesc}
             </p>
           </div>
         </div>
@@ -332,14 +308,14 @@ export default async function Home() {
       {/* 1. The Clinical Day in Motion: 4-Pillar Bento Grid */}
       <section
         aria-labelledby="workflow-title"
-        className="mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32 lg:px-8 lg:py-36 border-t border-border"
+        className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8 lg:py-32 border-t border-border"
       >
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-xs font-semibold uppercase tracking-wider text-accent">
             {landing.previewBadge}
           </p>
           <h2
-            className="mt-3.5 text-3xl font-semibold tracking-title text-foreground sm:text-4xl lg:text-5xl"
+            className="mt-3.5 text-balance text-3xl font-semibold tracking-title text-foreground sm:text-4xl lg:text-5xl"
             id="workflow-title"
           >
             {landing.featuresHeading}
@@ -362,7 +338,7 @@ export default async function Home() {
                   01 · {t.landing.workflow.scheduleStep}
                 </span>
               </div>
-              <h3 className="mt-5 text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
+              <h3 className="mt-5 text-balance text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
                 {landing.features.scheduleTitle}
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground max-w-xl">
@@ -388,7 +364,7 @@ export default async function Home() {
                   <span className="text-xs font-semibold tabular-nums text-foreground">
                     09:30 – 10:15
                   </span>
-                  <AppointmentStatusBadge status="CONFIRMED" />
+                  <AppointmentStatusBadge status="SCHEDULED" />
                 </div>
                 <p className="mt-2 text-sm font-semibold text-foreground">
                   {t.landing.workflow.scheduleAppointment}
@@ -397,7 +373,7 @@ export default async function Home() {
                   {t.landing.workflow.scheduleDuration}
                 </p>
               </div>
-              <div className="mt-4 flex items-center justify-between border-t border-border/60 pt-3 text-xs text-muted-foreground">
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-border/60 pt-3 text-xs text-muted-foreground">
                 <span>{t.landing.workflow.scheduleCoordination}</span>
                 <span className="font-mono text-foreground font-medium">
                   {t.landing.workflow.scheduleResolution}
@@ -417,7 +393,7 @@ export default async function Home() {
                   02 · {t.landing.workflow.patientsStep}
                 </span>
               </div>
-              <h3 className="mt-5 text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
+              <h3 className="mt-5 text-balance text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
                 {landing.features.integrityTitle}
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -432,11 +408,11 @@ export default async function Home() {
                   aria-hidden
                   className="flex size-10 shrink-0 items-center justify-center rounded-full border border-border bg-secondary text-xs font-semibold text-foreground/80"
                 >
-                  SR
+                  JE
                 </div>
                 <div className="min-w-0">
                   <p className="text-sm font-semibold text-foreground">
-                    Sofia Rossi
+                    Jordan Ellis
                   </p>
                   <p className="font-mono text-xs text-muted-foreground">
                     {t.landing.workflow.patientsRecord}
@@ -455,7 +431,7 @@ export default async function Home() {
                   {t.landing.workflow.patientsPreference}
                 </Badge>
               </div>
-              <div className="mt-4 flex items-center justify-between border-t border-border/60 pt-3 text-xs text-muted-foreground">
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-border/60 pt-3 text-xs text-muted-foreground">
                 <span>{t.landing.workflow.patientsTimeline}</span>
                 <span className="text-foreground/80 font-medium">
                   {t.landing.workflow.patientsHistory}
@@ -475,11 +451,11 @@ export default async function Home() {
                   03 · {t.landing.workflow.protocolsStep}
                 </span>
               </div>
-              <h3 className="mt-5 text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
-                {landing.features.accessibleTitle}
+              <h3 className="mt-5 text-balance text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
+                {landing.features.catalogTitle}
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                {landing.features.accessibleDesc}
+                {landing.features.catalogDesc}
               </p>
             </div>
 
@@ -509,10 +485,10 @@ export default async function Home() {
                 <span>{t.landing.workflow.protocolsPreload}</span>
                 <ArrowRight aria-hidden className="size-3 text-foreground/60" />
               </div>
-              <div className="mt-3 flex items-center justify-between border-t border-border/60 pt-2 text-xs text-muted-foreground">
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-border/60 pt-2 text-xs text-muted-foreground">
                 <span>{t.landing.workflow.protocolsStandard}</span>
                 <span className="font-mono text-foreground font-medium">
-                  8 procedimientos catalogados
+                  {t.landing.workflow.protocolsCount}
                 </span>
               </div>
             </div>
@@ -529,11 +505,11 @@ export default async function Home() {
                   04 · {t.landing.workflow.handoverStep}
                 </span>
               </div>
-              <h3 className="mt-5 text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
-                {landing.features.protectedTitle}
+              <h3 className="mt-5 text-balance text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
+                {landing.features.notesTitle}
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground max-w-xl">
-                {landing.features.protectedDesc}
+                {landing.features.notesDesc}
               </p>
             </div>
 
@@ -550,7 +526,7 @@ export default async function Home() {
               <p className="mt-2.5 text-xs leading-relaxed text-muted-foreground">
                 {t.landing.workflow.handoverBody}
               </p>
-              <div className="mt-4 flex items-center justify-between border-t border-border/60 pt-3 text-xs text-muted-foreground">
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-border/60 pt-3 text-xs text-muted-foreground">
                 <span className="text-xs">
                   {t.landing.workflow.handoverAuthor}
                 </span>
@@ -576,55 +552,64 @@ export default async function Home() {
               </span>
             </div>
 
-            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              <div className="rounded-md border border-border/60 bg-surface/80 p-4">
-                <div className="flex items-center gap-2 text-xs font-semibold text-foreground">
-                  <span className="flex size-5 items-center justify-center rounded-full border border-border/70 bg-secondary/80 font-mono text-xs text-foreground/80">
+            <ol className="mt-6 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
+              <li>
+                <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
+                  <span
+                    aria-hidden
+                    className="flex size-6 shrink-0 items-center justify-center rounded-full border border-border bg-secondary font-mono text-xs text-foreground"
+                  >
                     1
                   </span>
                   <span>{t.landing.journey.receptionTitle}</span>
                 </div>
-                <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                   {t.landing.journey.receptionDesc}
                 </p>
-              </div>
-
-              <div className="rounded-md border border-border/60 bg-surface/80 p-4">
-                <div className="flex items-center gap-2 text-xs font-semibold text-foreground">
-                  <span className="flex size-5 items-center justify-center rounded-full border border-border/70 bg-secondary/80 font-mono text-xs text-foreground/80">
+              </li>
+              <li>
+                <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
+                  <span
+                    aria-hidden
+                    className="flex size-6 shrink-0 items-center justify-center rounded-full border border-border bg-secondary font-mono text-xs text-foreground"
+                  >
                     2
                   </span>
                   <span>{t.landing.journey.operatoryTitle}</span>
                 </div>
-                <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                   {t.landing.journey.operatoryDesc}
                 </p>
-              </div>
-
-              <div className="rounded-md border border-border/60 bg-surface/80 p-4">
-                <div className="flex items-center gap-2 text-xs font-semibold text-foreground">
-                  <span className="flex size-5 items-center justify-center rounded-full border border-border/70 bg-secondary/80 font-mono text-xs text-foreground/80">
+              </li>
+              <li>
+                <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
+                  <span
+                    aria-hidden
+                    className="flex size-6 shrink-0 items-center justify-center rounded-full border border-border bg-secondary font-mono text-xs text-foreground"
+                  >
                     3
                   </span>
                   <span>{t.landing.journey.protocolTitle}</span>
                 </div>
-                <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                   {t.landing.journey.protocolDesc}
                 </p>
-              </div>
-
-              <div className="rounded-md border border-border/60 bg-surface/80 p-4">
-                <div className="flex items-center gap-2 text-xs font-semibold text-foreground">
-                  <span className="flex size-5 items-center justify-center rounded-full border border-border/70 bg-secondary/80 font-mono text-xs text-foreground/80">
+              </li>
+              <li>
+                <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
+                  <span
+                    aria-hidden
+                    className="flex size-6 shrink-0 items-center justify-center rounded-full border border-border bg-secondary font-mono text-xs text-foreground"
+                  >
                     4
                   </span>
                   <span>{t.landing.journey.handoverTitle}</span>
                 </div>
-                <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                   {t.landing.journey.handoverDesc}
                 </p>
-              </div>
-            </div>
+              </li>
+            </ol>
           </div>
         </div>
       </section>
@@ -632,7 +617,7 @@ export default async function Home() {
       {/* 2. Engineering Signals: Enterprise Reliability */}
       <section
         aria-labelledby="engineering-signals-title"
-        className="mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32 lg:px-8 lg:py-36 border-t border-border"
+        className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8 lg:py-32 border-t border-border"
       >
         <div className="flex flex-col gap-2 border-b border-border pb-6 sm:flex-row sm:items-baseline sm:justify-between">
           <div>
@@ -653,7 +638,7 @@ export default async function Home() {
 
         <ul className="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {landing.engineeringSignals.map(
-            ({ badge, description, label, spec }, index) => {
+            ({ description, label, spec }, index) => {
               const Icon = engineeringSignalIcons[index];
 
               return (
@@ -662,19 +647,8 @@ export default async function Home() {
                   key={label}
                 >
                   <div>
-                    <div className="flex items-center justify-between">
-                      <div className="flex size-10 items-center justify-center rounded-sm border border-border bg-surface shadow-xs">
-                        <Icon
-                          aria-hidden
-                          className="size-5 text-foreground/80"
-                        />
-                      </div>
-                      <Badge
-                        className="border-border/80 bg-secondary/50 text-xs font-medium text-foreground/85"
-                        variant="outline"
-                      >
-                        {badge}
-                      </Badge>
+                    <div className="flex size-10 items-center justify-center rounded-sm border border-border bg-surface shadow-xs">
+                      <Icon aria-hidden className="size-5 text-foreground/80" />
                     </div>
                     <h3 className="mt-5 text-base font-semibold tracking-tight text-foreground">
                       {label}
@@ -734,82 +708,64 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* 3. Domain Integrity Manifesto */}
+      {/* 3. Practice principle */}
       <section
-        aria-label={`${landing.manifestoLabel} y ${landing.philosophyLabel}`}
-        className="mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32 lg:px-8 lg:py-36 border-t border-border"
+        aria-labelledby="manifesto-title"
+        className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8 lg:py-32 border-t border-border"
         id="manifesto"
       >
         <div className="mx-auto max-w-3xl text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-surface px-3.5 py-1 text-xs font-medium text-accent shadow-2xs">
-            <span className="font-semibold">{landing.manifestoLabel}</span>
-            <span aria-hidden className="text-border">
-              ·
-            </span>
-            <span className="text-muted-foreground">
-              {landing.philosophyLabel}
-            </span>
-          </div>
-          <h2 className="mt-4 text-3xl font-semibold tracking-title text-foreground sm:text-4xl">
+          <p className="text-xs font-semibold uppercase tracking-wider text-accent">
+            {landing.manifestoLabel}
+          </p>
+          <h2
+            className="mt-3.5 text-balance text-3xl font-semibold tracking-title text-foreground sm:text-4xl"
+            id="manifesto-title"
+          >
             {landing.manifestoTitle}
           </h2>
-          <p className="mt-3 text-base text-muted-foreground">
+          <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
             {landing.manifestoDescription}
           </p>
         </div>
 
-        {/* Centerpiece Quote Card */}
-        <div className="mx-auto mt-12 max-w-4xl rounded-xl border border-border/80 bg-surface/80 p-8 sm:p-14 shadow-xs">
-          <blockquote className="text-xl font-medium tracking-title text-foreground sm:text-2xl sm:leading-relaxed text-center">
-            {t.landing.manifesto.quote}
-          </blockquote>
-          <div className="mt-8 flex flex-col items-center justify-center border-t border-border/70 pt-6 text-center">
-            <p className="text-sm font-semibold text-foreground">
-              {t.landing.manifesto.authorName}
-            </p>
-            <p className="text-xs text-muted-foreground">
-              {t.landing.manifesto.authorRole}
-            </p>
-            <span className="mt-2 rounded-full bg-secondary/80 px-3 py-1 font-mono text-xs text-muted-foreground">
-              {t.landing.manifesto.standard}
-            </span>
-          </div>
-        </div>
+        <p className="mx-auto mt-12 max-w-3xl border-y border-border py-10 text-center font-display text-xl font-medium tracking-title text-foreground text-balance sm:text-2xl sm:leading-relaxed">
+          {t.landing.manifesto.statement}
+        </p>
 
-        {/* 3 Core Practice Tenets */}
-        <div className="mx-auto mt-10 grid max-w-5xl gap-6 sm:grid-cols-3">
-          <div className="rounded-lg border border-border/70 bg-surface/60 p-6 text-center sm:text-left">
+        <div className="mx-auto mt-12 grid max-w-5xl gap-8 sm:grid-cols-3">
+          <div className="border-t border-border pt-6">
             <p className="text-xs font-semibold uppercase tracking-wider text-accent">
               01 · {t.landing.manifesto.ergonomicsLabel}
             </p>
             <h3 className="mt-2 text-base font-semibold text-foreground">
               {t.landing.manifesto.ergonomicsTitle}
             </h3>
-            <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
               {t.landing.manifesto.ergonomicsDesc}
             </p>
           </div>
 
-          <div className="rounded-lg border border-border/70 bg-surface/60 p-6 text-center sm:text-left">
+          <div className="border-t border-border pt-6">
             <p className="text-xs font-semibold uppercase tracking-wider text-accent">
               02 · {t.landing.manifesto.rhythmLabel}
             </p>
             <h3 className="mt-2 text-base font-semibold text-foreground">
               {t.landing.manifesto.rhythmTitle}
             </h3>
-            <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
               {t.landing.manifesto.rhythmDesc}
             </p>
           </div>
 
-          <div className="rounded-lg border border-border/70 bg-surface/60 p-6 text-center sm:text-left">
+          <div className="border-t border-border pt-6">
             <p className="text-xs font-semibold uppercase tracking-wider text-accent">
               03 · {t.landing.manifesto.reliabilityLabel}
             </p>
             <h3 className="mt-2 text-base font-semibold text-foreground">
               {t.landing.manifesto.reliabilityTitle}
             </h3>
-            <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
               {t.landing.manifesto.reliabilityDesc}
             </p>
           </div>
@@ -819,7 +775,7 @@ export default async function Home() {
       {/* 4. Demo Invitation with Instant Session Pass */}
       <section
         aria-labelledby="demo-invitation-title"
-        className="mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32 lg:px-8 lg:py-36 border-t border-border"
+        className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8 lg:py-32 border-t border-border"
       >
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
           <div className="max-w-xl lg:col-span-6">
@@ -827,7 +783,7 @@ export default async function Home() {
               {landing.demoLabel}
             </p>
             <h2
-              className="mt-3.5 text-3xl font-semibold tracking-title sm:text-4xl"
+              className="mt-3.5 text-balance text-3xl font-semibold tracking-title sm:text-4xl"
               id="demo-invitation-title"
             >
               {landing.demoTitle}
@@ -947,14 +903,7 @@ export default async function Home() {
                 </div>
               </dl>
               <div className="mt-6 border-t border-dashed border-border/80 pt-5">
-                <Button asChild className="w-full shadow-2xs" variant="outline">
-                  <Link href="/demo/access">
-                    <KeyRound aria-hidden className="size-3.5" />
-                    {landing.openDemoCta}
-                    <ArrowRight aria-hidden className="size-3.5" />
-                  </Link>
-                </Button>
-                <p className="mt-2 text-center font-mono text-xs text-foreground-tertiary">
+                <p className="text-center font-mono text-xs text-foreground-tertiary">
                   {t.landing.demo.passFootnote}
                 </p>
               </div>
@@ -1078,7 +1027,7 @@ export default async function Home() {
           {/* Bottom copyright bar */}
           <div className="flex flex-col gap-4 border-t border-border pt-8 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
             <p>{t.landing.footer.copyright}</p>
-            <div className="flex items-center gap-4 text-xs font-mono sm:gap-6">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-mono sm:gap-x-6">
               <span>{t.landing.footer.engineeringLabel}</span>
               <span aria-hidden className="text-border">
                 ·

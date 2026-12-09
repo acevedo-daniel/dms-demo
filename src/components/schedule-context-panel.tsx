@@ -152,7 +152,7 @@ function ScheduleContextFrame({
       open={open}
     >
       <DialogContent
-        className="top-0 right-0 left-auto h-dvh w-full max-w-none translate-x-0 translate-y-0 rounded-none border-y-0 border-r-0 border-l border-border/80 bg-card/95 p-0 shadow-dialog backdrop-blur-md md:w-[32rem] md:max-w-none"
+        className="top-0 right-0 left-auto flex h-dvh w-full max-w-none translate-x-0 translate-y-0 flex-col gap-0 rounded-none border-y-0 border-r-0 border-l border-border/80 bg-card p-0 shadow-dialog md:w-[32rem] md:max-w-none"
         onEscapeKeyDown={(event) => {
           if (isDirty) {
             event.preventDefault();
@@ -478,13 +478,13 @@ export function ScheduleContextPanel({
               {t.schedule.form.continueEditing}
             </AlertDialogCancel>
             <AlertDialogAction
-              className="dms-pressable rounded-full border border-destructive/20 bg-destructive px-4 text-xs font-semibold text-destructive-foreground shadow-xs transition-all hover:bg-destructive/90 active:scale-[0.98]"
+              variant="destructive"
               onClick={() => {
                 setIsDiscardOpen(false);
                 onOpenChange(false);
               }}
             >
-              <AlertTriangle aria-hidden className="size-3.5" />
+              <AlertTriangle aria-hidden className="size-4" />
               {t.schedule.contextPanel.discardChanges}
             </AlertDialogAction>
           </AlertDialogFooter>

@@ -9,10 +9,11 @@ import {
 } from "@/components/patient-form-panel";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { formatDemoDate, formatDemoTime } from "@/lib/demo/format";
+import { formatDemoShortDate, formatDemoTime } from "@/lib/demo/format";
 import { useI18n } from "@/components/i18n-provider";
-import { getLocalizedTreatment, type Dictionary } from "@/lib/i18n";
+import { getLocalizedTreatment } from "@/lib/i18n";
 import type { PatientDirectoryItem } from "@/lib/patients";
+import { cn } from "@/lib/utils";
 
 type PatientDirectoryProps = {
   initialCreate?: boolean;
@@ -37,17 +38,16 @@ function toDirectoryItem(patient: EditablePatient): PatientDirectoryItem {
 }
 
 function appointmentSummary(
-  patient: PatientDirectoryItem,
+  nextAppointment: NonNullable<PatientDirectoryItem["nextAppointment"]>,
   locale: "es" | "en",
-  t: Dictionary,
 ) {
-  if (!patient.nextAppointment) {
-    return t.patients.directory.noUpcoming;
-  }
-
-  const startsAt = new Date(patient.nextAppointment.startsAt);
-  return `${formatDemoDate(startsAt, locale).replace(", 2026", "")} · ${formatDemoTime(startsAt, locale)}`;
+  const startsAt = new Date(nextAppointment.startsAt);
+  return `${formatDemoShortDate(startsAt, locale)} · ${formatDemoTime(startsAt, locale)}`;
 }
+
+/** Shared by the column header and the rows so that they align. */
+const directoryColumns =
+  "grid flex-1 gap-3 sm:grid-cols-[minmax(14rem,1.3fr)_minmax(9rem,0.9fr)_minmax(10rem,1fr)] sm:items-center sm:gap-6";
 
 export function PatientDirectory({
   initialCreate = false,
@@ -186,52 +186,6 @@ export function PatientDirectory({
         </div>
       </header>
 
-      {/* Artisanal Clinical Ledger Strip */}
-      <section
-        aria-label={t.patients.directory.summaryLabel}
-        className="mt-6 grid grid-cols-1 divide-y divide-border/60 rounded-lg border border-border/80 bg-card/40 shadow-xs sm:grid-cols-3 sm:divide-x sm:divide-y-0"
-      >
-        <div className="p-4 sm:p-5">
-          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-            {t.patients.directory.activeLabel}
-          </p>
-          <p className="mt-1 font-display text-xl font-semibold tracking-tight text-foreground">
-            {patients.length}{" "}
-            {t.patients.directory.registeredCount(patients.length)}
-          </p>
-          <p className="mt-0.5 text-xs text-muted-foreground">
-            {t.patients.directory.activeDesc}
-          </p>
-        </div>
-
-        <div className="p-4 sm:p-5">
-          <div className="flex items-center gap-1.5">
-            <span className="size-1.5 rounded-full bg-accent" />
-            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              {t.patients.directory.scheduledLabel}
-            </p>
-          </div>
-          <p className="mt-1 font-display text-xl font-semibold tracking-tight text-foreground">
-            {upcomingCount} {t.patients.directory.scheduledCount(upcomingCount)}
-          </p>
-          <p className="mt-0.5 text-xs text-muted-foreground">
-            {t.patients.directory.scheduledDesc}
-          </p>
-        </div>
-
-        <div className="p-4 sm:p-5">
-          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-            {t.patients.directory.continuityLabel}
-          </p>
-          <p className="mt-1 font-display text-xl font-semibold tracking-tight text-foreground">
-            {t.patients.directory.chartsLabel}
-          </p>
-          <p className="mt-0.5 text-xs text-muted-foreground">
-            {t.patients.directory.continuityDesc}
-          </p>
-        </div>
-      </section>
-
       {/* Search & Segmented Filtering Bar */}
       <div className="mt-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="max-w-xl flex-1">
@@ -252,11 +206,11 @@ export function PatientDirectory({
           <div className="relative mt-2">
             <Search
               aria-hidden
-              className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground"
+              className="pointer-events-none absolute top-1/2 left-3.5 z-10 size-4 -translate-y-1/2 text-muted-foreground"
             />
             <Input
               aria-describedby="patient-directory-result-count"
-              className="h-10 rounded-md border-border/80 bg-background/60 pl-10 pr-20 text-sm shadow-xs backdrop-blur-xs transition-all focus:border-foreground/30 focus:bg-background"
+              className="rounded-md pr-12 pl-10"
               id="patient-directory-search"
               onChange={(event) => setQuery(event.target.value)}
               placeholder={t.patients.searchPlaceholder}
@@ -275,7 +229,7 @@ export function PatientDirectory({
                   <X aria-hidden className="size-3.5" />
                 </Button>
               ) : (
-                <kbd className="hidden items-center gap-0.5 rounded border border-border/70 bg-secondary/80 px-1.5 py-0.5 font-mono text-xs font-semibold text-muted-foreground sm:inline-flex">
+                <kbd className="hidden items-center gap-0.5 rounded-sm border border-border/70 bg-secondary/80 px-1.5 py-0.5 font-mono text-xs font-semibold text-muted-foreground sm:inline-flex">
                   /
                 </kbd>
               )}
@@ -330,43 +284,57 @@ export function PatientDirectory({
 
       {/* Patient Directory List */}
       {filteredPatients.length ? (
-        <ol className="mt-8 space-y-2">
-          {filteredPatients.map((patient) => {
-            const localizedTreatment = patient.nextAppointment?.treatmentName
-              ? getLocalizedTreatment(
-                  {
-                    name: patient.nextAppointment.treatmentName,
-                  },
-                  locale,
-                )
-              : null;
+        <div className="mt-6 rounded-lg border border-border/80 bg-card/40 shadow-xs">
+          <div
+            aria-hidden
+            className="hidden items-center gap-4 rounded-t-lg border-b border-border/80 px-6 py-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground sm:flex"
+          >
+            <div className={directoryColumns}>
+              <span>{t.patients.directory.patientLabel}</span>
+              <span>{t.patients.directory.nextVisitLabel}</span>
+              <span>{t.patients.directory.treatmentLabel}</span>
+            </div>
+            <span className="size-4 shrink-0" />
+          </div>
+          <ol className="divide-y divide-border/70">
+            {filteredPatients.map((patient, index) => {
+              const { nextAppointment } = patient;
+              const localizedTreatment = nextAppointment?.treatmentName
+                ? getLocalizedTreatment(
+                    { name: nextAppointment.treatmentName },
+                    locale,
+                  )
+                : null;
 
-            return (
-              <li className="group" key={patient.id}>
-                <Link
-                  aria-label={t.patients.directory.viewRecordLabel(
-                    patientName(patient),
-                  )}
-                  className="dms-pressable block rounded-lg border border-border/70 bg-card/30 p-4 transition-all duration-150 hover:border-foreground/20 hover:bg-card hover:shadow-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:px-6 sm:py-4.5"
-                  href={`/demo/patients/${patient.id}`}
-                  id={`patient-${patient.id}`}
-                >
-                  <div className="flex items-center justify-between gap-4">
-                    <div className="grid flex-1 gap-4 sm:grid-cols-[minmax(14rem,1.3fr)_minmax(12rem,1.1fr)_minmax(10rem,1fr)] sm:items-center sm:gap-6">
+              return (
+                <li key={patient.id}>
+                  <Link
+                    aria-label={t.patients.directory.viewRecordLabel(
+                      patientName(patient),
+                    )}
+                    className={cn(
+                      "group flex items-center justify-between gap-4 px-4 py-4 transition-colors duration-[var(--motion-fast)] hover:bg-secondary sm:px-6",
+                      index === 0 && "rounded-t-lg sm:rounded-t-none",
+                      index === filteredPatients.length - 1 && "rounded-b-lg",
+                    )}
+                    href={`/demo/patients/${patient.id}`}
+                    id={`patient-${patient.id}`}
+                  >
+                    <div className={directoryColumns}>
                       {/* Patient identity */}
                       <div className="flex min-w-0 items-center gap-3.5">
                         <div
                           aria-hidden
-                          className="flex size-10 shrink-0 items-center justify-center rounded-full border border-border bg-secondary/60 text-xs font-semibold text-foreground/80"
+                          className="flex size-10 shrink-0 items-center justify-center rounded-full border border-border bg-secondary text-xs font-semibold text-foreground"
                         >
                           {patientInitials(patient)}
                         </div>
                         <div className="min-w-0">
                           <div className="flex items-center gap-2">
-                            <p className="truncate text-base font-semibold tracking-tight text-foreground transition-colors group-hover:text-primary">
+                            <p className="truncate text-base font-semibold text-foreground">
                               {patientName(patient)}
                             </p>
-                            <span className="shrink-0 rounded border border-border/70 bg-secondary/50 px-1.5 py-0.5 font-mono text-xs font-medium text-muted-foreground">
+                            <span className="shrink-0 rounded-sm border border-border bg-secondary px-1.5 py-0.5 font-mono text-xs font-medium text-muted-foreground">
                               {patient.identifier}
                             </span>
                           </div>
@@ -379,51 +347,57 @@ export function PatientDirectory({
                       </div>
 
                       {/* Next scheduled care */}
-                      <div className="text-sm">
-                        <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                      <div className="pl-13.5 sm:pl-0">
+                        <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground sm:sr-only">
                           {t.patients.directory.nextVisitLabel}
                         </p>
-                        {patient.nextAppointment ? (
-                          <div className="mt-0.5 flex items-center gap-1.5">
-                            <span className="size-1.5 shrink-0 rounded-full bg-accent" />
-                            <p className="truncate text-xs font-medium text-foreground sm:text-sm">
-                              {appointmentSummary(patient, locale, t)}
-                            </p>
-                          </div>
+                        {nextAppointment ? (
+                          <p className="mt-0.5 flex items-center gap-1.5 text-sm font-medium tabular-nums text-foreground sm:mt-0">
+                            <span
+                              aria-hidden
+                              className="size-1.5 shrink-0 rounded-full bg-accent"
+                            />
+                            <span className="truncate">
+                              {appointmentSummary(nextAppointment, locale)}
+                            </span>
+                          </p>
                         ) : (
-                          <p className="mt-0.5 truncate text-xs text-foreground-tertiary sm:text-sm">
+                          <p className="mt-0.5 truncate text-sm text-foreground-tertiary sm:mt-0">
                             {t.patients.directory.noUpcoming}
                           </p>
                         )}
                       </div>
 
                       {/* Associated treatment */}
-                      <div className="text-sm">
-                        <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                          {t.patients.directory.treatmentLabel}
-                        </p>
-                        <p className="mt-0.5 truncate text-xs text-muted-foreground sm:text-sm">
-                          {localizedTreatment?.name ??
-                            patient.nextAppointment?.treatmentName ??
-                            "-"}
-                        </p>
-                      </div>
+                      {nextAppointment ? (
+                        <div className="pl-13.5 sm:pl-0">
+                          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground sm:sr-only">
+                            {t.patients.directory.treatmentLabel}
+                          </p>
+                          <p className="mt-0.5 truncate text-sm text-muted-foreground sm:mt-0">
+                            {localizedTreatment?.name ??
+                              nextAppointment.treatmentName}
+                          </p>
+                        </div>
+                      ) : (
+                        <span aria-hidden className="hidden sm:block" />
+                      )}
                     </div>
 
                     <ChevronRight
                       aria-hidden
-                      className="size-4 shrink-0 text-foreground-tertiary transition-all duration-[var(--motion-fast)] group-hover:translate-x-0.5 group-hover:text-foreground group-hover:opacity-100 motion-reduce:transition-none"
+                      className="size-4 shrink-0 text-foreground-tertiary transition-transform duration-[var(--motion-fast)] group-hover:translate-x-0.5 group-hover:text-foreground motion-reduce:transition-none"
                     />
-                  </div>
-                </Link>
-              </li>
-            );
-          })}
-        </ol>
+                  </Link>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
       ) : query ? (
         <section
           aria-labelledby="no-patient-results-title"
-          className="mt-8 rounded-lg border border-border/80 bg-card/40 py-12 text-center shadow-xs"
+          className="mt-6 rounded-lg border border-border/80 bg-card/40 py-12 text-center shadow-xs"
         >
           <h2
             className="text-base font-semibold text-foreground"
@@ -448,7 +422,7 @@ export function PatientDirectory({
       ) : (
         <section
           aria-labelledby="no-patients-title"
-          className="mt-8 rounded-lg border border-border/80 bg-card/40 py-12 text-center shadow-xs"
+          className="mt-6 rounded-lg border border-border/80 bg-card/40 py-12 text-center shadow-xs"
         >
           <h2
             className="text-base font-semibold text-foreground"

@@ -34,32 +34,28 @@ export default async function NotesPage({
   ]);
 
   if (!data) {
+    const copy = t.notes.loadError;
+
     return (
       <main className="mx-auto flex min-h-[calc(100vh-4rem)] w-full max-w-7xl items-center px-4 py-8 sm:px-6 lg:px-8">
         <section
           aria-labelledby="notes-error-title"
-          className="max-w-lg rounded-lg border border-border/80 bg-card/40 p-8 shadow-xs"
+          className="max-w-lg border-y border-border py-10"
         >
-          <div className="flex items-center gap-2 text-xs text-muted-foreground">
-            <span className="font-semibold uppercase tracking-wider text-accent">
-              {t.notes.loadError.eyebrow}
-            </span>
-            <span aria-hidden className="text-muted-foreground/40">
-              ·
-            </span>
-            <span>Atelier Dental</span>
-          </div>
+          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            {copy.eyebrow}
+          </p>
           <h1
-            className="mt-3 text-2xl font-semibold tracking-tight text-foreground"
+            className="mt-3 text-3xl font-semibold tracking-title"
             id="notes-error-title"
           >
-            {t.notes.loadError.title}
+            {copy.title}
           </h1>
-          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            {t.notes.loadError.description}
+          <p className="mt-3 leading-7 text-muted-foreground">
+            {copy.description}
           </p>
-          <Button asChild className="mt-6 font-semibold" variant="outline">
-            <Link href="/demo/notes">{t.notes.loadError.retry}</Link>
+          <Button asChild className="mt-6" variant="outline">
+            <Link href="/demo/notes">{copy.retry}</Link>
           </Button>
         </section>
       </main>

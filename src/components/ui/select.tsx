@@ -258,7 +258,7 @@ function StudioSelect({
           aria-labelledby={props["aria-labelledby"]}
           autoFocus={autoFocus}
           className={cn(
-            "h-11 rounded-md border-border/80 bg-background/60 px-3.5 text-sm shadow-xs backdrop-blur-xs transition-all hover:border-foreground/20 focus:border-foreground/30 focus:bg-background",
+            "border-input",
             props["aria-invalid"] &&
               "border-destructive/80 ring-2 ring-destructive/15 bg-destructive/5 hover:border-destructive",
             className,
@@ -266,7 +266,7 @@ function StudioSelect({
         >
           <SelectValue placeholder={placeholder} />
         </SelectTrigger>
-        <SelectContent className="max-h-72 rounded-lg border-border/80 bg-popover/95 shadow-raised backdrop-blur-md">
+        <SelectContent className="max-h-72">
           {options.map((option) => (
             <SelectItem
               className="py-2.5 text-sm font-medium"

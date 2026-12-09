@@ -15,6 +15,21 @@ export function formatDemoDate(date: Date, locale: Locale = "es") {
   return formatted.charAt(0).toUpperCase() + formatted.slice(1);
 }
 
+/** Weekday, day, and month without the year, e.g. "Mié 13 may" or "Wed 13 May". */
+export function formatDemoShortDate(date: Date, locale: Locale = "es") {
+  const formatted = new Intl.DateTimeFormat(getIntlLocale(locale), {
+    day: "numeric",
+    month: "short",
+    timeZone: practiceTimeZone,
+    weekday: "short",
+  })
+    .format(date)
+    .replace(/[,.]/g, "")
+    .replace(/\s+/g, " ");
+
+  return formatted.charAt(0).toUpperCase() + formatted.slice(1);
+}
+
 export function formatDemoTime(date: Date, locale: Locale = "es") {
   return new Intl.DateTimeFormat(getIntlLocale(locale), {
     hour: "2-digit",

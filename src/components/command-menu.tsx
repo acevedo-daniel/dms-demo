@@ -47,6 +47,7 @@ type NavigableItem = {
   id: string;
   label: string;
   meta?: string;
+  metaIsCode?: boolean;
 };
 
 const emptySubscribe = () => () => {};
@@ -134,42 +135,36 @@ export function CommandMenu({
           icon: <CalendarPlus aria-hidden className="size-4" />,
           id: "action-create-appointment",
           label: t.schedule.newAppointment,
-          meta: t.nav.schedule,
         },
         {
           href: "/demo/dashboard",
           icon: <CalendarDays aria-hidden className="size-4" />,
           id: "action-today",
           label: t.commandMenu.items.todayLabel,
-          meta: t.commandMenu.items.todayMeta,
         },
         {
           href: "/demo/schedule",
           icon: <CalendarDays aria-hidden className="size-4" />,
           id: "action-schedule",
           label: t.commandMenu.items.scheduleLabel,
-          meta: t.commandMenu.items.scheduleMeta,
         },
         {
           href: "/demo/patients",
           icon: <UsersRound aria-hidden className="size-4" />,
           id: "action-patients",
           label: t.commandMenu.items.patientsLabel,
-          meta: t.commandMenu.items.patientsMeta,
         },
         {
           href: "/demo/patients?create=1",
           icon: <FilePlus2 aria-hidden className="size-4" />,
           id: "action-add-patient",
           label: t.patients.addPatient,
-          meta: t.commandMenu.items.registrationMeta,
         },
         {
           href: "/demo/notes?create=1",
           icon: <NotebookPen aria-hidden className="size-4" />,
           id: "action-log-note",
           label: t.notes.newNote,
-          meta: t.commandMenu.items.evolutionMeta,
         },
       ];
     }
@@ -180,6 +175,7 @@ export function CommandMenu({
       id: `patient-${item.id}`,
       label: `${item.firstName} ${item.lastName}`,
       meta: item.identifier,
+      metaIsCode: true,
     }));
 
     const treatmentEntries: NavigableItem[] = matchingTreatments.map(
@@ -246,7 +242,7 @@ export function CommandMenu({
             <Search aria-hidden className="size-3.5 text-muted-foreground" />
             <span>{t.commandMenu.dialog.searchLabel}</span>
           </span>
-          <kbd className="rounded border border-border/80 bg-secondary/80 px-1.5 py-0.5 font-mono text-xs font-medium text-foreground/80">
+          <kbd className="rounded-sm border border-border/80 bg-secondary/80 px-1.5 py-0.5 font-mono text-xs font-medium text-muted-foreground">
             {shortcutLabel}
           </kbd>
         </Button>
@@ -266,7 +262,7 @@ export function CommandMenu({
             }
           }}
         >
-          <DialogHeader className="border-b border-border/80 px-5 py-4">
+          <DialogHeader className="border-b border-border/80 px-5 py-4 pr-14 text-left">
             <DialogTitle>{t.commandMenu.dialog.searchLabel}</DialogTitle>
             <DialogDescription>
               {t.commandMenu.dialog.description}
@@ -313,6 +309,7 @@ export function CommandMenu({
                   key={entry.id}
                   label={entry.label}
                   meta={entry.meta}
+                  metaIsCode={entry.metaIsCode}
                   onMouseEnter={() => setActiveIndex(index)}
                   onSelect={() => setOpen(false)}
                 />
@@ -325,26 +322,26 @@ export function CommandMenu({
               ) : null}
             </div>
           </div>
-          <div className="flex items-center justify-between border-t border-border/80 bg-muted/20 px-4 py-2.5 text-xs text-muted-foreground">
+          <div className="hidden items-center justify-between border-t border-border px-4 py-2.5 text-xs text-muted-foreground sm:flex">
             <div className="flex items-center gap-3">
               <span className="inline-flex items-center gap-1">
-                <kbd className="rounded border border-border/80 bg-secondary/80 px-1 py-0.5 font-mono text-xs text-foreground/80">
+                <kbd className="rounded-sm border border-border/80 bg-secondary/80 px-1 py-0.5 font-mono text-xs text-muted-foreground">
                   ↑
                 </kbd>
-                <kbd className="rounded border border-border/80 bg-secondary/80 px-1 py-0.5 font-mono text-xs text-foreground/80">
+                <kbd className="rounded-sm border border-border/80 bg-secondary/80 px-1 py-0.5 font-mono text-xs text-muted-foreground">
                   ↓
                 </kbd>
                 <span>{t.commandMenu.dialog.navigateHint}</span>
               </span>
               <span className="inline-flex items-center gap-1">
-                <kbd className="rounded border border-border/80 bg-secondary/80 px-1.5 py-0.5 font-mono text-xs font-medium text-foreground/80">
+                <kbd className="rounded-sm border border-border/80 bg-secondary/80 px-1.5 py-0.5 font-mono text-xs font-medium text-muted-foreground">
                   ↵
                 </kbd>
                 <span>{t.commandMenu.dialog.selectHint}</span>
               </span>
             </div>
             <span className="inline-flex items-center gap-1">
-              <kbd className="rounded border border-border/80 bg-secondary/80 px-1.5 py-0.5 font-mono text-xs font-medium text-foreground/80">
+              <kbd className="rounded-sm border border-border/80 bg-secondary/80 px-1.5 py-0.5 font-mono text-xs font-medium text-muted-foreground">
                 esc
               </kbd>
               <span>{t.commandMenu.dialog.closeHint}</span>
@@ -363,6 +360,7 @@ function CommandLink({
   isActive,
   label,
   meta,
+  metaIsCode = false,
   onMouseEnter,
   onSelect,
 }: {
@@ -372,6 +370,7 @@ function CommandLink({
   isActive: boolean;
   label: string;
   meta?: string;
+  metaIsCode?: boolean;
   onMouseEnter: () => void;
   onSelect: () => void;
 }) {
@@ -390,7 +389,7 @@ function CommandLink({
         "group flex min-h-11 items-center gap-3 rounded-md px-3 py-2 text-sm transition-colors duration-100",
         isActive
           ? "bg-secondary font-medium text-foreground shadow-2xs"
-          : "text-muted-foreground hover:bg-secondary/60 hover:text-foreground",
+          : "text-muted-foreground hover:bg-secondary hover:text-foreground",
       )}
       href={href}
       id={id}
@@ -411,10 +410,11 @@ function CommandLink({
       {meta ? (
         <span
           className={cn(
-            "ml-auto shrink-0 rounded px-1.5 py-0.5 font-mono text-xs transition-colors",
+            "ml-auto shrink-0 rounded-sm px-1.5 py-0.5 text-xs transition-colors",
+            metaIsCode && "font-mono",
             isActive
-              ? "border border-border/80 bg-background/80 font-medium text-foreground"
-              : "bg-secondary/80 text-muted-foreground",
+              ? "border border-border bg-background font-medium text-foreground"
+              : "bg-secondary text-muted-foreground",
           )}
         >
           {meta}

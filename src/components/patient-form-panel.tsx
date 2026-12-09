@@ -246,7 +246,7 @@ export function PatientFormPanel({
       >
         <DialogTrigger asChild>{trigger}</DialogTrigger>
         <DialogContent
-          className="top-0 right-0 left-auto h-dvh w-full max-w-none translate-x-0 translate-y-0 rounded-none border-y-0 border-r-0 border-l border-border/80 bg-card/95 p-0 backdrop-blur-md shadow-dialog duration-[var(--motion-base)] sm:w-[32rem] sm:max-w-none"
+          className="top-0 right-0 left-auto flex h-dvh w-full max-w-none translate-x-0 translate-y-0 flex-col gap-0 rounded-none border-y-0 border-r-0 border-l border-border/80 bg-card p-0 shadow-dialog duration-[var(--motion-base)] sm:w-[32rem] sm:max-w-none"
           onEscapeKeyDown={(event) => {
             if (isDirty) {
               event.preventDefault();
@@ -260,20 +260,14 @@ export function PatientFormPanel({
             }
           }}
         >
-          <DialogHeader className="border-b border-border/80 bg-secondary/15 px-6 py-5 text-left">
-            <div className="flex items-center gap-2 text-xs text-muted-foreground">
-              <span className="font-medium text-foreground">
-                {t.patients.formPanel.eyebrow}
-              </span>
-              <span aria-hidden className="text-muted-foreground/40">
-                ·
-              </span>
-              <span>Atelier Dental</span>
-            </div>
-            <DialogTitle className="mt-1.5 text-xl font-semibold tracking-tight text-foreground">
+          <DialogHeader className="border-b border-border/80 px-6 py-6 text-left">
+            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              {t.patients.formPanel.eyebrow}
+            </p>
+            <DialogTitle className="mt-1 text-xl font-semibold tracking-tight text-foreground">
               {isEditing ? t.patients.form.titleEdit : t.patients.form.titleNew}
             </DialogTitle>
-            <DialogDescription className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
+            <DialogDescription className="mt-1 text-sm text-muted-foreground">
               {isEditing ? t.patients.form.descEdit : t.patients.form.descNew}
             </DialogDescription>
           </DialogHeader>
@@ -482,12 +476,17 @@ export function PatientFormPanel({
                   ) : null}
                 </div>
                 <div className="space-y-2">
-                  <Label
-                    className="text-xs font-semibold text-foreground"
-                    htmlFor={`${formId}-phone`}
-                  >
-                    {t.patients.form.phone}
-                  </Label>
+                  <div className="flex items-center justify-between">
+                    <Label
+                      className="text-xs font-semibold text-foreground"
+                      htmlFor={`${formId}-phone`}
+                    >
+                      {t.patients.form.phone}
+                    </Label>
+                    <span className="text-xs text-muted-foreground">
+                      {t.patients.formPanel.optional}
+                    </span>
+                  </div>
                   <Input
                     id={`${formId}-phone`}
                     onChange={(event) =>
@@ -515,7 +514,7 @@ export function PatientFormPanel({
               ) : null}
             </div>
 
-            <DialogFooter className="mt-auto border-t border-border/80 bg-secondary/15 px-6 py-4 sm:justify-between">
+            <DialogFooter className="mt-auto border-t border-border px-6 py-4 sm:justify-between">
               <Button onClick={requestClose} type="button" variant="ghost">
                 {t.patients.formPanel.close}
               </Button>
@@ -564,13 +563,13 @@ export function PatientFormPanel({
               {t.patients.formPanel.continueEditing}
             </AlertDialogCancel>
             <AlertDialogAction
-              className="dms-pressable rounded-full border border-destructive/20 bg-destructive px-4 text-xs font-semibold text-destructive-foreground shadow-xs transition-all hover:bg-destructive/90 active:scale-[0.98]"
+              variant="destructive"
               onClick={() => {
                 setIsDiscardOpen(false);
                 setIsOpen(false);
               }}
             >
-              <AlertTriangle aria-hidden className="size-3.5" />
+              <AlertTriangle aria-hidden className="size-4" />
               {t.patients.formPanel.discardChanges}
             </AlertDialogAction>
           </AlertDialogFooter>

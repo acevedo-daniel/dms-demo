@@ -70,7 +70,7 @@ test("defaults to Spanish on initial visit and allows switching to English and b
   await expect(
     page.getByRole("heading", {
       level: 1,
-      name: "Open DMS Demo Workspace",
+      name: "Open the DMS demo workspace",
     }),
   ).toBeVisible();
 
@@ -80,7 +80,7 @@ test("defaults to Spanish on initial visit and allows switching to English and b
   await expect(
     page.getByRole("heading", {
       level: 1,
-      name: "Open DMS Demo Workspace",
+      name: "Open the DMS demo workspace",
     }),
   ).toBeVisible();
 

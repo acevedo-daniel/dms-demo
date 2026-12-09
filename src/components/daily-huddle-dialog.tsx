@@ -74,9 +74,9 @@ export function DailyHuddleDialog({
             {t.dashboard.huddleDialog.trigger}
           </Button>
         </DialogTrigger>
-        <DialogContent className="max-h-[min(90vh,48rem)] max-w-3xl overflow-y-auto p-0">
+        <DialogContent className="max-h-[min(90vh,48rem)] overflow-y-auto p-0 sm:max-w-3xl">
           <div className="space-y-6 p-6 sm:p-8">
-            <DialogHeader>
+            <DialogHeader className="pr-10 text-left">
               <DialogTitle className="text-2xl">
                 {t.dashboard.huddleDialog.title}
               </DialogTitle>
@@ -316,28 +316,75 @@ function HuddleTable({
         {label}
       </h3>
       <div className="overflow-hidden rounded-sm border">
-        <table className="w-full text-left text-sm">
+        <ul className="divide-y sm:hidden">
+          {items.length ? (
+            items.map((item) => (
+              <li
+                className="flex items-start justify-between gap-3 px-3 py-2.5"
+                key={item.id}
+              >
+                <div className="min-w-0">
+                  <p className="text-sm font-medium">
+                    <span className="font-mono">
+                      {formatDemoTime(new Date(item.startsAt), locale)}
+                    </span>{" "}
+                    · {item.patientName}
+                  </p>
+                  <p className="mt-0.5 text-xs text-muted-foreground">
+                    {
+                      getLocalizedTreatment(
+                        { name: item.treatmentName },
+                        locale,
+                      ).name
+                    }{" "}
+                    <span className="whitespace-nowrap">
+                      ·{" "}
+                      {t.dashboard.huddleDialog.operatoryLabel(item.operatory)}
+                    </span>
+                  </p>
+                </div>
+                <AppointmentStatusBadge
+                  className="shrink-0"
+                  status={item.status}
+                />
+              </li>
+            ))
+          ) : (
+            <li className="px-3 py-4 text-sm text-muted-foreground">
+              {t.dashboard.huddleDialog.noAppointments}
+            </li>
+          )}
+        </ul>
+        <table className="hidden w-full table-fixed text-left text-sm sm:table">
           <thead className="bg-muted/50 text-xs text-muted-foreground">
             <tr>
-              <th className="px-3 py-2">{t.dashboard.huddleDialog.time}</th>
-              <th className="px-3 py-2">{t.dashboard.huddleDialog.patient}</th>
+              <th className="w-20 px-3 py-2">
+                {t.dashboard.huddleDialog.time}
+              </th>
+              <th className="w-1/5 px-3 py-2">
+                {t.dashboard.huddleDialog.patient}
+              </th>
               <th className="px-3 py-2">
                 {t.dashboard.huddleDialog.treatment}
               </th>
-              <th className="px-3 py-2">
+              <th className="w-28 px-3 py-2">
                 {t.dashboard.huddleDialog.operatory}
               </th>
-              <th className="px-3 py-2">{t.dashboard.huddleDialog.status}</th>
+              <th className="w-32 px-3 py-2">
+                {t.dashboard.huddleDialog.status}
+              </th>
             </tr>
           </thead>
           <tbody className="divide-y">
             {items.length ? (
               items.map((item) => (
                 <tr key={item.id}>
-                  <td className="px-3 py-2 font-mono">
+                  <td className="whitespace-nowrap px-3 py-2 font-mono">
                     {formatDemoTime(new Date(item.startsAt), locale)}
                   </td>
-                  <td className="px-3 py-2 font-medium">{item.patientName}</td>
+                  <td className="whitespace-nowrap px-3 py-2 font-medium">
+                    {item.patientName}
+                  </td>
                   <td className="px-3 py-2">
                     {
                       getLocalizedTreatment(
@@ -346,7 +393,7 @@ function HuddleTable({
                       ).name
                     }
                   </td>
-                  <td className="px-3 py-2">
+                  <td className="whitespace-nowrap px-3 py-2">
                     {t.dashboard.huddleDialog.operatoryLabel(item.operatory)}
                   </td>
                   <td className="px-3 py-2">

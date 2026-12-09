@@ -5,6 +5,7 @@ import { Globe, Moon, Sun } from "lucide-react";
 import { useI18n } from "@/components/i18n-provider";
 import { getDictionary } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 interface StudioControlsProps {
   className?: string;
@@ -27,7 +28,7 @@ function getServerThemeSnapshot(): "light" | "dark" {
   return "light";
 }
 
-export function StudioControls({ className = "" }: StudioControlsProps) {
+export function StudioControls({ className }: StudioControlsProps) {
   const theme = useSyncExternalStore(
     subscribeTheme,
     getThemeSnapshot,
@@ -61,7 +62,7 @@ export function StudioControls({ className = "" }: StudioControlsProps) {
   };
 
   return (
-    <div className={`relative inline-flex items-center ${className}`}>
+    <div className={cn("relative inline-flex items-center", className)}>
       {/* Studio Capsule */}
       <div className="flex h-8 items-center gap-1 rounded-full border border-border/80 bg-surface/90 p-0.5 shadow-2xs backdrop-blur-xs transition-colors">
         {/* Language Segmented Switch */}
@@ -106,10 +107,10 @@ export function StudioControls({ className = "" }: StudioControlsProps) {
               ? t.controls.studio.switchToDark
               : t.controls.studio.switchToLight
           }
-          className="size-7"
+          className="size-7 rounded-full text-muted-foreground hover:text-foreground"
           onClick={toggleTheme}
           size="auto"
-          variant="segment"
+          variant="ghost"
           title={
             theme === "light"
               ? t.controls.studio.activateDark
@@ -120,7 +121,7 @@ export function StudioControls({ className = "" }: StudioControlsProps) {
           {theme === "light" ? (
             <Moon aria-hidden="true" className="size-3.5" />
           ) : (
-            <Sun aria-hidden="true" className="size-3.5 text-foreground/80" />
+            <Sun aria-hidden="true" className="size-3.5" />
           )}
         </Button>
       </div>
