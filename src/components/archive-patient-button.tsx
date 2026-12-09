@@ -98,7 +98,7 @@ export function ArchivePatientButton({
             {t.patients.archive.keepActive}
           </AlertDialogCancel>
           <Button
-            className="dms-pressable rounded-full border border-destructive/20 bg-destructive px-4 text-xs font-semibold text-destructive-foreground shadow-xs transition-all hover:bg-destructive/90 active:scale-[0.98]"
+            variant="destructive"
             disabled={isPending}
             onClick={archivePatient}
             type="button"

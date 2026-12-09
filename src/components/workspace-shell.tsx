@@ -68,7 +68,7 @@ function WorkspaceNavigation({
       className={cn(
         variant === "desktop"
           ? "flex h-full items-stretch gap-1"
-          : "space-y-1 p-3",
+          : "space-y-1 p-2",
       )}
     >
       {items.map((item) => {
@@ -214,7 +214,7 @@ export function WorkspaceShell({
             variant="sheet"
           />
           <div className="mt-auto space-y-3 border-t border-border pt-4">
-            <div className="flex items-center justify-between px-1">
+            <div className="flex items-center justify-between gap-3 px-5">
               <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                 {t.workspaceShell.preferences}
               </span>

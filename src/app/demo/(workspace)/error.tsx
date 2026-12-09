@@ -1,6 +1,7 @@
 "use client";
 
-import { AlertCircle, RefreshCw } from "lucide-react";
+import { RefreshCw } from "lucide-react";
+import { useI18n } from "@/components/i18n-provider";
 import { Button } from "@/components/ui/button";
 
 type WorkspaceErrorProps = {
@@ -9,35 +10,30 @@ type WorkspaceErrorProps = {
 };
 
 export default function WorkspaceError({ retry }: WorkspaceErrorProps) {
+  const { t } = useI18n();
+  const copy = t.workspaceShell.error;
+
   return (
     <main className="mx-auto flex min-h-[calc(100vh-4rem)] w-full max-w-7xl items-center px-4 py-8 sm:px-6 lg:px-8">
       <section
         aria-labelledby="workspace-error-title"
-        className="max-w-lg rounded-xl border border-border/80 bg-surface/80 p-8 sm:p-10 shadow-xs backdrop-blur-xs ring-1 ring-foreground/5"
+        className="max-w-lg border-y border-border py-10"
       >
-        <div className="flex size-11 items-center justify-center rounded-full bg-destructive/10 text-destructive">
-          <AlertCircle aria-hidden className="size-5" />
-        </div>
-        <p className="mt-6 text-xs font-semibold uppercase tracking-wider text-accent">
+        <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
           Atelier Dental
         </p>
         <h1
-          className="mt-2 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl"
+          className="mt-3 text-3xl font-semibold tracking-title"
           id="workspace-error-title"
         >
-          This workspace view could not be loaded.
+          {copy.title}
         </h1>
-        <p className="mt-3 leading-relaxed text-sm text-muted-foreground">
-          The sample data is temporarily unavailable. Try again to reload this
-          workspace view.
+        <p className="mt-3 leading-7 text-muted-foreground">
+          {copy.description}
         </p>
-        <Button
-          className="mt-6 font-semibold shadow-xs"
-          onClick={retry}
-          variant="outline"
-        >
+        <Button className="mt-6" onClick={retry} variant="outline">
           <RefreshCw aria-hidden className="size-4" />
-          Try again
+          {copy.retry}
         </Button>
       </section>
     </main>

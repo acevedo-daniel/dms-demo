@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Clock, FilePenLine, Pencil, Search, X } from "lucide-react";
+import { FilePenLine, Pencil, Search, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   NoteComposerPanel,
@@ -90,14 +90,6 @@ export function NotesIndex({
       return groups;
     }, []);
   }, [filteredNotes, locale]);
-
-  const uniquePatientsCount = useMemo(() => {
-    return new Set(displayNotes.map((n) => n.patientId)).size;
-  }, [displayNotes]);
-
-  const uniqueTreatmentsCount = useMemo(() => {
-    return new Set(displayNotes.map((n) => n.treatmentId).filter(Boolean)).size;
-  }, [displayNotes]);
 
   useEffect(() => {
     if (pendingFocusNoteId.current) {
@@ -188,68 +180,39 @@ export function NotesIndex({
             <span aria-hidden className="text-muted-foreground/40">
               ·
             </span>
-            <span className="font-medium text-foreground">Atelier Dental</span>
+            <span>Atelier Dental</span>
           </div>
-          <h1 className="mt-3 text-3xl font-semibold tracking-title sm:text-4xl text-foreground">
+          <h1 className="mt-3 text-3xl font-semibold tracking-title text-foreground sm:text-4xl">
             {t.notes.heading}
           </h1>
-          <p className="mt-2 max-w-xl text-sm leading-6 text-muted-foreground">
+          <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">
             {t.notes.subheading}
           </p>
         </div>
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="rounded-full border border-border/70 bg-surface/80 px-3 py-1 text-xs font-medium text-muted-foreground shadow-2xs">
-              <span className="font-semibold text-foreground">
-                {displayNotes.length}
-              </span>{" "}
-              {displayNotes.length === 1
-                ? t.notes.index.noteSingular
-                : t.notes.index.notePlural}
-            </div>
-            <div className="rounded-full border border-border/70 bg-surface/80 px-3 py-1 text-xs font-medium text-muted-foreground shadow-2xs">
-              <span className="font-semibold text-foreground">
-                {uniquePatientsCount}
-              </span>{" "}
-              {uniquePatientsCount === 1
-                ? t.notes.index.patientSingular
-                : t.notes.index.patientPlural}
-            </div>
-            <div className="hidden sm:block rounded-full border border-border/70 bg-surface/80 px-3 py-1 text-xs font-medium text-muted-foreground shadow-2xs">
-              <span className="font-semibold text-foreground">
-                {uniqueTreatmentsCount}
-              </span>{" "}
-              {uniqueTreatmentsCount === 1
-                ? t.notes.index.protocolSingular
-                : t.notes.index.protocolPlural}
-            </div>
-          </div>
-          <NoteComposerPanel
-            defaultOpen={initialCreate}
-            onSaved={handleSaved}
-            patients={patients}
-            treatments={localizedTreatments}
-            trigger={
-              <Button className="h-10 px-4 font-semibold shadow-xs">
-                <FilePenLine aria-hidden className="size-4" />
-                {t.notes.newNote}
-              </Button>
-            }
-          />
-        </div>
+        <NoteComposerPanel
+          defaultOpen={initialCreate}
+          onSaved={handleSaved}
+          patients={patients}
+          treatments={localizedTreatments}
+          trigger={
+            <Button className="h-10 px-4 font-semibold shadow-xs">
+              <FilePenLine aria-hidden className="size-4" />
+              {t.notes.newNote}
+            </Button>
+          }
+        />
       </header>
 
-      {/* Search Bar */}
-      <div className="mt-8 max-w-2xl">
+      <div className="mt-8 max-w-xl">
         <div className="flex items-center justify-between gap-2">
           <label
-            className="text-sm font-semibold text-foreground"
+            className="text-xs font-semibold uppercase tracking-wider text-muted-foreground"
             htmlFor="notes-search"
           >
             {t.notes.index.searchLabel}
           </label>
           <span
-            className="text-xs text-muted-foreground font-medium"
+            className="text-xs text-muted-foreground"
             id="notes-result-count"
           >
             {resultLabel(filteredNotes.length)}
@@ -258,17 +221,17 @@ export function NotesIndex({
         <div className="relative mt-2">
           <Search
             aria-hidden
-            className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground"
+            className="pointer-events-none absolute top-1/2 left-3.5 z-10 size-4 -translate-y-1/2 text-muted-foreground"
           />
           <Input
             aria-describedby="notes-result-count"
-            className="h-11 rounded-md border-border/80 bg-background/60 pl-10 pr-20 text-sm shadow-xs backdrop-blur-xs transition-all focus:border-foreground/30 focus:bg-background"
+            className="rounded-md pr-12 pl-10"
             id="notes-search"
             onChange={(event) => setQuery(event.target.value)}
             placeholder={t.notes.searchPlaceholder}
             value={query}
           />
-          <div className="absolute top-1/2 right-3 -translate-y-1/2 flex items-center gap-1.5">
+          <div className="absolute top-1/2 right-3 flex -translate-y-1/2 items-center gap-1.5">
             {query ? (
               <Button
                 aria-label={t.notes.index.clearSearchLabel}
@@ -281,7 +244,7 @@ export function NotesIndex({
                 <X aria-hidden className="size-3.5" />
               </Button>
             ) : (
-              <kbd className="hidden sm:inline-flex items-center gap-0.5 rounded border border-border/70 bg-secondary/80 px-1.5 py-0.5 font-mono text-xs font-semibold text-muted-foreground">
+              <kbd className="hidden items-center gap-0.5 rounded-sm border border-border/70 bg-secondary/80 px-1.5 py-0.5 font-mono text-xs font-semibold text-muted-foreground sm:inline-flex">
                 /
               </kbd>
             )}
@@ -293,21 +256,17 @@ export function NotesIndex({
       </div>
 
       {filteredNotes.length ? (
-        <div className="mt-8 space-y-10">
+        <div className="mt-8 space-y-8">
           {noteGroups.map((group) => (
             <section aria-labelledby={group.id} key={group.id}>
-              <div className="flex items-center gap-3">
-                <div className="h-px flex-1 bg-border/80" />
-                <h2
-                  className="text-xs font-semibold uppercase tracking-wider text-muted-foreground"
-                  id={group.id}
-                >
-                  {group.label}
-                </h2>
-                <div className="h-px flex-1 bg-border/80" />
-              </div>
+              <h2
+                className="text-base font-semibold tracking-tight text-foreground"
+                id={group.id}
+              >
+                {group.label}
+              </h2>
 
-              <ol className="mt-4 space-y-4">
+              <ol className="mt-3 divide-y divide-border/70 rounded-lg border border-border/80 bg-card/40 shadow-xs">
                 {group.notes.map((note) => {
                   const localizedTreatment = note.treatmentName
                     ? getLocalizedTreatment(
@@ -321,76 +280,57 @@ export function NotesIndex({
 
                   return (
                     <li
-                      className="group rounded-xl border border-border/80 bg-card/40 p-5 sm:p-6 transition-all duration-150 hover:border-foreground/20 hover:bg-card hover:shadow-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                      className="flex gap-3.5 px-4 py-4 first:rounded-t-lg last:rounded-b-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:px-6"
                       id={`note-${note.id}`}
                       key={note.id}
                       tabIndex={-1}
                     >
-                      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-                        <div className="flex min-w-0 flex-1 items-start gap-3.5">
-                          <div
-                            aria-hidden
-                            className="flex size-10 shrink-0 items-center justify-center rounded-full border border-border bg-secondary/60 text-xs font-semibold text-foreground/80"
-                          >
-                            {patientInitials(note.patientName)}
-                          </div>
-                          <div className="min-w-0 flex-1">
-                            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
-                              <Link
-                                aria-label={t.notes.index.viewRecordLabel(
-                                  note.patientName,
-                                )}
-                                className="text-base font-semibold tracking-tight text-foreground transition-colors group-hover:text-primary"
-                                href={`/demo/patients/${note.patientId}`}
-                              >
-                                {note.patientName}
-                              </Link>
-
-                              {localizedTreatment && note.treatmentId ? (
-                                <Link
-                                  className="inline-flex items-center rounded border border-border/70 bg-secondary/50 px-2 py-0.5 text-xs font-medium text-foreground/80 transition-colors hover:border-foreground/30 hover:text-foreground"
-                                  href={`/demo/treatments?treatment=${note.treatmentId}`}
-                                >
-                                  <span>{localizedTreatment.name}</span>
-                                </Link>
-                              ) : null}
-
+                      <div
+                        aria-hidden
+                        className="hidden size-10 shrink-0 items-center justify-center rounded-full border border-border bg-secondary text-xs font-semibold text-foreground sm:flex"
+                      >
+                        {patientInitials(note.patientName)}
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-start justify-between gap-3">
+                          <div className="min-w-0">
+                            <Link
+                              aria-label={t.notes.index.viewRecordLabel(
+                                note.patientName,
+                              )}
+                              className="text-base font-semibold text-foreground underline-offset-4 hover:underline"
+                              href={`/demo/patients/${note.patientId}`}
+                            >
+                              {note.patientName}
+                            </Link>
+                            <p className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-xs text-muted-foreground">
                               <time
-                                className="inline-flex items-center gap-1 text-xs text-muted-foreground"
+                                className="tabular-nums"
                                 dateTime={note.createdAt}
                               >
-                                <Clock
-                                  aria-hidden
-                                  className="size-3 text-foreground-tertiary"
-                                />
                                 {formatDemoTime(
                                   new Date(note.createdAt),
                                   locale,
                                 )}
                               </time>
-                            </div>
-
-                            <div className="mt-3 text-sm leading-relaxed text-foreground/90">
-                              <p className="whitespace-pre-wrap">
-                                {getLocalizedPatientNote(
-                                  note.id,
-                                  note.body,
-                                  locale,
-                                )}
-                              </p>
-                            </div>
-
-                            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-border/50 pt-3 text-xs text-muted-foreground">
-                              <span>{t.notes.index.recordedBy}</span>
-                              <span className="font-medium text-foreground/70 flex items-center gap-1.5">
-                                <span className="size-1 rounded-full bg-foreground/40" />
-                                {t.notes.index.verifiedRecord}
-                              </span>
-                            </div>
+                              {localizedTreatment && note.treatmentId ? (
+                                <>
+                                  <span
+                                    aria-hidden
+                                    className="text-muted-foreground/40"
+                                  >
+                                    ·
+                                  </span>
+                                  <Link
+                                    className="underline-offset-4 hover:text-foreground hover:underline"
+                                    href={`/demo/treatments?treatment=${note.treatmentId}`}
+                                  >
+                                    {localizedTreatment.name}
+                                  </Link>
+                                </>
+                              ) : null}
+                            </p>
                           </div>
-                        </div>
-
-                        <div className="shrink-0 self-end sm:self-start">
                           <NoteComposerPanel
                             note={note}
                             onSaved={handleSaved}
@@ -401,16 +341,19 @@ export function NotesIndex({
                                 aria-label={t.notes.index.editNoteLabel(
                                   note.patientName,
                                 )}
-                                className="h-8 px-2.5 text-xs font-medium text-muted-foreground hover:text-foreground"
+                                className="shrink-0 text-muted-foreground hover:text-foreground"
                                 size="sm"
                                 variant="ghost"
                               >
-                                <Pencil aria-hidden className="size-3.5" />
+                                <Pencil aria-hidden className="size-4" />
                                 {t.notes.index.edit}
                               </Button>
                             }
                           />
                         </div>
+                        <p className="mt-2 max-w-3xl text-sm leading-relaxed whitespace-pre-wrap text-foreground">
+                          {getLocalizedPatientNote(note.id, note.body, locale)}
+                        </p>
                       </div>
                     </li>
                   );

@@ -491,7 +491,7 @@ export function AppointmentForm({
                     {t.schedule.form.continueEditing}
                   </AlertDialogCancel>
                   <AlertDialogAction
-                    className="dms-pressable rounded-full border border-destructive/20 bg-destructive px-4 text-xs font-semibold text-destructive-foreground shadow-xs transition-all hover:bg-destructive/90 active:scale-[0.98]"
+                    variant="destructive"
                     disabled={isStatusPending}
                     onClick={() => onUpdateStatus("CANCELLED")}
                   >

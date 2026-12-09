@@ -228,7 +228,7 @@ export function NoteComposerPanel({
       >
         <DialogTrigger asChild>{trigger}</DialogTrigger>
         <DialogContent
-          className="top-0 right-0 left-auto h-dvh w-full max-w-none translate-x-0 translate-y-0 rounded-none border-y-0 border-r-0 border-l border-border/80 bg-card/95 p-0 backdrop-blur-md shadow-dialog duration-[var(--motion-base)] sm:w-[32rem] sm:max-w-none"
+          className="top-0 right-0 left-auto flex h-dvh w-full max-w-none translate-x-0 translate-y-0 flex-col gap-0 rounded-none border-y-0 border-r-0 border-l border-border/80 bg-card p-0 shadow-dialog duration-[var(--motion-base)] sm:w-[32rem] sm:max-w-none"
           onEscapeKeyDown={(event) => {
             if (isDirty) {
               event.preventDefault();
@@ -242,22 +242,16 @@ export function NoteComposerPanel({
             }
           }}
         >
-          <DialogHeader className="border-b border-border/80 bg-secondary/15 px-6 py-5 text-left">
-            <div className="flex items-center gap-2 text-xs text-muted-foreground">
-              <span className="font-medium text-foreground">
-                {t.notes.composerPanel.eyebrow}
-              </span>
-              <span aria-hidden className="text-muted-foreground/40">
-                ·
-              </span>
-              <span>Atelier Dental</span>
-            </div>
-            <DialogTitle className="mt-1.5 text-xl font-semibold tracking-tight text-foreground">
+          <DialogHeader className="border-b border-border/80 px-6 py-6 text-left">
+            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              {t.notes.composerPanel.eyebrow}
+            </p>
+            <DialogTitle className="mt-1 text-xl font-semibold tracking-tight text-foreground">
               {isEditing
                 ? t.notes.composerPanel.editTitle
                 : t.notes.composer.title}
             </DialogTitle>
-            <DialogDescription className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
+            <DialogDescription className="mt-1 text-sm text-muted-foreground">
               {t.notes.composer.description}
             </DialogDescription>
           </DialogHeader>
@@ -284,14 +278,10 @@ export function NoteComposerPanel({
                       <AlertCircle aria-hidden className="size-3 shrink-0" />
                       {t.notes.composerPanel.required}
                     </span>
-                  ) : (
-                    <span className="text-xs text-muted-foreground">
-                      {t.notes.composerPanel.associationRequired}
-                    </span>
-                  )}
+                  ) : null}
                 </div>
                 {fixedPatient ? (
-                  <div className="flex items-center justify-between rounded-md border border-border/70 bg-secondary/30 px-3.5 py-2.5">
+                  <div className="flex items-center justify-between rounded-sm border border-border bg-secondary px-3.5 py-2.5">
                     <span className="text-sm font-medium text-foreground">
                       {fixedPatient.name}
                     </span>
@@ -344,7 +334,7 @@ export function NoteComposerPanel({
                     {t.notes.composer.category}
                   </Label>
                   <span className="text-xs text-muted-foreground">
-                    {t.notes.composerPanel.optionalContext}
+                    {t.notes.composerPanel.optional}
                   </span>
                 </div>
                 <Select
@@ -378,11 +368,7 @@ export function NoteComposerPanel({
                       <AlertCircle aria-hidden className="size-3 shrink-0" />
                       {t.notes.composerPanel.required}
                     </span>
-                  ) : (
-                    <span className="text-xs text-muted-foreground">
-                      {t.notes.composerPanel.observationLabel}
-                    </span>
-                  )}
+                  ) : null}
                 </div>
                 <Textarea
                   aria-describedby={
@@ -420,7 +406,7 @@ export function NoteComposerPanel({
               ) : null}
             </div>
 
-            <DialogFooter className="mt-auto border-t border-border/80 bg-secondary/15 px-6 py-4 sm:justify-between">
+            <DialogFooter className="mt-auto border-t border-border px-6 py-4 sm:justify-between">
               <Button onClick={requestClose} type="button" variant="ghost">
                 {t.notes.composerPanel.close}
               </Button>
@@ -461,13 +447,13 @@ export function NoteComposerPanel({
               {t.notes.composerPanel.continueEditing}
             </AlertDialogCancel>
             <AlertDialogAction
-              className="dms-pressable rounded-full border border-destructive/20 bg-destructive px-4 text-xs font-semibold text-destructive-foreground shadow-xs transition-all hover:bg-destructive/90 active:scale-[0.98]"
+              variant="destructive"
               onClick={() => {
                 setIsDiscardOpen(false);
                 setIsOpen(false);
               }}
             >
-              <AlertTriangle aria-hidden className="size-3.5" />
+              <AlertTriangle aria-hidden className="size-4" />
               {t.notes.composerPanel.discardChanges}
             </AlertDialogAction>
           </AlertDialogFooter>

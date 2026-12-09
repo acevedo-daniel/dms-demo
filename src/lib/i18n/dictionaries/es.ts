@@ -97,13 +97,8 @@ export const esDictionary: Dictionary = {
     },
     items: {
       todayLabel: "Ir a Hoy",
-      todayMeta: "Resumen",
       scheduleLabel: "Abrir Agenda",
-      scheduleMeta: "Semanal",
       patientsLabel: "Abrir Pacientes",
-      patientsMeta: "Directorio",
-      registrationMeta: "Registro",
-      evolutionMeta: "Evolución",
     },
     dialog: {
       searchLabel: "Buscar en el espacio",
@@ -123,9 +118,7 @@ export const esDictionary: Dictionary = {
     userRole: "Odontólogo principal · Atelier Dental",
     resetTitle: "¿Restablecer datos de prueba?",
     resetDesc:
-      "Esto restaura el estado inicial curado de Atelier Dental y elimina los cambios realizados en esta sesión de demostración.",
-    resetNotice:
-      "Cualquier turno nuevo, paciente agregado o nota clínica creada durante esta sesión volverá a la base original de la clínica.",
+      "Atelier Dental vuelve a sus datos de prueba originales. Se perderán los turnos, pacientes y notas clínicas creados o modificados en esta sesión.",
     resetButton: "Restablecer datos de prueba",
     resetting: "Restableciendo...",
     keepData: "Conservar datos actuales",
@@ -143,7 +136,6 @@ export const esDictionary: Dictionary = {
     toggleLanguage: "Cambiar idioma (ES/EN)",
     demoMenu: {
       resetPractice: "Restablecer clínica",
-      sessionReset: "Reinicio de sesión:",
       label: "Controles de la demo",
       openLabel: "Abrir controles de la demo",
     },
@@ -969,14 +961,8 @@ export const esDictionary: Dictionary = {
     heading: "Tratamientos",
     subheading:
       "Protocolos y prácticas clínicas estandarizadas de Atelier Dental.",
-    standardsTitle: "Estándares clínicos de Atelier Dental",
-    standardsLedger: {
-      specialties: "Especialidades activas",
-      protocols: "Protocolos validados",
-      standardDuration: "Tiempos estimados por tratamiento",
-    },
     allCategories: "Todas las especialidades",
-    searchPlaceholder: "Buscar tratamiento o protocolo...",
+    searchPlaceholder: "Buscar por tratamiento o especialidad",
     scheduleAction: "Agendar",
     emptyTitle: "No se encontraron tratamientos.",
     emptyDesc:
@@ -992,34 +978,17 @@ export const esDictionary: Dictionary = {
     },
     header: {
       eyebrow: "Catálogo de tratamientos",
-      protocolsLabel: "protocolos",
-      specialtiesLabel: "especialidades",
-    },
-    summary: {
-      formularyLabel: "Vademécum clínico",
-      standardProtocols: "protocolos estándar",
-      chairTimeLabel: "Tiempos de sillón",
-      chairTimeDesc: "Duraciones de referencia para evitar superposiciones",
-      schedulingLabel: "Coordinación de turnos",
-      schedulingValue: "Agendamiento directo",
-      schedulingDesc: "Carga automática de duración en la agenda semanal",
-      specialtiesCount: (count: number) =>
-        `En ${count} especialidades odontológicas`,
     },
     catalog: {
       emptyReferences: "No hay referencias de tratamientos disponibles.",
       loadError: "No se pudieron cargar los datos del catálogo.",
-      filterLabel: "Filtrar catálogo",
+      searchLabel: "Buscar tratamientos",
+      specialtyLabel: "Especialidad",
       clearSearchLabel: "Limpiar búsqueda",
-      categoryFilterLabel: "Filtrar tratamientos por categoría",
       resetFilters: "Restablecer filtros",
-      selectedContext: "Contexto seleccionado",
-      slotLabel: "Asignación de referencia en consultorio: ",
-      minutes: "minutos",
-      slotOperatories: "en Sillón 1 o 2.",
-      openInSchedule: "Abrir en la agenda →",
-      protocolCount: (count: number) =>
-        count === 1 ? "protocolo" : "protocolos",
+      selected: "Seleccionado",
+      resultCount: (count: number) =>
+        count === 1 ? "1 tratamiento" : `${count} tratamientos`,
     },
   },
   notes: {
@@ -1031,8 +1000,7 @@ export const esDictionary: Dictionary = {
       "Registro cronológico de evoluciones clínicas y pase de guardia del equipo.",
     handoverLedger: "Libro de pase de guardia",
     newNote: "Nueva nota clínica",
-    searchPlaceholder:
-      "Buscar en el libro de notas por paciente o contenido...",
+    searchPlaceholder: "Buscar por paciente o texto",
     filterAll: "Todas las notas",
     filterPatient: "Evoluciones de pacientes",
     filterShift: "Pase de guardia",
@@ -1041,9 +1009,9 @@ export const esDictionary: Dictionary = {
       title: "Nueva nota clínica",
       description:
         "Registra una evolución u observación relevante para la atención del paciente.",
-      patient: "Paciente asociado",
+      patient: "Paciente",
       selectPatient: "Seleccionar paciente...",
-      category: "Tipo de nota",
+      category: "Tratamiento",
       content: "Nota clínica",
       contentPlaceholder:
         "Describe la evolución clínica, indicaciones o acuerdos del pase de guardia...",
@@ -1071,10 +1039,8 @@ export const esDictionary: Dictionary = {
       eyebrow: "Editor de notas",
       editTitle: "Editar nota de paciente",
       required: "Obligatorio",
-      associationRequired: "Asociación requerida",
-      optionalContext: "Contexto opcional",
-      noTreatment: "Sin vinculación a tratamiento",
-      observationLabel: "Observación clínica",
+      optional: "Opcional",
+      noTreatment: "Sin tratamiento",
       close: "Cerrar",
       unsavedChanges: "Cambios sin guardar",
       discardTitle: "¿Descartar cambios?",
@@ -1088,18 +1054,12 @@ export const esDictionary: Dictionary = {
       patientFallback: "Paciente",
       noteSingular: "nota",
       notePlural: "notas",
-      patientSingular: "paciente",
-      patientPlural: "pacientes",
-      protocolSingular: "protocolo",
-      protocolPlural: "protocolos",
       searchLabel: "Buscar notas",
       clearSearchLabel: "Limpiar búsqueda de notas",
-      recordedBy: "Registrado por Dra. Jane Smith · Odontóloga Responsable",
-      verifiedRecord: "Registro verificado",
       edit: "Editar",
       emptyTitle: "Ninguna nota coincide con esta búsqueda.",
       emptyDesc:
-        "Prueba a buscar por otro paciente, protocolo o contenido de la nota.",
+        "Prueba a buscar por otro paciente, tratamiento o texto de la nota.",
       clearSearch: "Limpiar búsqueda",
       editNoteLabel: (patientName: string) => `Editar nota de ${patientName}`,
       viewRecordLabel: (patientName: string) => `Ver ficha de ${patientName}`,
@@ -1135,5 +1095,11 @@ export const esDictionary: Dictionary = {
     headerLabel: "Encabezado del espacio DMS",
     create: "Crear",
     preferences: "Preferencias",
+    error: {
+      title: "No se pudo cargar esta vista.",
+      description:
+        "Los datos de prueba no están disponibles en este momento. Inténtalo de nuevo.",
+      retry: "Reintentar",
+    },
   },
 };

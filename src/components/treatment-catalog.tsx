@@ -1,11 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { CalendarPlus, ChevronDown, Clock3, Search, X } from "lucide-react";
+import { CalendarPlus, Clock3, Search, X } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { NativeSelect as Select } from "@/components/ui/select";
 import { useI18n } from "@/components/i18n-provider";
 import { getLocalizedTreatment } from "@/lib/i18n/treatment-labels";
 import type { TreatmentCatalogItem } from "@/lib/treatments";
@@ -39,10 +41,7 @@ export function TreatmentCatalog({
     ? initialTreatmentId
     : undefined;
 
-  const [expandedId, setExpandedId] = useState<string | null>(
-    selectedTreatmentId ?? null,
-  );
-  const [selectedCategory, setSelectedCategory] = useState<string>("all");
+  const [selectedCategory, setSelectedCategory] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
 
   const groups = useMemo(() => {
@@ -66,10 +65,9 @@ export function TreatmentCatalog({
   const normalizedSearch = searchQuery.trim().toLowerCase();
 
   const displayedGroups = useMemo(() => {
-    const baseGroups =
-      selectedCategory === "all"
-        ? groups
-        : groups.filter((group) => group.category === selectedCategory);
+    const baseGroups = selectedCategory
+      ? groups.filter((group) => group.category === selectedCategory)
+      : groups;
 
     if (!normalizedSearch) {
       return baseGroups;
@@ -128,31 +126,31 @@ export function TreatmentCatalog({
   }
 
   return (
-    <div className="mt-8 space-y-8">
-      {/* Search & Category Filter Navigation */}
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-        <div className="max-w-md flex-1">
+    <div className="mt-8">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:gap-6">
+        <div className="min-w-0 flex-1 sm:max-w-xl">
           <div className="flex items-center justify-between gap-2">
             <label
               className="text-xs font-semibold uppercase tracking-wider text-muted-foreground"
               htmlFor="treatment-catalog-search"
             >
-              {t.treatments.catalog.filterLabel}
+              {t.treatments.catalog.searchLabel}
             </label>
-            {searchQuery ? (
-              <span className="text-xs font-medium text-muted-foreground">
-                {totalFilteredTreatments}{" "}
-                {t.treatments.catalog.protocolCount(totalFilteredTreatments)}
-              </span>
-            ) : null}
+            <span
+              className="text-xs text-muted-foreground"
+              id="treatment-catalog-result-count"
+            >
+              {t.treatments.catalog.resultCount(totalFilteredTreatments)}
+            </span>
           </div>
-          <div className="relative mt-1.5">
+          <div className="relative mt-2">
             <Search
               aria-hidden
-              className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground"
+              className="pointer-events-none absolute top-1/2 left-3.5 z-10 size-4 -translate-y-1/2 text-muted-foreground"
             />
             <Input
-              className="h-10 rounded-md border-border/80 bg-background/60 pl-10 pr-10 text-sm shadow-xs backdrop-blur-xs transition-all focus:border-foreground/30 focus:bg-background"
+              aria-describedby="treatment-catalog-result-count"
+              className="rounded-md pr-12 pl-10"
               id="treatment-catalog-search"
               onChange={(event) => setSearchQuery(event.target.value)}
               placeholder={t.treatments.searchPlaceholder}
@@ -161,7 +159,7 @@ export function TreatmentCatalog({
             {searchQuery ? (
               <Button
                 aria-label={t.treatments.catalog.clearSearchLabel}
-                className="absolute top-1/2 right-2 size-7 -translate-y-1/2 rounded-full text-muted-foreground hover:text-foreground"
+                className="absolute top-1/2 right-3 size-7 -translate-y-1/2 rounded-full text-muted-foreground hover:text-foreground"
                 onClick={() => setSearchQuery("")}
                 size="icon"
                 type="button"
@@ -173,51 +171,40 @@ export function TreatmentCatalog({
           </div>
         </div>
 
-        {/* Category Pills */}
-        <nav
-          aria-label={t.treatments.catalog.categoryFilterLabel}
-          className="inline-flex min-w-0 max-w-full items-center self-start overflow-x-auto rounded-full border border-border/80 bg-surface/80 p-1 shadow-xs backdrop-blur-xs lg:self-end"
-        >
-          <Button
-            aria-pressed={selectedCategory === "all"}
-            className="shrink-0 px-3 py-1 whitespace-nowrap"
-            onClick={() => setSelectedCategory("all")}
-            size="auto"
-            type="button"
-            variant="segment"
+        <div className="sm:w-72">
+          <Label
+            className="text-xs font-semibold uppercase tracking-wider text-muted-foreground"
+            htmlFor="treatment-catalog-specialty"
+            id="treatment-catalog-specialty-label"
           >
-            <span>{t.treatments.allCategories}</span>
-            <span className="text-muted-foreground">
-              ({localizedTreatments.length})
-            </span>
-          </Button>
-          {groups.map((group) => (
-            <Button
-              aria-pressed={selectedCategory === group.category}
-              className="shrink-0 px-3 py-1 whitespace-nowrap"
-              key={group.category}
-              onClick={() => setSelectedCategory(group.category)}
-              size="auto"
-              type="button"
-              variant="segment"
+            {t.treatments.catalog.specialtyLabel}
+          </Label>
+          <div className="mt-2">
+            <Select
+              aria-labelledby="treatment-catalog-specialty-label"
+              id="treatment-catalog-specialty"
+              onChange={(event) => setSelectedCategory(event.target.value)}
+              value={selectedCategory}
             >
-              <span>{group.category}</span>
-              <span className="text-muted-foreground">
-                ({group.treatments.length})
-              </span>
-            </Button>
-          ))}
-        </nav>
+              <option value="">
+                {t.treatments.allCategories} ({localizedTreatments.length})
+              </option>
+              {groups.map((group) => (
+                <option key={group.category} value={group.category}>
+                  {group.category} ({group.treatments.length})
+                </option>
+              ))}
+            </Select>
+          </div>
+        </div>
       </div>
 
       {displayedGroups.length ? (
-        <div className="space-y-10">
+        <div className="mt-8 space-y-8">
           {displayedGroups.map((group) => (
             <TreatmentCatalogGroup
-              expandedId={expandedId}
               group={group}
               key={group.category}
-              onExpandedChange={setExpandedId}
               scheduleLabel={t.treatments.scheduleAction}
               selectedTreatmentId={selectedTreatmentId}
             />
@@ -238,10 +225,10 @@ export function TreatmentCatalog({
             {t.treatments.emptyDesc}
           </p>
           <Button
-            className="mt-4 font-semibold shadow-xs"
+            className="mt-4"
             onClick={() => {
               setSearchQuery("");
-              setSelectedCategory("all");
+              setSelectedCategory("");
             }}
             variant="outline"
           >
@@ -254,15 +241,11 @@ export function TreatmentCatalog({
 }
 
 function TreatmentCatalogGroup({
-  expandedId,
   group,
-  onExpandedChange,
   scheduleLabel,
   selectedTreatmentId,
 }: {
-  expandedId: string | null;
   group: TreatmentGroup;
-  onExpandedChange: (id: string | null) => void;
   scheduleLabel: string;
   selectedTreatmentId?: string;
 }) {
@@ -271,126 +254,58 @@ function TreatmentCatalogGroup({
 
   return (
     <section aria-labelledby={headingId}>
-      <div className="flex items-center gap-3">
-        <h2
-          className="text-base font-semibold tracking-tight text-foreground"
-          id={headingId}
-        >
-          {group.category}
-        </h2>
-        <Badge
-          className="border-border/70 bg-secondary/50 text-xs font-medium tabular-nums text-muted-foreground"
-          variant="outline"
-        >
-          {group.treatments.length}
-        </Badge>
-      </div>
+      <h2
+        className="text-base font-semibold tracking-tight text-foreground"
+        id={headingId}
+      >
+        {group.category}
+      </h2>
 
-      <ol className="mt-3.5 space-y-2.5">
+      <ol className="mt-3 divide-y divide-border/70 overflow-hidden rounded-lg border border-border/80 bg-card/40 shadow-xs">
         {group.treatments.map((treatment) => {
           const selected = selectedTreatmentId === treatment.id;
-          const expanded = selected || expandedId === treatment.id;
 
           return (
             <li
               className={cn(
-                "group relative rounded-lg border border-border/80 bg-card/30 p-4.5 shadow-xs transition-all duration-150 hover:border-foreground/20 hover:bg-card hover:shadow-xs",
-                selected &&
-                  "border-foreground/30 bg-secondary/30 ring-1 ring-foreground/20 shadow-xs",
+                "flex flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-6",
+                selected && "bg-secondary",
               )}
               id={`treatment-${treatment.id}`}
               key={treatment.id}
               tabIndex={selected ? -1 : undefined}
             >
-              <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded border border-border/70 bg-secondary/60 px-2 py-0.5 text-xs font-medium tracking-wider uppercase text-muted-foreground">
-                      {treatment.category}
-                    </span>
-                    {selected ? (
-                      <span className="rounded border border-border bg-foreground text-background px-2 py-0.5 text-xs font-medium">
-                        {t.treatments.catalog.selectedContext}
-                      </span>
-                    ) : null}
-                  </div>
-
-                  <div className="mt-1.5">
-                    <Button
-                      aria-controls={`treatment-details-${treatment.id}`}
-                      aria-expanded={expanded}
-                      className="-ml-1 min-h-8 justify-start px-1 text-left text-base tracking-tight whitespace-normal"
-                      onClick={() =>
-                        onExpandedChange(expanded ? null : treatment.id)
-                      }
-                      size="auto"
-                      type="button"
-                      variant="link"
-                    >
-                      <span>{treatment.name}</span>
-                      <ChevronDown
-                        aria-hidden
-                        className={cn(
-                          "size-3.5 text-foreground-tertiary transition-transform duration-[var(--motion-fast)] motion-reduce:transition-none",
-                          expanded && "rotate-180 text-foreground",
-                        )}
-                      />
-                    </Button>
-                    <p className="mt-0.5 max-w-3xl text-xs sm:text-sm leading-relaxed text-muted-foreground">
-                      {treatment.description}
-                    </p>
-                  </div>
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
+                  <h3 className="text-base font-semibold text-foreground">
+                    {treatment.name}
+                  </h3>
+                  {selected ? (
+                    <Badge variant="outline">
+                      {t.treatments.catalog.selected}
+                    </Badge>
+                  ) : null}
                 </div>
-
-                <div className="flex shrink-0 flex-wrap items-center gap-2.5 sm:justify-end">
-                  <div className="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-secondary/50 px-2.5 py-1 text-xs font-medium tabular-nums text-foreground/80">
-                    <Clock3
-                      aria-hidden
-                      className="size-3 text-muted-foreground"
-                    />
-                    <span className="font-mono text-xs">
-                      {treatment.defaultDurationMinutes} min
-                    </span>
-                  </div>
-                  <Button
-                    asChild
-                    className="h-8.5 px-3.5 font-semibold text-xs shadow-xs"
-                    size="sm"
-                  >
-                    <Link
-                      aria-label={`${scheduleLabel} ${treatment.name}`}
-                      href={`/demo/schedule?create=1&treatment=${treatment.id}`}
-                    >
-                      <CalendarPlus aria-hidden className="size-3.5" />
-                      {scheduleLabel}
-                    </Link>
-                  </Button>
-                </div>
+                <p className="mt-1 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+                  {treatment.description}
+                </p>
               </div>
 
-              {expanded ? (
-                <div
-                  className="mt-3.5 rounded-md border border-border/70 bg-secondary/20 p-3.5 text-xs leading-relaxed text-muted-foreground"
-                  id={`treatment-details-${treatment.id}`}
-                >
-                  <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                    <p className="text-muted-foreground">
-                      {t.treatments.catalog.slotLabel}
-                      <span className="font-mono font-medium text-foreground">
-                        {treatment.defaultDurationMinutes}{" "}
-                        {t.treatments.catalog.minutes}
-                      </span>{" "}
-                      {t.treatments.catalog.slotOperatories}
-                    </p>
-                    <Link
-                      className="inline-flex shrink-0 items-center font-medium text-foreground underline-offset-4 hover:underline"
-                      href={`/demo/schedule?create=1&treatment=${treatment.id}`}
-                    >
-                      {t.treatments.catalog.openInSchedule}
-                    </Link>
-                  </div>
-                </div>
-              ) : null}
+              <div className="flex shrink-0 items-center gap-4">
+                <p className="inline-flex items-center gap-1.5 text-sm tabular-nums text-muted-foreground">
+                  <Clock3 aria-hidden className="size-3.5" />
+                  {treatment.defaultDurationMinutes} {t.treatments.minutes}
+                </p>
+                <Button asChild size="sm" variant="outline">
+                  <Link
+                    aria-label={`${scheduleLabel} ${treatment.name}`}
+                    href={`/demo/schedule?create=1&treatment=${treatment.id}`}
+                  >
+                    <CalendarPlus aria-hidden className="size-4" />
+                    {scheduleLabel}
+                  </Link>
+                </Button>
+              </div>
             </li>
           );
         })}

@@ -478,13 +478,13 @@ export function ScheduleContextPanel({
               {t.schedule.form.continueEditing}
             </AlertDialogCancel>
             <AlertDialogAction
-              className="dms-pressable rounded-full border border-destructive/20 bg-destructive px-4 text-xs font-semibold text-destructive-foreground shadow-xs transition-all hover:bg-destructive/90 active:scale-[0.98]"
+              variant="destructive"
               onClick={() => {
                 setIsDiscardOpen(false);
                 onOpenChange(false);
               }}
             >
-              <AlertTriangle aria-hidden className="size-3.5" />
+              <AlertTriangle aria-hidden className="size-4" />
               {t.schedule.contextPanel.discardChanges}
             </AlertDialogAction>
           </AlertDialogFooter>

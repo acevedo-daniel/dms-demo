@@ -36,46 +36,38 @@ export default async function TreatmentsPage({
   ]);
 
   if (!treatments) {
+    const copy = t.treatments.loadError;
+
     return (
       <main className="mx-auto flex min-h-[calc(100vh-4rem)] w-full max-w-7xl items-center px-4 py-8 sm:px-6 lg:px-8">
         <section
           aria-labelledby="treatments-error-title"
-          className="max-w-lg rounded-lg border border-border/80 bg-card/40 p-8 shadow-xs"
+          className="max-w-lg border-y border-border py-10"
         >
-          <div className="flex items-center gap-2 text-xs text-muted-foreground">
-            <span className="font-semibold uppercase tracking-wider text-accent">
-              {t.treatments.loadError.eyebrow}
-            </span>
-            <span aria-hidden className="text-muted-foreground/40">
-              ·
-            </span>
-            <span>Atelier Dental</span>
-          </div>
+          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            {copy.eyebrow}
+          </p>
           <h1
-            className="mt-3 text-2xl font-semibold tracking-tight text-foreground"
+            className="mt-3 text-3xl font-semibold tracking-title"
             id="treatments-error-title"
           >
-            {t.treatments.loadError.title}
+            {copy.title}
           </h1>
-          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            {t.treatments.loadError.description}
+          <p className="mt-3 leading-7 text-muted-foreground">
+            {copy.description}
           </p>
-          <Button asChild className="mt-6 font-semibold" variant="outline">
-            <Link href="/demo/treatments">{t.treatments.loadError.retry}</Link>
+          <Button asChild className="mt-6" variant="outline">
+            <Link href="/demo/treatments">{copy.retry}</Link>
           </Button>
         </section>
       </main>
     );
   }
 
-  const uniqueCategories = [
-    ...new Set(treatments.map((treatment) => treatment.category)),
-  ];
-
   return (
     <main className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       {/* Editorial Header */}
-      <header className="flex flex-col gap-6 border-b border-border/70 pb-8 sm:flex-row sm:items-end sm:justify-between">
+      <header className="border-b border-border/70 pb-8">
         <div>
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
             <span className="font-semibold uppercase tracking-wider text-accent">
@@ -93,63 +85,7 @@ export default async function TreatmentsPage({
             {t.treatments.subheading}
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="rounded-full border border-border/70 bg-secondary/60 px-3 py-1 font-mono text-xs text-muted-foreground">
-            <span className="font-semibold text-foreground">
-              {treatments.length}
-            </span>{" "}
-            {t.treatments.header.protocolsLabel}
-          </div>
-          <div className="rounded-full border border-border/70 bg-secondary/60 px-3 py-1 font-mono text-xs text-muted-foreground">
-            <span className="font-semibold text-foreground">
-              {uniqueCategories.length}
-            </span>{" "}
-            {t.treatments.header.specialtiesLabel}
-          </div>
-        </div>
       </header>
-
-      {/* Clinical Standards Ledger */}
-      <section
-        aria-label={t.treatments.standardsTitle}
-        className="mt-6 grid grid-cols-1 divide-y divide-border/60 rounded-lg border border-border/80 bg-card/40 shadow-xs sm:grid-cols-3 sm:divide-x sm:divide-y-0"
-      >
-        <div className="p-4 sm:p-5">
-          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-            {t.treatments.summary.formularyLabel}
-          </p>
-          <p className="mt-1 font-display text-xl font-semibold tracking-tight text-foreground">
-            {treatments.length} {t.treatments.summary.standardProtocols}
-          </p>
-          <p className="mt-0.5 text-xs text-muted-foreground">
-            {t.treatments.summary.specialtiesCount(uniqueCategories.length)}
-          </p>
-        </div>
-
-        <div className="p-4 sm:p-5">
-          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-            {t.treatments.summary.chairTimeLabel}
-          </p>
-          <p className="mt-1 font-display text-xl font-semibold tracking-tight text-foreground">
-            {t.treatments.standardsLedger.standardDuration}
-          </p>
-          <p className="mt-0.5 text-xs text-muted-foreground">
-            {t.treatments.summary.chairTimeDesc}
-          </p>
-        </div>
-
-        <div className="p-4 sm:p-5">
-          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-            {t.treatments.summary.schedulingLabel}
-          </p>
-          <p className="mt-1 font-display text-xl font-semibold tracking-tight text-foreground">
-            {t.treatments.summary.schedulingValue}
-          </p>
-          <p className="mt-0.5 text-xs text-muted-foreground">
-            {t.treatments.summary.schedulingDesc}
-          </p>
-        </div>
-      </section>
 
       {/* Catalog & Filter View */}
       <TreatmentCatalog

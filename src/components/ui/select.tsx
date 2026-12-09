@@ -266,7 +266,7 @@ function StudioSelect({
         >
           <SelectValue placeholder={placeholder} />
         </SelectTrigger>
-        <SelectContent className="max-h-72 rounded-lg border-border/80 bg-popover/95 shadow-raised backdrop-blur-md">
+        <SelectContent className="max-h-72">
           {options.map((option) => (
             <SelectItem
               className="py-2.5 text-sm font-medium"
