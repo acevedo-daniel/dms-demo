@@ -1,12 +1,9 @@
 {
   "name": "dms-demo",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
-  "description": "A focused workspace for dental practice operations.",
+  "description": "A demo workspace for coordinating the daily operations of a dental practice.",
   "homepage": "https://dms-showcase.vercel.app",
-  "bugs": {
-    "url": "https://github.com/acevedo-daniel/dms-demo/issues"
-  },
   "repository": {
     "type": "git",
     "url": "https://github.com/acevedo-daniel/dms-demo.git"
