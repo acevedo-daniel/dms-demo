@@ -8,6 +8,10 @@ DMS brings appointments, patient records, treatment context, and operational not
 
 **[Explore the live demo](https://dms-showcase.vercel.app)**
 
+## Project status
+
+DMS is complete. The repository is kept as a finished reference project: it is no longer developed and does not accept issues, pull requests, or feature requests. The live demo stays online. To report a security vulnerability, follow the [security policy](.github/SECURITY.md).
+
 ## Screenshots
 
 ### Public introduction
