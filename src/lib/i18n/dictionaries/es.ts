@@ -467,7 +467,7 @@ export const esDictionary: Dictionary = {
       todayLabel: "Agenda de hoy",
       liveLabel: "Espacio clínico activo",
       screenshotAlt:
-        "DMS Vista de Hoy mostrando el próximo turno, agenda diaria, seguimientos y notas recientes para la clínica ficticia",
+        "Vista Hoy de DMS con el próximo turno, la agenda del día y los seguimientos de la clínica ficticia",
       dateCaption: "Hoy · Martes, 12 de mayo de 2026",
       surfaceLabel: "Atelier Dental · Espacio operativo",
       standardLabel: "Base estándar de la clínica",

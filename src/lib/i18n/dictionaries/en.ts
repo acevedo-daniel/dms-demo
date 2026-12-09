@@ -462,7 +462,7 @@ export const enDictionary: Dictionary = {
       todayLabel: "Today schedule",
       liveLabel: "Live clinical space",
       screenshotAlt:
-        "DMS Today view showing next appointment, daily schedule, follow-ups, and recent notes",
+        "DMS Today view showing the next appointment, the daily schedule, and follow-ups",
       dateCaption: "Today · Tuesday, May 12, 2026",
       surfaceLabel: "Atelier Dental · Operating surface",
       standardLabel: "Clinical standard",
