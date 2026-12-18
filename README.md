@@ -32,7 +32,7 @@ DMS is complete. The repository is kept as a finished reference project: it is n
 
 ## Key capabilities
 
-- **Schedule coordination:** Book, reschedule, confirm, complete, or cancel appointments, with overlapping appointments rejected per operatory.
+- **Schedule coordination:** Book, reschedule, confirm, complete, or cancel appointments, with conflicts checked across the entire practice, including appointments in different operatories.
 - **Reception and clinical flow:** Record patient arrivals, filter the schedule by chair, navigate with Command-K / Control-K, and print a Daily Huddle briefing.
 - **Connected patient records:** Patient profiles with medical alerts, timing preferences, contact details, and a chronological visit history.
 - **Treatment context and notes:** Reference treatment protocols with baseline durations and record short clinical notes.
@@ -40,7 +40,7 @@ DMS is complete. The repository is kept as a finished reference project: it is n
 
 ## Engineering highlights
 
-- **Domain rules stay close to persistence.** Practice ownership, operatory conflict prevention, and archive safety invariants are enforced within PostgreSQL-backed service boundaries.
+- **Domain rules stay close to persistence.** The service checks practice ownership and archive safety. A PostgreSQL exclusion constraint prevents overlapping scheduled or confirmed appointments within a practice.
 - **Deterministic clock and baseline dataset.** A fixed reference time (Tuesday, May 12, 2026) and a reproducible seed guarantee that screenshots, walkthroughs, and automated tests always reflect a consistent state.
 - **Demo authentication on the server.** Better Auth provisions isolated server-side demo sessions, securing workspace routes without exposing credentials in the client.
 - **Layered quality checks.** Vitest covers domain logic and isolated PostgreSQL integration; Playwright validates full browser workflows alongside automated WCAG 2.1 AA accessibility audits via AxeBuilder.

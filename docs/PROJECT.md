@@ -15,7 +15,7 @@ Dental practices coordinate connected information continuously: who is scheduled
 ### In scope
 
 - A single fictional practice environment configured with two operatories and a Lead Dentist role.
-- Appointment scheduling, rescheduling, confirmation, arrival tracking in reception, completion, cancellation, and active conflict prevention per operatory.
+- Appointment scheduling, rescheduling, confirmation, arrival tracking in reception, completion, cancellation, and practice-wide conflict prevention.
 - A patient directory and connected patient records with medical alerts (e.g. allergies, hypertension) and visit histories.
 - A read-only treatment catalog providing standardized service definitions and default duration baselines.
 - Clinical and operational notes associated with patients and, optionally, specific treatments.
@@ -35,7 +35,7 @@ Dental practices coordinate connected information continuously: who is scheduled
 ### Appointment coordination
 
 ```text
-Open schedule -> select patient and treatment -> pick available slot in operatory 1 or 2
+Open schedule -> select patient and treatment -> pick an available time for the practice -> assign operatory 1 or 2
 -> create appointment -> confirm, mark arrived, complete, or cancel as the clinic day evolves
 ```
 
@@ -49,7 +49,7 @@ Find patient in directory -> review record, medical alerts, and upcoming appoint
 ## Business rules
 
 - **Practice ownership:** Every operational record (appointments, patients, notes) strictly belongs to the active practice.
-- **Operatory conflict prevention:** Active appointments (`SCHEDULED` or `CONFIRMED`) cannot overlap within the same operatory during the same time window.
+- **Scheduling conflicts.** The service checks the entire practice for overlapping scheduled, confirmed, or arrived appointments. Assigning a different operatory does not free the same time slot.
 - **Soft deletion:** Patients are archived rather than permanently deleted, preserving chronological visit history.
 - **Archive constraint:** A patient with future active appointments cannot be archived until those appointments are completed or cancelled.
 - **Note associations:** Operational notes belong to an active patient and may optionally reference a treatment from the catalog.

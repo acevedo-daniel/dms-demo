@@ -37,7 +37,7 @@ Browser -> Next.js App Router -> Better Auth / Zod validation boundary
 ## Invariants
 
 - **Practice isolation:** Every operational entity (`patients`, `treatments`, `appointments`, `patient_notes`) strictly belongs to a `practiceId`.
-- **No active overlaps per operatory:** `SCHEDULED` and `CONFIRMED` appointments cannot overlap within the same operatory during the same time interval.
+- **Practice-wide scheduling.** The appointment service checks `SCHEDULED`, `CONFIRMED`, and `ARRIVED` appointments for overlaps within a practice. The PostgreSQL exclusion constraint covers `SCHEDULED` and `CONFIRMED` appointments by practice and time range. Neither check partitions the schedule by operatory.
 - **Archive safety:** Patients cannot be permanently deleted from the database, and archiving is blocked at the service level when future active appointments remain.
 - **Deterministic timeline:** Public demo views operate on a fixed practice baseline (Tuesday, May 12, 2026) so screenshots, tests, and guided walkthroughs remain stable across environments.
 - **Privacy boundary:** The repository contains no real patient health information (PHI) and avoids all third-party tracking or analytics scripts.
